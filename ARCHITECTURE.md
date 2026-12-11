@@ -29,3 +29,7 @@ SQLite snapshots and baseline persistence may follow live account validation. Po
     {"v":1,"type":"stats","lvl":439,"t":[P,G,S,B],"games":276,"done":40,"avg":61,"pts":123456,"pf":{"PS3":[games,trophies],"PS4":[..],"PS5":[..]},"near":["Title",95],"last":"Title"}
 
 It contains no credentials. Sending it over USB serial waits for the confirmed ESP32-S3 board and transport (native USB vs USB-UART).
+
+## Battery (Geekworm X1200)
+
+`BatteryMonitor` (app/BatteryMonitor.cpp) reads the UPS fuel gauge on I2C bus 1, address 0x36 (MAX1704x registers: SOC 0x04, VCELL 0x02), and external power on GPIO6 through `pinctrl`, every 10 s on a worker thread. It only runs on Linux in live mode; when the gauge does not answer, `battery.available` is false and the UI hides the indicator (no simulated values). The header shows the level, the Device page shows level, voltage and charging state, and a banner warns at 10 % or less on battery. At 3 % or less on battery for three reads in a row the app runs `systemctl poweroff`. `scripts/setup-pi.sh` enables I2C. VERIFY the gauge model and scaling on the bought board.

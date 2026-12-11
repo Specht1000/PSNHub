@@ -2,7 +2,9 @@
 #include "DeviceSystem.h"
 #include "ConfigServer.h"
 #include "ControllerLink.h"
+#include <QProcess>
 #include "InputModeFilter.h"
+#include "BatteryMonitor.h"
 #include "SpotifyClient.h"
 #include <QCommandLineParser>
 #include <QDir>
@@ -89,6 +91,9 @@ int main(int argc, char *argv[]) {
     // Handheld controller (ESP32-S3) link; started below only for live runs.
     ControllerLink controllerLink;
     engine.rootContext()->setContextProperty("handheld", &controllerLink);
+    // X1200 UPS battery; only read on the device, never simulated.
+    BatteryMonitor battery;
+    engine.rootContext()->setContextProperty("battery", &battery);
     engine.setInitialProperties({{"connectOnLaunch", parser.isSet("connect")}});
     engine.load(QUrl("qrc:/spechthub/qml/Main.qml"));
     if (engine.rootObjects().isEmpty()) return 1;
@@ -110,6 +115,11 @@ int main(int argc, char *argv[]) {
         QObject::connect(&controller, &DashboardController::libraryChanged, &controllerLink,
             [&] { controllerLink.sendStats(controller.devicePayload()); });
         controllerLink.start();
+        battery.start();
+        // Safe power-off when the battery is nearly empty and unplugged.
+        QObject::connect(&battery, &BatteryMonitor::shutdownRequested, &app, [] {
+            QProcess::startDetached("systemctl", {"poweroff"});
+        });
     }
     if (!offline && !parser.isSet("connect") && !parser.isSet("no-auto-connect"))
         QTimer::singleShot(0, &controller, &DashboardController::autoConnect);

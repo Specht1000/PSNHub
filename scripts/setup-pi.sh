@@ -36,10 +36,19 @@ sudo apt-get install -y \
     qt6-base-dev qt6-declarative-dev qt6-serialport-dev qt6-svg-dev qt6-tools-dev \
     qml6-module-qtquick qml6-module-qtquick-controls qml6-module-qtquick-layouts \
     qml6-module-qtquick-window qml6-module-qtqml-workerscript qml6-module-qtquick-templates \
-    python3-venv python3-pip evtest
+    python3-venv python3-pip evtest i2c-tools
+
+# X1200 UPS battery gauge (I2C 0x36) is read by the app over /dev/i2c-1.
+if command -v raspi-config >/dev/null; then
+    if [ "$(sudo raspi-config nonint get_i2c)" != "0" ]; then
+        sudo raspi-config nonint do_i2c 0
+        echo "I2C enabled"
+        REBOOT_NEEDED=1
+    fi
+fi
 
 say "2/7 Groups"
-for group in dialout input; do
+for group in dialout input i2c; do
     if id -nG "$USER" | tr ' ' '\n' | grep -qx "$group"; then
         echo "already in $group"
     else

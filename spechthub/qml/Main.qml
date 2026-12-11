@@ -409,6 +409,32 @@ ApplicationWindow {
                     onClicked: root.selectedTab = index
                 }
             }
+            // X1200 battery (hidden off the device: never simulated).
+            Row {
+                visible: battery.available
+                spacing: 8
+                Layout.alignment: Qt.AlignVCenter
+                Item {
+                    width: 38; height: 20; anchors.verticalCenter: parent.verticalCenter
+                    Rectangle {
+                        id: batteryBody
+                        width: 34; height: 20; radius: 4; color: "transparent"
+                        border.width: 2; border.color: battery.low ? "#ff5c5c" : ps.subtext
+                        Rectangle {
+                            x: 3; y: 3; height: parent.height - 6
+                            width: Math.max(2, (parent.width - 6) * battery.percent / 100)
+                            radius: 2
+                            color: battery.low ? "#ff5c5c" : battery.charging ? "#3ddc84" : ps.text
+                        }
+                    }
+                    Rectangle { x: 34; y: 6; width: 4; height: 8; radius: 1; color: batteryBody.border.color }
+                }
+                HubText {
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: (battery.charging ? "⚡ " : "") + battery.percent + "%"
+                    color: battery.low ? "#ff5c5c" : ps.subtext; font.pixelSize: 17
+                }
+            }
             Item { Layout.preferredWidth: 20 }
             Column {
                 HubText {
@@ -423,6 +449,17 @@ ApplicationWindow {
                 color: ps.hover; border.color: ps.line
                 HubText { anchors.centerIn: parent; text: dashboard.live ? root.t("PSN · REAL SNAPSHOT", "PSN · DADOS REAIS") : dashboard.demo ? root.t("DEMO · SIMULATED DATA", "DEMO · DADOS SIMULADOS") : dashboard.busy ? root.t("CONNECTING…", "CONECTANDO…") : root.t("CONNECT PSN", "CONECTAR PSN"); color: ps.subtext; font.pixelSize: 16; font.letterSpacing: 1 }
                 TapHandler { enabled: dashboard.native && !dashboard.busy; onTapped: loginDialog.open() }
+            }
+        }
+        Rectangle {   // low battery warning (on battery, <= 10 %)
+            z: 50
+            visible: battery.low
+            anchors.horizontalCenter: parent.horizontalCenter; y: 424
+            width: lowText.implicitWidth + 40; height: 40; radius: 20
+            color: "#cc3a0d0d"; border.color: "#ff5c5c"
+            HubText {
+                id: lowText; anchors.centerIn: parent; color: "#ffffff"; font.pixelSize: 17
+                text: root.t("Low battery: ", "Bateria baixa: ") + battery.percent + "%  ·  " + root.t("connect the charger", "conecte o carregador")
             }
         }
         StackLayout {
@@ -1121,7 +1158,7 @@ ApplicationWindow {
                     Layout.preferredWidth: 640; Layout.fillHeight: true
                     title: root.t("SYSTEM", "SISTEMA")
                     Grid {
-                        columns: 2; columnSpacing: 18; rowSpacing: 5
+                        columns: 3; columnSpacing: 14; rowSpacing: 8
                         Repeater {
                             model: [
                                 [root.t("Version", "Versão"), "PSNHub " + (device.info.appVersion || "—")],
@@ -1133,12 +1170,13 @@ ApplicationWindow {
                                 [root.t("Temperature", "Temperatura"), device.info.temperature],
                                 [root.t("Uptime", "Ligado há"), device.info.uptime],
                                 ["Qt  ·  " + root.t("build", "compilação"), device.info.qt + "  ·  " + device.info.build],
+                                [root.t("Battery", "Bateria"), battery.available ? battery.percent + "%  ·  " + battery.voltage.toFixed(2) + " V  ·  " + (battery.charging ? root.t("charging", "carregando") : root.t("on battery", "na bateria")) : root.t("not detected", "não detectada")],
                                 ["ESP32-S3", (handheld.connected ? root.t("controller connected", "controle conectado") : root.t("not connected", "não conectado")) + (dashboard.devicePayload ? "  ·  " + root.t("payload ", "dados ") + dashboard.devicePayload.length + " bytes" : "")]
                             ]
                             HubText {
                                 required property var modelData
                                 required property int index
-                                width: 290; elide: Text.ElideRight
+                                width: 186; elide: Text.ElideRight
                                 text: modelData[0] + "\n" + (modelData[1] || "—")
                                 color: ps.text; font.pixelSize: 14; lineHeight: 1.05
                             }
