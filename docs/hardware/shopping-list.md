@@ -71,10 +71,10 @@ Subtotal ≈ **€2.50** + shipping about €8.
 
 | Item | Qty | Price | Note |
 |------|-----|-------|------|
-| [PCB core board](https://cart.jlcpcb.com/quote), 110 × 58 mm, 2 layers, 1.6 mm | 5 (minimum) | ≈ €5 | Upload `hardware/core-board/core-board-gerbers.zip` |
-| [PCB left grip](https://cart.jlcpcb.com/quote), 75 × 100 mm | 5 | ≈ €5 | `hardware/left-grip/left-grip-gerbers.zip` |
-| [PCB right grip](https://cart.jlcpcb.com/quote), 75 × 100 mm | 5 | ≈ €5 | `hardware/right-grip/right-grip-gerbers.zip` |
-| [74AHCT1G125 (SOT-23-5)](https://www.lcsc.com/search?q=74AHCT1G125) | 1 (+2 spare) | €0.30 | LED level shifter U2 |
+| [PCB core board](https://cart.jlcpcb.com/quote), 110 × 58 mm, 2 layers, 1.6 mm | 5 (minimum) | €7.70 | Upload `hardware/core-board/core-board-gerbers.zip`; LeadFree HASL, green, remove mark |
+| [PCB left grip](https://cart.jlcpcb.com/quote), 75 × 100 mm | 5 | €4.91 | `hardware/left-grip/left-grip-gerbers.zip` |
+| [PCB right grip](https://cart.jlcpcb.com/quote), 75 × 100 mm | 5 | €4.91 | `hardware/right-grip/right-grip-gerbers.zip` |
+| [Nexperia 74AHCT1G125GV,125 (SOT-753 = SOT-23-5), LCSC C12494](https://www.lcsc.com/search?q=C12494) | 10 (minimum) | $1.30 total | LED level shifter U2 |
 | [Resistor 390 Ω 0805](https://www.lcsc.com/search?q=390R+0805) | 1 (+5) | €0.05 | R1 |
 | [Resistor 10 kΩ 0805](https://www.lcsc.com/search?q=10K+0805) | 0–9 | €0.05 | R2–R10, optional pull-ups (not fitted by default) |
 | [Capacitor 100 nF 0805](https://www.lcsc.com/search?q=100nF+0805) | 5 (+5) | €0.05 | C2 and the stick filters on both grips |
