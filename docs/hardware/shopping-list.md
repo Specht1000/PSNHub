@@ -15,6 +15,7 @@ and trust in the exact part.
 | Item | Qty | Note |
 |------|-----|------|
 | Raspberry Pi 5 **4 GB** | 1 | |
+| microSD 64 GB (already in the Pi) | 1 | |
 
 ## Waveshare – [waveshare.com](https://www.waveshare.com)
 
@@ -32,10 +33,9 @@ must be adjusted to its drawing before printing.
 |------|-----|--------------|------|
 | ["Ventilateur dissipateur pour Raspberry Pi 5" by Waveshare](https://www.kubii.com/fr/recherche?controller=search&s=ventilateur+dissipateur+raspberry+pi+5) (PWM fan, spring pins, 4-pin plug, thermal pads) | 1 | €6.00 | Top side only; the X1200 needs the Pi's underside free |
 | [Official Raspberry Pi 27 W USB-C power supply](https://www.kubii.com/fr/recherche?controller=search&s=raspberry+pi+27W+alimentation+officielle) (5.1 V / 5 A, EU plug) | 1 | €13 | Charges the X1200 |
-| [Official Raspberry Pi microSD 64 GB (A2)](https://www.kubii.com/fr/recherche?controller=search&s=carte+microSD+raspberry+pi+64) | 1 | €12 | |
-| [Adafruit MAX98357A I2S amplifier breakout](https://www.kubii.com/fr/recherche?controller=search&s=MAX98357A) | 1 | €8 | Adafruit pin order matches socket A1 on the core board |
+| [Adafruit I2S 3W Class D Amplifier Breakout – MAX98357A (Adafruit product 3006)](https://www.kubii.com/fr/recherche?controller=search&s=MAX98357A) | 1 | €8 | Adafruit pin order matches socket A1 on the core board |
 
-Prefer the official supply: Geekworm tests the X1200 with it. Subtotal ≈ **€39** + shipping from €3.90 (pickup point). Order these together.
+Prefer the official supply: Geekworm tests the X1200 with it. Subtotal ≈ **€27** + shipping from €3.90 (pickup point). Order these together.
 
 ## Amazon.fr – [amazon.fr](https://www.amazon.fr)
 
@@ -94,8 +94,8 @@ LCSC in the same checkout as the boards).
 | Shop | Subtotal | Shipping |
 |------|----------|----------|
 | Waveshare (screen) | ≈ €75 | + shipping and import VAT |
-| Kubii | €39 | €3.90 |
+| Kubii | €27 | €3.90 |
 | Amazon.fr | €130 | usually free |
 | NKON | €10 | ≈ €8 |
 | JLCPCB + LCSC | €30 | included |
-| **Total** | **≈ €295** plus screen shipping/VAT (+ €20 filament if printing) | |
+| **Total** | **≈ €283** plus screen shipping/VAT (+ €20 filament if printing) | |
