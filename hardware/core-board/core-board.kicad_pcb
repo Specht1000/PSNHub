@@ -4361,6 +4361,17 @@
 			(uuid "f39904d9-511f-4ead-8a52-f14dcb55f71b")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/3d/ESP32-S3-DEVKITC-1-N16R8V.step"
+			(offset
+				(xyz 0 0 8.5)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 0)
+			)
+		)
 	)
 	(footprint "Connector_JST:JST_PH_B5B-PH-K_1x05_P2.00mm_Vertical"
 		(layer "F.Cu")
