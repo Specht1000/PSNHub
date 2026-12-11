@@ -4,6 +4,7 @@
 //   part = "front" : bezel, screen window, button/stick openings
 //   part = "back"  : tray with standoffs for every board, vents, speaker grille
 //   part = "caps"  : printed button caps (one plate)
+//   part = "stand" : right-triangle kickstand (hinged on the back)
 //   part = "assembly" : both shells with board outlines, for checking
 //
 // Coordinates: millimetres, origin at the screen centre, +X right,
@@ -15,6 +16,7 @@
 // the KiCad files in hardware/*/ (KiCad page coordinates, Y down).
 
 part = "assembly";
+open_stand = 90;   // assembly view: 0 = folded, 90 = open
 $fn = 48;
 
 // ---------------------------------------------------------------- general
@@ -41,8 +43,8 @@ function glass_pt(p) = [glass_x0 + p[0], glass_y0 - p[1]];
 
 // ---------------------------------------------------------------- grips
 grip_gap = 8;                         // screen edge to grip PCB inner edge
-lg_off = [-(glass_w / 2 + grip_gap) - 175, 138];  // left grip KiCad -> case
-rg_off = [  glass_w / 2 + grip_gap  - 100, 138];  // right grip KiCad -> case
+lg_off = [-(glass_w / 2 + grip_gap) - 175, 150];  // left grip KiCad -> case (grips centred on the screen)
+rg_off = [  glass_w / 2 + grip_gap  - 100, 150];  // right grip KiCad -> case
 function lg(p) = [p[0] + lg_off[0], lg_off[1] - p[1]];
 function rg(p) = [p[0] + rg_off[0], rg_off[1] - p[1]];
 
@@ -61,8 +63,15 @@ select_c = [157.75, 105.75];
 face_c   = [[146.75,109.75],[134.75,122.75],[158.75,122.75],[146.75,135.75]];
 start_c  = [110.75, 105.75];
 home_c   = [110.75, 118.75];
-lstick_c = [150, 172];                // stick bay centres (grip PCB cut-outs)
-rstick_c = [125, 172];
+lstick_c = [151, 174.5];              // centres of the grip PCB stick cut-outs
+rstick_c = [124, 176];
+
+// Thumbstick: KY-023 module (34 x 26 mm PCB, 4 x M3 holes 27 x 20 mm; VERIFY
+// against the bought module). Mounted on back-shell bosses, the stick passes
+// through the grip PCB cut-out. Module PCB at stick_pcb_z puts the stick top
+// about 8 mm above the front face (module height 32 mm).
+ky_holes    = [[-13.5, -10], [13.5, -10], [-13.5, 10], [13.5, 10]];
+stick_pcb_z = 18;
 lg_holes = [[115,108],[135,190]];
 rg_holes = [[160,108],[140,190]];
 
@@ -70,7 +79,7 @@ rg_holes = [[160,108],[140,190]];
 // 110 x 58 board, KiCad origin (100,100); placed behind the left part of
 // the screen, next to the Pi, USB end towards the Pi.
 core_z = 5;                           // back of the core PCB
-function cb(p) = [p[0] - 100 - 150, 26 - (p[1] - 100)];
+function cb(p) = [p[0] - 100 - 150, 28 - (p[1] - 100)];
 core_holes = [[104,104],[134,104],[206,144],[196,152]];
 
 // ---------------------------------------------------------------- sizes
@@ -78,7 +87,7 @@ face_d   = 11;    // face button cap
 dpad_arm = 9.5;   // D-pad cross arm width
 dpad_len = 30;    // D-pad cross length
 small_d  = 7;     // Start / Select / Home
-stick_d  = 24;    // stick opening
+stick_d  = 26;    // stick opening (KY-023 throw)
 standoff_d = 6;   // M2.5 boss
 insert_d   = 3.6; // M2.5 heat-set insert hole
 
@@ -181,6 +190,19 @@ module back_bosses() {
     // Grip PCBs: tall bosses up to the grip PCB.
     for (h = lg_holes) boss(lg(h), wall - 0.1, grip_pcb_z - wall + 0.1);
     for (h = rg_holes) boss(rg(h), wall - 0.1, grip_pcb_z - wall + 0.1);
+    // Thumbstick modules (M3 self-tapping, 2.5 mm pilot). The inner-top
+    // hole of the left module would land on the core board, so it is skipped.
+    for (h = ky_holes) {
+        if (!(h[0] > 0 && h[1] > 0))
+            translate(concat(lg(lstick_c) + h, wall - 0.1)) difference() {
+                cylinder(d = 6, h = stick_pcb_z - wall + 0.1);
+                translate([0, 0, 2]) cylinder(d = 2.5, h = stick_pcb_z);
+            }
+        translate(concat(rg(rstick_c) + h, wall - 0.1)) difference() {
+            cylinder(d = 6, h = stick_pcb_z - wall + 0.1);
+            translate([0, 0, 2]) cylinder(d = 2.5, h = stick_pcb_z);
+        }
+    }
     // Screen driver board: bosses up to its back (Pi hangs between them).
     for (h = drv_holes) boss(glass_pt(h), wall - 0.1, drv_back - 1.6 - wall + 0.1);
     // Shell screw tubes (M2.5 x 30 from the back into front-shell inserts).
@@ -194,17 +216,64 @@ function shell_screws() = [
     lg([140, 194]), rg([135, 194])];
 
 module front_bosses() {
-    // Stick modules mount on the front shell (2 x M2.5 each, VERIFY module).
-    for (s = [lg(lstick_c), rg(rstick_c)]) for (dx = [-13, 13])
-        translate(concat(s + [dx, -10], split_z)) difference() {
-            cylinder(d = 6, h = depth - lip - split_z + 0.1);
-            translate([0, 0, -1]) cylinder(d = 2.2, h = 8);
-        }
     // Shell screw bosses with M2.5 heat-set inserts.
     for (p = shell_screws()) translate(concat(p, split_z)) difference() {
         cylinder(d = 7, h = depth - lip - split_z + 0.1);
         translate([0, 0, -1]) cylinder(d = insert_d, h = 7);
     }
+}
+
+// ================================================================ kickstand
+// Right-triangle stand hinged along a vertical axis on the back, left of the
+// Pi vents. Closed it lies flat on the back; swung out 90 degrees, its bottom
+// leg rests on the table and the handheld leans back about 25 degrees on the
+// grip bottoms. Pin: 2 mm steel rod, 75 mm.
+st_leg   = 72;            // both legs of the triangle
+st_t     = 3;             // plate thickness
+st_x     = -38;           // hinge axis X
+st_y0    = -40;           // bottom of the hinge (right-angle corner)
+st_zc    = -3;            // hinge axis Z (outside the back)
+knuckle_d = 6;  pin_d = 2.2;
+back_knuckles  = [[0, 12], [30, 42], [60, 72]];
+stand_knuckles = [[12.6, 29.4], [42.6, 59.4]];
+
+module knuckles(spans) {
+    for (k = spans) translate([0, k[0], 0]) rotate([-90, 0, 0])
+        difference() {
+            cylinder(d = knuckle_d, h = k[1] - k[0]);
+            translate([0, 0, -1]) cylinder(d = pin_d, h = k[1] - k[0] + 2);
+        }
+}
+
+module stand_local() {
+    // Local frame: hinge axis on the Y axis, plate in the XY plane towards -X.
+    difference() {
+        union() {
+            translate([0, 0, -st_t / 2]) linear_extrude(st_t)
+                polygon([[-1, 0], [-st_leg, 0], [-1, st_leg - 1]]);
+            knuckles(stand_knuckles);
+        }
+        // Room for the back knuckles.
+        for (k = back_knuckles) translate([0, k[0] - 0.6, 0]) rotate([-90, 0, 0])
+            cylinder(d = knuckle_d + 0.8, h = k[1] - k[0] + 1.2);
+        translate([0, -1, 0]) rotate([-90, 0, 0]) cylinder(d = pin_d, h = st_leg + 2);
+        // Weight relief.
+        translate([0, 0, -st_t]) linear_extrude(2 * st_t)
+            offset(r = 2) polygon([[-14, 10], [-st_leg + 22, 10], [-14, st_leg - 22]]);
+    }
+}
+
+module stand_hinge_back() {
+    translate([st_x, st_y0, st_zc]) {
+        knuckles(back_knuckles);
+        // Feet joining each knuckle to the back wall.
+        for (k = back_knuckles) translate([-knuckle_d / 2, k[0], 0])
+            cube([knuckle_d, k[1] - k[0], -st_zc + 0.5]);
+    }
+}
+
+module stand_in_place(open = 0) {
+    translate([st_x, st_y0, st_zc]) rotate([0, -open, 0]) stand_local();
 }
 
 // ================================================================ parts
@@ -233,6 +302,7 @@ module back_shell() {
                 cavity();
             }
             back_bosses();
+            stand_hinge_back();
         }
         back_openings();
         shoulder_slots();
@@ -287,6 +357,7 @@ module boards() {
 if (part == "front") front_shell();
 else if (part == "back") back_shell();
 else if (part == "caps") caps();
+else if (part == "stand") rotate([90, 0, 0]) stand_local();
 else if (part == "layout") {
     // Top view of where every board sits: back shell, boards, screen outline.
     color("gray") back_shell();
@@ -304,5 +375,6 @@ else if (part == "layout") {
 else {
     color("gray") back_shell();
     color("white", 0.5) front_shell();
+    color("dimgray") stand_in_place(open_stand);
     boards();
 }
