@@ -21,7 +21,7 @@ and trust in the exact part.
 | Item | Qty | Price (each) | Note |
 |------|-----|--------------|------|
 | [8.8inch DSI LCD](https://www.waveshare.com/8.8inch-DSI-LCD.htm) (SKU 28982, 1920×480, touch, optical bonding, toughened glass) | 1 | $79.99 (≈ €75) | The case is drawn from this screen. Shipped from China: add shipping and 20 % import VAT (≈ €95–110 total). Check that a Pi 5 DSI cable is included |
-| [GeeekPi FFC 15-pin to 22-pin flex cable, 2-pack 16 cm / 30 cm](https://www.amazon.fr/s?k=GeeekPi+FFC+15+Pin+to+22+Pin) (Amazon.fr; sold for Pi Zero, same 22-pin connector as the Pi 5). Do not buy cables listed as "2 × 22 W": those are 22-to-22 pin | 1 pack | €6.99 | Only if the screen comes without one |
+| [ECSiNG DSI FFC 200 mm, 22-pin to 15-pin, for Raspberry Pi 5 DSI](https://www.amazon.fr/s?k=ECSiNG+DSI+FFC+200mm+22+Pin+to+15+Pin) (Amazon.fr). Must be sold as a **DSI/display** cable: CSI camera cables and "2 × 22 W" cables are not the right ones | 1 | €13.64 | Only if the screen comes without one |
 
 Cheaper alternative: [8.8-DSI-TOUCH-A](https://www.waveshare.com/8.8-DSI-TOUCH-A.htm)
 (SKU 33641, plain glass, 22-pin cable included), about €72 on AliExpress. The case
