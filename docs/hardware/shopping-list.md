@@ -75,7 +75,7 @@ Subtotal ≈ **€2.50** + shipping about €8.
 | [PCB left grip](https://cart.jlcpcb.com/quote), 75 × 100 mm | 5 | €4.91 | `hardware/left-grip/left-grip-gerbers.zip` |
 | [PCB right grip](https://cart.jlcpcb.com/quote), 75 × 100 mm | 5 | €4.91 | `hardware/right-grip/right-grip-gerbers.zip` |
 | [Nexperia 74AHCT1G125GV,125 (SOT-753 = SOT-23-5), LCSC C12494](https://www.lcsc.com/search?q=C12494) | 10 (minimum) | $1.30 total | LED level shifter U2 |
-| [Resistor 390 Ω 0805](https://www.lcsc.com/search?q=390R+0805) | 1 (+5) | €0.05 | R1 |
+| [UNI-ROYAL 0805W8F3300T5E, 330 Ω 0805 (LCSC C17630)](https://www.lcsc.com/search?q=C17630) – any 300–470 Ω works; 390 Ω is 0805W8F3900T5E | 100 (minimum) | $0.31 | R1 |
 | [Resistor 10 kΩ 0805](https://www.lcsc.com/search?q=10K+0805) | 0–9 | €0.05 | R2–R10, optional pull-ups (not fitted by default) |
 | [Capacitor 100 nF 0805](https://www.lcsc.com/search?q=100nF+0805) | 5 (+5) | €0.05 | C2 and the stick filters on both grips |
 | [Electrolytic 220 µF ≥ 10 V, radial 6.3 mm](https://www.lcsc.com/search?q=220uF+16V+6.3mm) | 1 | €0.20 | C1 |
