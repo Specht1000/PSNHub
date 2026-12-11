@@ -17,3 +17,9 @@ artifacts/
 # Local KiCad MCP server checkout (third-party)
 /KiCAD-MCP-Server/
 /.mcp.json
+
+# KiCad local/user state
+*.kicad_prl
+*-backups/
+fp-info-cache
+*.lck
