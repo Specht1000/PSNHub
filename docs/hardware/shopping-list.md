@@ -48,13 +48,13 @@ Prefer the official supply: Geekworm tests the X1200 with it. Subtotal ≈ **€
 | [BTF-LIGHTING WS2812B strip, 144 LED/m, 5 V, 1 m](https://www.amazon.fr/s?k=BTF-LIGHTING+WS2812B+144LED+1M) | 1 (cut 3 LEDs, ≈ 21 mm) | €14.99 | Status light behind the 28 mm window under the screen; cut on the copper pads, solder 5 V / DIN / GND |
 | [Mini speaker 4 Ω, 3 W, enclosed, JST-PH2.0 lead](https://www.amazon.fr/s?k=Mini+Speaker+Arduino+JST+PH2.0+3+Watt+4+Ohm) | 1 pack (1 used) | €8.39 | Behind the back grille. Cut the JST plug and screw the wires into the amp terminal. Measure the box and mounting ears on arrival |
 | [128-piece assortment 2.54 mm single-row female headers](https://www.amazon.fr/s?k=128+Pieces+Assortment+2.54+mm+Female+Connector) (includes 1 × 40 strips; cut to 2 × 22 + 1 × 7) | 1 box (3 strips used) | €13.99 | DevKitC-1 socket and amp socket |
-| [Dupont jumper wires F-F, 20 cm](https://www.amazon.fr/s?k=cable+dupont+femelle+femelle) | 1 pack | €5 | KY-023 modules to J3 |
+| [120pcs Dupont breadboard cables 20 cm (40 M-F, 40 M-M, 40 F-F)](https://www.amazon.fr/s?k=120pcs+Dupont+Breadboard+Cables+40pin+Male-Female+Male-Male+Female-Female) | 1 pack | €8.99 | KY-023 modules to J3 (F-F). Skip if the amplifier pack’s 20 cables are F-F |
 | [M2.5 heat-set inserts + M2.5 / M3 screw kit](https://www.amazon.fr/s?k=inserts+laiton+M2.5+kit+vis) | 1 kit | €14 | Case shells, boards, stick modules |
 | [Steel rod 2 mm](https://www.amazon.fr/s?k=tige+acier+2mm) | 1 (cut to 90 mm) | €6 / pack | Kickstand hinge pin |
 | [GERUI MAX98357A I2S 3W amplifier module, 2-pack + 20 Dupont cables](https://www.amazon.fr/s?k=GERUI+MAX98357A+I2S) | 1 pack | €7.85 | Pin order LRC, BCLK, DIN, GAIN, SD, GND, Vin, same as Adafruit 3006 and socket A1 on the core board |
 | [USB-C data cable](https://www.amazon.fr/s?k=cable+USB-C+donnees) | 1 | €6 | Flashing the ESP32 from the PC |
 
-Subtotal ≈ **€165**.
+Subtotal ≈ **€169**.
 
 ## NKON – [nkon.nl](https://www.nkon.nl) (genuine cells, ships to France)
 
@@ -95,7 +95,7 @@ LCSC in the same checkout as the boards).
 |------|----------|----------|
 | Waveshare (screen) | ≈ €75 | + shipping and import VAT |
 | Kubii | €19 | €3.90 |
-| Amazon.fr | €165 | usually free |
+| Amazon.fr | €169 | usually free |
 | NKON | €10 | ≈ €8 |
 | JLCPCB + LCSC | €30 | included |
-| **Total** | **≈ €318** plus screen shipping/VAT (+ €20 filament if printing) | |
+| **Total** | **≈ €322** plus screen shipping/VAT (+ €20 filament if printing) | |
