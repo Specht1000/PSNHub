@@ -93,7 +93,7 @@ Useful options: `-Tab 0..6` (6 is Spotify), `-Theme black|blue|white`, `-Lang pt
 
 ### Connect your PlayStation account
 
-1. Open the address shown on the **Device** tab, for example `http://192.168.0.20:8080`, in a browser on your PC.
+1. Open the address shown on the **Device** tab, for example `http://<device-ip>:8080`, in a browser on your PC.
 2. Type the **6-digit code** shown on the screen.
 3. Sign in at playstation.com, open the NPSSO link on the page, and paste the 64-character value.
 4. Done. With **Remember** on, the device signs in by itself at every start.
