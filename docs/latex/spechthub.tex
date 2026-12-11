@@ -241,8 +241,10 @@ speaker pass-through).
   \item U2: 74AHCT1G125 3.3\,V$\to$5\,V LED buffer (OE tied low), R1 390\,$\Omega$,
         C1 220\,\textmu F bulk, C2 100\,nF decoupling, J7 LED cable.
   \item J4: I\textsuperscript{2}S cable from the Pi; A1: MAX98357A breakout socket
-        (Adafruit pin order, \verify); J3: speaker.
-  \item J5: 12-pin link to the left grip; J6: right shoulder (R1, R2, GND).
+        (Adafruit pin order; GAIN/SD open = 9\,dB, always on). The speaker
+        connects to the breakout's own screw terminal.
+  \item J5: 12-pin JST-PH link to the left grip; J6: right shoulder (R1, R2, GND).
+  \item TP1/TP2: test pads for the spare GPIO42 and GND.
 \end{itemize}
 
 \subsection{Left grip board}
@@ -274,11 +276,45 @@ Pin & Signal & Pin & Signal & Pin & Signal \\
 \end{enumerate}
 
 % ---------------------------------------------------------------------------
+\section{Controller firmware}
+
+The firmware lives in \texttt{firmware/} (PlatformIO, Arduino core). The native
+USB port is a composite device:
+
+\begin{itemize}
+  \item \textbf{HID gamepad}: left stick X/Y, right stick Z/Rz, d-pad as a hat
+        switch, 13 buttons named after Linux evdev (South, East, North, West,
+        L1/R1, L2/R2, Select, Start, Home, L3, R3). Buttons are scanned at
+        1\,kHz with a 5\,ms debounce.
+  \item \textbf{Sticks}: centre measured at boot (keep them still), travel
+        learned while playing, deadzone around the centre.
+  \item \textbf{CDC serial link}: newline-delimited JSON, at most 512 bytes per line.
+\end{itemize}
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Pi $\to$ controller & Effect \\
+\midrule
+\texttt{\{"v":1,"type":"ping","seq":1\}} & acknowledge \\
+\texttt{\{"v":1,"type":"led","rgb":[0,0,40]\}} & base LED colour \\
+\texttt{\{"v":1,"type":"trophy","grade":"P"\}} & 3\,s blink in P/G/S/B colour \\
+\texttt{\{"v":1,"type":"stats",...\}} & stats payload, acknowledged \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Replies are \texttt{ack} or \texttt{error} (\texttt{bad\_message},
+\texttt{too\_long}). LED brightness is capped at 64/255. The hardware-free logic
+(debounce, axis mapping, protocol) has unit tests that run on the PC.
+
+% ---------------------------------------------------------------------------
 \section{Build and test}
 
 \begin{lstlisting}
 .\scripts\build.ps1                                  # native build + CTest
 .venv\Scripts\python -m unittest discover -s tests   # Python worker tests
+cd firmware; pio test -e native; pio run -e devkitc   # firmware
 .\scripts\run.ps1 -Demo                              # simulated data
 \end{lstlisting}
 
@@ -293,7 +329,7 @@ and are never shown as live account data.
         OTA, themes, Spotify control.
   \item[\checkmark] Main and left-grip schematics.
   \item[$\square$] Deploy and calibrate on the Pi 5 touchscreen; raspotify output.
-  \item[$\square$] ESP32-S3 firmware: HID gamepad, LEDs, serial stats link.
+  \item[\checkmark] ESP32-S3 firmware v0.1: HID gamepad, LEDs, serial link (untested on hardware).
   \item[$\square$] PCB layout and order; enclosure design and print.
 \end{itemize}
 

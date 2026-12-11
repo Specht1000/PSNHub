@@ -4098,6 +4098,129 @@
 				)
 			)
 		)
+		(symbol "Connector:TestPoint"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.762)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "TP"
+				(at 0 6.858 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TestPoint"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "test point"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "test point tp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Pin* Test*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TestPoint_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
@@ -5739,85 +5862,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x02")
-		(at 289.56 209.55 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "89bc3105-09ad-4a76-89b5-96dbd81bcbb1")
-		(property "Reference" "J3"
-			(at 288.29 209.55 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SPEAKER"
-			(at 289.56 211.074 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"
-			(at 289.56 209.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 289.56 209.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 289.56 209.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "927d7b41-1c08-4a20-b0d1-3595093fece3")
-		)
-		(pin "2"
-			(uuid "4be70202-868f-4815-a9c0-833f78b9e021")
-		)
-		(instances
-			(project "main-board"
-				(path "/d2d59a35-f247-4c0c-8216-204a300d797c"
-					(reference "J3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Connector_Generic:Conn_01x12")
 		(at 49.53 199.39 0)
 		(unit 1)
@@ -5848,7 +5892,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_SH_SM12B-SRSS-TB_1x12-1MP_P1.00mm_Horizontal"
+		(property "Footprint" "Connector_JST:JST_PH_B12B-PH-K_1x12_P2.00mm_Vertical"
 			(at 49.53 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -6810,26 +6854,6 @@
 		)
 		(uuid "ae0e4265-8ad3-434f-83f7-527b0a214668")
 	)
-	(label "AMP_GAIN"
-		(at 232.41 209.55 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "97a56de8-1d37-4ef5-a807-2bc92ab22de6")
-	)
-	(label "AMP_SD"
-		(at 232.41 212.09 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "42f5c746-e946-4260-8b86-895434804db9")
-	)
 	(label "GND"
 		(at 232.41 214.63 180)
 		(effects
@@ -6849,26 +6873,6 @@
 			(justify right bottom)
 		)
 		(uuid "c3650c83-933f-4139-88e4-813a8538b647")
-	)
-	(label "SPK+"
-		(at 281.94 209.55 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "9d81e2f1-9aee-441a-984a-0d2fe18fd069")
-	)
-	(label "SPK-"
-		(at 281.94 212.09 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "70d07939-c616-4c4f-b9c0-4038ccca5b4e")
 	)
 	(label "3V3"
 		(at 41.91 186.69 180)
@@ -7532,26 +7536,6 @@
 	)
 	(wire
 		(pts
-			(xy 234.95 209.55) (xy 232.41 209.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7fe1bbaf-c308-444d-9bac-2de3ba92bced")
-	)
-	(wire
-		(pts
-			(xy 234.95 212.09) (xy 232.41 212.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "eab05208-3994-45d8-8400-223987a15d6e")
-	)
-	(wire
-		(pts
 			(xy 234.95 214.63000000000002) (xy 232.41 214.63)
 		)
 		(stroke
@@ -7569,26 +7553,6 @@
 			(type default)
 		)
 		(uuid "a193784e-7d9d-4b62-8235-36e1942d33ec")
-	)
-	(wire
-		(pts
-			(xy 284.48 209.55) (xy 281.94 209.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0b9918bf-1e0c-4e74-92ae-4a461a9d3d5b")
-	)
-	(wire
-		(pts
-			(xy 284.48 212.09) (xy 281.94 212.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dae10c24-63be-42ed-baa0-7ab959b26857")
 	)
 	(wire
 		(pts
@@ -9511,6 +9475,217 @@
 	(no_connect
 		(at 102.87 114.3)
 		(uuid "f2c0ab81-4788-4799-9b59-ea8c7516662d")
+	)
+	(no_connect
+		(at 234.95 209.55)
+		(uuid "2a59f032-e829-42a4-84d3-4fc22f573345")
+	)
+	(no_connect
+		(at 234.95 212.09)
+		(uuid "7cec19c4-3144-4a1b-b129-43456be83e5d")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 152.4 101.6 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8fbc3954-99ef-4857-986c-f9c0c9223a48")
+		(property "Reference" "TP1"
+			(at 152.4 99.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GPIO42"
+			(at 152.4 104.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_THTPad_D1.5mm_Drill0.7mm"
+			(at 152.4 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 152.4 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 152.4 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c42edef0-1968-413b-9f08-520ab7e55f22")
+		)
+		(instances
+			(project "main-board"
+				(path "/d2d59a35-f247-4c0c-8216-204a300d797c"
+					(reference "TP1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 152.4 116.84 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "98f49b6c-4882-46b0-928c-63a6dcc7ff6e")
+		(property "Reference" "TP2"
+			(at 152.4 114.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 152.4 119.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_THTPad_D1.5mm_Drill0.7mm"
+			(at 152.4 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 152.4 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 152.4 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3df86116-bbff-4e8d-9019-0da59ebf041e")
+		)
+		(instances
+			(project "main-board"
+				(path "/d2d59a35-f247-4c0c-8216-204a300d797c"
+					(reference "TP2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "SPARE_42"
+		(at 154.94 101.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "64482512-2001-4a16-a18d-6c8f99aa8534")
+	)
+	(label "GND"
+		(at 154.94 116.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "388ca2cf-50a1-436c-9a59-398b64a4bbf9")
+	)
+	(wire
+		(pts
+			(xy 152.4 101.6) (xy 154.94 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9c279f2a-8509-4d32-852a-d3065d7262fd")
+	)
+	(wire
+		(pts
+			(xy 152.4 116.84) (xy 154.94 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6a670fbc-f994-414e-b35b-96e63a7998d3")
+	)
+	(text "ASSEMBLY NOTES\n1. U1: plug the DevKitC-1 with the USB ports facing the board edge. Connect its native \"USB\" port (not \"UART\") to the Pi.\n2. A1: Adafruit-order MAX98357A (LRC BCLK DIN GAIN SD GND VIN). GAIN/SD open = 9 dB, on. Speaker goes to the breakout screw terminal.\n3. J4 to Pi header: 1=pin 2 (5V), 2=pin 6 (GND), 3=pin 12 (GPIO18), 4=pin 35 (GPIO19), 5=pin 40 (GPIO21).\n4. J8 stick: 3V3, GND, X, Y, SW. Stick pots on 3V3 only, never 5 V.\n5. PI_5V (amp) and ESP_5V (LEDs) must never be joined. GND is common.\n6. R2-R10 are optional (DNP): firmware uses internal pull-ups."
+		(exclude_from_sim no)
+		(at 200.66 231.14 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "34c7a4be-941c-4ae3-a59b-b8392b2d04e8")
 	)
 	(sheet_instances
 		(path "/"

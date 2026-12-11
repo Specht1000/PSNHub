@@ -105,10 +105,10 @@ for hand soldering.
 | C1 | 1 | Electrolytic | 100–470 µF ≥ 6.3 V, LED 5 V bulk | Device:C_Polarized | Capacitor_THT:CP_Radial_D6.3mm_P2.50mm |
 | C2–C5 | 4 | Ceramic | 100 nF: U2 decoupling + stick ADC filters (RSTICK_X/Y) | Device:C | Capacitor_SMD:C_0805 |
 | R2–R12 | 11 | Resistor (DNP option) | 10 kΩ optional pull-ups | Device:R | Resistor_SMD:R_0805 |
-| A1 | 1 | MAX98357A breakout | Socket 1×7 header (**VERIFY** pinout of the bought breakout) | Connector_Generic:Conn_01x07 | PinSocket_1x07_P2.54mm_Vertical |
-| J3 | 1 | Speaker connector | JST-PH 2-pin | Connector_Generic:Conn_01x02 | Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical |
+| A1 | 1 | MAX98357A breakout | Socket 1×7, Adafruit order; GAIN/SD open; speaker on the breakout terminal | Connector_Generic:Conn_01x07 | PinSocket_1x07_P2.54mm_Vertical |
+| TP1, TP2 | 2 | Test pad | GPIO42 spare, GND | Connector:TestPoint | TestPoint_THTPad_D1.5mm_Drill0.7mm |
 | J4 | 1 | Pi I2S cable | JST-PH 5-pin (5V, GND, BCLK, LRC, DIN) → Dupont on Pi header | Conn_01x05 | JST_PH_B5B-PH-K_1x05 |
-| J5 | 1 | Left grip cable | JST-SH or FFC 12-pin (see below) | Conn_01x12 | JST_SH_SM12B-SRSS-TB (**VERIFY**) |
+| J5 | 1 | Left grip cable | JST-PH 12-pin, through-hole (hand soldering) | Conn_01x12 | JST_PH_B12B-PH-K_1x12_P2.00mm_Vertical |
 | J6 | 1 | Right shoulder cable | JST-PH 3-pin (R1, R2, GND) | Conn_01x03 | JST_PH_B3B-PH-K |
 | J7 | 1 | LED cable | JST-PH 3-pin (5V, DATA, GND) | Conn_01x03 | JST_PH_B3B-PH-K |
 | H1–H4 | 4 | Mounting hole | M2.5 | Mechanical:MountingHole | MountingHole_2.7mm_M2.5 |
@@ -121,7 +121,7 @@ for hand soldering.
 | SW5 | 1 | Tactile 6×6 mm | Select | Button_Switch_THT:SW_PUSH_6mm |
 | U1 | 1 | Analog thumbstick with push | Left stick (**VERIFY**) | custom |
 | C1, C2 | 2 | 100 nF | LSTICK_X/Y ADC filter (place near the ESP side is also fine) | C_0805 |
-| J1 | 1 | 12-pin cable to main board | mates with main J5 | JST-SH 12 |
+| J1 | 1 | 12-pin cable to main board | mates with main J5 | JST_PH_B12B-PH-K |
 | J2 | 1 | Left shoulder cable | JST-PH 3-pin (L1, L2, GND) | JST_PH_B3B-PH-K |
 | H1–H2 | 2 | Mounting hole M2.5 | | MountingHole_2.7mm_M2.5 |
 

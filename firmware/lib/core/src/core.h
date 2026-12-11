@@ -1,0 +1,73 @@
+// Hardware-free controller logic, unit-tested on the PC (pio test -e native).
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+
+namespace core {
+
+// ---------------------------------------------------------------- buttons
+// Integrating debouncer: the state flips only after `threshold` equal samples.
+class Debouncer {
+ public:
+  explicit Debouncer(uint8_t threshold = 5) : threshold_(threshold) {}
+  // `rawPressed` is the electrical reading already inverted (true = pressed).
+  bool update(bool rawPressed);
+  bool pressed() const { return state_; }
+
+ private:
+  uint8_t threshold_;
+  uint8_t count_ = 0;
+  bool state_ = false;
+};
+
+// ---------------------------------------------------------------- sticks
+struct AxisCalibration {
+  int center = 2048;  // raw ADC value at rest (measured at boot)
+  int min = 0;        // raw ADC value at full travel, low side
+  int max = 4095;     // raw ADC value at full travel, high side
+  int deadzone = 120; // raw counts around the centre treated as zero
+};
+
+// Maps a 12-bit ADC reading to -127..127 with a centre deadzone.
+int8_t mapAxis(int raw, const AxisCalibration& cal, bool invert = false);
+
+// Exponential moving average for noisy ADC readings (alpha = 1/2^shift).
+class Smoother {
+ public:
+  explicit Smoother(uint8_t shift = 2) : shift_(shift) {}
+  int update(int raw);
+
+ private:
+  uint8_t shift_;
+  int32_t acc_ = -1;
+};
+
+// ---------------------------------------------------------------- d-pad
+// HID hat switch: 0 = centre, 1 = up, then clockwise to 8 = up-left
+// (same values as arduino-esp32 HAT_* constants).
+uint8_t hatFromDpad(bool up, bool down, bool left, bool right);
+
+// ---------------------------------------------------------------- serial protocol
+// One newline-terminated JSON object per line, at most kMaxLine bytes.
+constexpr size_t kMaxLine = 512;
+
+enum class MsgType { Invalid, Ping, Led, Trophy, Stats };
+
+struct Message {
+  MsgType type = MsgType::Invalid;
+  int32_t seq = -1;
+  uint8_t rgb[3] = {0, 0, 0};
+  char grade = 0;  // 'P', 'G', 'S' or 'B' for trophy messages
+};
+
+// Parses one line. Returns false (and type Invalid) on unsupported input.
+bool parseMessage(const char* line, size_t len, Message& out);
+
+// Writes {"v":1,"type":"ack","seq":N} or an error reply into buf.
+size_t formatAck(char* buf, size_t size, int32_t seq);
+size_t formatError(char* buf, size_t size, int32_t seq, const char* code);
+
+// Trophy grade to an RGB colour (unknown grade = white).
+void gradeColor(char grade, uint8_t rgb[3]);
+
+}  // namespace core
