@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSNHub · Configuração</title>
+<style>
+  :root { --bg:#00091a; --brand:#003791; --accent:#0070d1; --glow:#53b1ff; --card:#0d1a2e; --line:#2b3d5c;
+          --text:#fff; --sub:#c5cdd8; --muted:#8f9bb0; --gold:#e7b53b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.45 "SST","Segoe UI","Noto Sans",system-ui,sans-serif; font-weight:300; color:var(--text);
+         background:linear-gradient(120deg,#000 0%,var(--brand) 60%,var(--bg) 100%) fixed; min-height:100vh; }
+  header { display:flex; align-items:center; gap:14px; padding:22px 28px; }
+  header b { letter-spacing:1px; font-weight:600; }
+  header span { color:var(--sub); }
+  header button { margin-left:auto; }
+  main { display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); padding:0 28px 28px; max-width:1400px; }
+  section { background:rgba(13,26,46,.85); border:1px solid var(--line); border-radius:22px; padding:20px 22px; }
+  h2 { margin:0 0 14px; font-size:13px; letter-spacing:1.3px; color:var(--muted); font-weight:400; }
+  dl { display:grid; grid-template-columns:auto 1fr; gap:6px 16px; margin:0; }
+  dt { color:var(--muted); } dd { margin:0; overflow-wrap:anywhere; }
+  label { display:block; color:var(--muted); font-size:13px; margin:12px 0 6px; }
+  input[type=text], input[type=password], input[type=url] { width:100%; padding:11px 14px; border-radius:12px; border:1px solid var(--line);
+         background:#00091a; color:var(--text); font:inherit; }
+  input:focus, button:focus-visible { outline:2px solid var(--glow); outline-offset:2px; }
+  button { font:inherit; padding:10px 20px; border-radius:24px; border:1px solid var(--line); background:transparent; color:var(--sub); cursor:pointer; }
+  button:hover { background:rgba(255,255,255,.12); }
+  button.primary, button.on { background:#fff; color:#000; border-color:#fff; }
+  button:disabled { opacity:.4; cursor:default; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; align-items:center; }
+  .big { font-size:22px; font-weight:400; margin-bottom:4px; }
+  .muted { color:var(--muted); font-size:14px; }
+  .bar { height:4px; background:var(--line); border-radius:2px; margin-top:10px; }
+  .bar i { display:block; height:4px; background:var(--accent); border-radius:2px; width:0; }
+  #pair { max-width:420px; margin:10vh auto; }
+  #pair input { font-size:28px; letter-spacing:10px; text-align:center; }
+  .msg { min-height:22px; margin-top:10px; color:var(--gold); font-size:14px; }
+  .swatch { display:inline-block; width:14px; height:14px; border-radius:7px; border:1px solid var(--muted); vertical-align:-2px; margin-right:6px; }
+</style>
+</head>
+<body>
+<header><b>PSNHub</b><span data-t="title">Configuração do aparelho</span><button id="logout" hidden data-t="logout">Sair</button></header>
+
+<section id="pair" hidden>
+  <h2 data-t="pairTitle">PAREAR</h2>
+  <p class="muted" data-t="pairHelp">Digite o código de 6 dígitos que aparece na aba Aparelho da tela do PSNHub.</p>
+  <input id="code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-label="Código">
+  <div class="row"><button class="primary" id="pairBtn" data-t="pairBtn">Entrar</button></div>
+  <div class="msg" id="pairMsg"></div>
+</section>
+
+<main id="app" hidden>
+  <section>
+    <h2 data-t="system">SISTEMA</h2>
+    <dl id="info"></dl>
+  </section>
+
+  <section>
+    <h2>PSN</h2>
+    <div class="big" id="psnState">—</div>
+    <div class="muted" id="psnStatus"></div>
+    <p class="muted" data-t="switchHelp">Para trocar de usuário, entre na PlayStation com a outra conta no navegador do PC, pegue o NPSSO dela e cole abaixo. O login salvo no aparelho passa a ser o novo; os troféus de cada conta ficam separados.</p>
+    <p><a href="https://ca.account.sony.com/api/v1/ssocookie" target="_blank" rel="noopener noreferrer" style="color:var(--glow)" data-t="npssoLink">Abrir a página do NPSSO da Sony ›</a></p>
+    <label for="npsso" data-t="npssoLabel">NPSSO (64 caracteres) — cole só aqui</label>
+    <input id="npsso" type="password" maxlength="64" autocomplete="off" spellcheck="false">
+    <div class="row">
+      <label style="margin:0"><input type="checkbox" id="remember" checked> <span data-t="remember">Lembrar no aparelho</span></label>
+    </div>
+    <div class="row">
+      <button class="primary" id="psnLogin" data-t="connect">Entrar / trocar de conta</button>
+      <button id="psnDisconnect" data-t="disconnect">Desconectar</button>
+      <button id="psnForget" data-t="forget">Esquecer login salvo</button>
+    </div>
+    <div class="msg" id="psnMsg"></div>
+  </section>
+
+  <section>
+    <h2>SPOTIFY</h2>
+    <div class="big" id="spState">—</div>
+    <ol class="muted" id="spSteps">
+      <li data-t="sp1">Crie um app em developer.spotify.com (Dashboard → Create app, marque “Web API”).</li>
+      <li><span data-t="sp2">Em Redirect URIs, adicione exatamente:</span> <code id="spRedirect"></code></li>
+      <li data-t="sp3">Copie o Client ID do app e cole abaixo.</li>
+    </ol>
+    <label for="spClient">Client ID</label>
+    <input id="spClient" type="text" maxlength="32" spellcheck="false" autocomplete="off">
+    <div class="row"><button id="spSave" data-t="save">Salvar</button></div>
+    <div class="row">
+      <button class="primary" id="spLogin" data-t="spLogin">Conectar Spotify</button>
+      <button id="spLogout" data-t="spLogout">Desconectar Spotify</button>
+    </div>
+    <div id="spPaste" hidden>
+      <p class="muted" data-t="spPasteHelp">Depois de autorizar, o navegador vai para um endereço 127.0.0.1 que não abre. Copie o endereço inteiro da barra e cole aqui:</p>
+      <input id="spRedirected" type="text" spellcheck="false" autocomplete="off" placeholder="http://127.0.0.1:43821/callback?code=…">
+      <div class="row"><button class="primary" id="spFinish" data-t="spFinish">Concluir</button></div>
+    </div>
+    <div class="msg" id="spMsg"></div>
+  </section>
+
+  <section>
+    <h2 data-t="appearance">APARÊNCIA</h2>
+    <div class="row" id="themes"></div>
+    <div class="row" id="langs"></div>
+  </section>
+
+  <section>
+    <h2 data-t="update">ATUALIZAÇÃO (OTA)</h2>
+    <div class="big" id="updState">—</div>
+    <div class="muted" id="updNotes"></div>
+    <div class="bar" id="updBar" hidden><i></i></div>
+    <div class="row">
+      <button id="updCheck" data-t="check">Verificar agora</button>
+      <button class="primary" id="updDownload" hidden data-t="download">Baixar</button>
+      <button class="primary" id="updInstall" hidden data-t="install">Instalar e reiniciar</button>
+    </div>
+    <label for="manifest" data-t="manifestLabel">Endereço do manifesto (HTTPS) — vazio desativa</label>
+    <input id="manifest" type="url" placeholder="https://…/manifest.json">
+    <div class="row"><button id="saveManifest" data-t="save">Salvar</button></div>
+    <label for="pkg" data-t="uploadLabel">Ou envie um pacote (.tar.gz) direto do PC</label>
+    <input id="pkg" type="file" accept=".gz,.tgz,application/gzip">
+    <label for="pkgVersion" data-t="versionLabel">Versão do pacote</label>
+    <input id="pkgVersion" type="text" placeholder="0.3.0">
+    <div class="row"><button id="upload" data-t="upload">Enviar pacote</button></div>
+    <div class="msg" id="updMsg"></div>
+  </section>
+</main>
+
+<script>
+"use strict";
+const T = {
+  en: { title:"Device setup", logout:"Sign out", pairTitle:"PAIR", pairHelp:"Type the 6-digit code shown on the PSNHub Device tab.",
+        pairBtn:"Sign in", system:"SYSTEM", switchHelp:"To switch user, sign in to PlayStation with the other account in this PC's browser, copy its NPSSO and paste it below. The device's saved login becomes the new one; each account keeps its own trophies.", npssoLink:"Open Sony's NPSSO page ›", npssoLabel:"NPSSO (64 characters) — paste only here", remember:"Remember on the device",
+        connect:"Sign in / switch account", disconnect:"Disconnect", forget:"Forget saved login", appearance:"APPEARANCE", update:"SOFTWARE UPDATE (OTA)",
+        check:"Check now", download:"Download", install:"Install and restart", manifestLabel:"Manifest address (HTTPS) — empty disables",
+        save:"Save", uploadLabel:"Or send a package (.tar.gz) from this PC", versionLabel:"Package version", upload:"Send package",
+        sp1:"Create an app at developer.spotify.com (Dashboard → Create app, tick “Web API”).", sp2:"Under Redirect URIs add exactly:",
+        sp3:"Copy the app's Client ID and paste it below.", spLogin:"Connect Spotify", spLogout:"Disconnect Spotify",
+        spPasteHelp:"After you authorise, the browser goes to a 127.0.0.1 address that does not open. Copy the whole address bar and paste it here:",
+        spFinish:"Finish" },
+  pt: {}
+};
+let lang = "pt", busy = false;
+const $ = id => document.getElementById(id);
+
+function applyLang() {
+  document.documentElement.lang = lang === "en" ? "en" : "pt-BR";
+  document.querySelectorAll("[data-t]").forEach(el => {
+    if (!el.dataset.pt) el.dataset.pt = el.textContent;
+    el.textContent = lang === "en" ? (T.en[el.dataset.t] || el.dataset.pt) : el.dataset.pt;
+  });
+}
+
+async function api(path, body, extra) {
+  const options = { method: body === undefined ? "GET" : "POST", credentials: "same-origin",
+                    headers: Object.assign({ "X-SpechtHub": "1" }, extra && extra.headers) };
+  if (body !== undefined) options.body = body instanceof Blob ? body : JSON.stringify(body);
+  const response = await fetch(path, options);
+  const data = await response.json().catch(() => ({}));
+  if (response.status === 401) { showPair(); throw new Error("pair"); }
+  if (!response.ok) throw new Error(data.error || response.status);
+  return data;
+}
+
+function showPair() { $("pair").hidden = false; $("app").hidden = true; $("logout").hidden = true; }
+function showApp() { $("pair").hidden = true; $("app").hidden = false; $("logout").hidden = false; }
+
+const updateText = u => ({
+  unconfigured: lang === "en" ? "No update source configured" : "Nenhuma fonte de atualização configurada",
+  checking: lang === "en" ? "Checking…" : "Procurando atualizações…",
+  upToDate: lang === "en" ? "Up to date" : "Sistema atualizado",
+  available: (lang === "en" ? "Version " : "Versão ") + u.version + (lang === "en" ? " available" : " disponível"),
+  downloading: (lang === "en" ? "Downloading " : "Baixando ") + Math.round(u.progress * 100) + "%",
+  ready: (lang === "en" ? "Version " : "Versão ") + u.version + (lang === "en" ? " ready to install" : " pronta para instalar"),
+  installing: lang === "en" ? "Installing… the device app restarts" : "Instalando… o app do aparelho vai reiniciar",
+  error: (lang === "en" ? "Update failed: " : "Falha na atualização: ") + u.error,
+  idle: lang === "en" ? "Waiting for the next check" : "Aguardando a próxima verificação"
+})[u.state] || u.state;
+
+function render(s) {
+  if (s.lang && s.lang !== lang) { lang = s.lang; applyLang(); }
+  const i = s.info || {};
+  const rows = [["Versão", "Version", "PSNHub " + (i.appVersion || "—")], ["Aparelho", "Device", i.model !== "—" ? i.model : i.host],
+                ["Sistema", "System", i.os], ["Kernel", "Kernel", (i.kernel || "") + " · " + (i.arch || "")],
+                ["Memória", "Memory", i.memory], ["Armazenamento livre", "Storage free", i.storage],
+                ["Temperatura", "Temperature", i.temperature], ["Ligado há", "Uptime", i.uptime], ["Qt", "Qt", i.qt]];
+  const dl = $("info"); dl.replaceChildren();
+  rows.forEach(([pt, en, value]) => {
+    const dt = document.createElement("dt"), dd = document.createElement("dd");
+    dt.textContent = lang === "en" ? en : pt; dd.textContent = value || "—"; dl.append(dt, dd);
+  });
+  const p = s.psn || {};
+  $("psnState").textContent = p.live ? (p.onlineId || "PSN") : p.busy ? (lang === "en" ? "Connecting…" : "Conectando…") : (lang === "en" ? "Disconnected" : "Desconectada");
+  $("psnStatus").textContent = p.status || "";
+  ["black", "blue", "white"].forEach(name => {
+    const b = $("theme-" + name);
+    b.classList.toggle("on", s.theme === name);
+    b.lastChild.textContent = lang === "en" ? { black:"Black", blue:"Blue", white:"White" }[name] : { black:"Preto", blue:"Azul", white:"Branco" }[name];
+  });
+  $("lang-pt").classList.toggle("on", s.lang === "pt"); $("lang-en").classList.toggle("on", s.lang === "en");
+  const u = s.update || {};
+  $("updState").textContent = updateText(u);
+  $("updNotes").textContent = u.notes || "";
+  $("updBar").hidden = u.state !== "downloading";
+  $("updBar").firstChild.style.width = Math.round((u.progress || 0) * 100) + "%";
+  $("updDownload").hidden = u.state !== "available";
+  $("updInstall").hidden = u.state !== "ready";
+  $("updCheck").disabled = u.state === "unconfigured" || u.state === "checking" || u.state === "downloading";
+  const sp = s.spotify || {};
+  $("spRedirect").textContent = sp.redirect || "";
+  $("spState").textContent = sp.connected ? (lang === "en" ? "Connected" : "Conectado")
+                           : sp.configured ? (lang === "en" ? "Not connected" : "Não conectado") : (lang === "en" ? "Not set up" : "Não configurado");
+  if (sp.error) $("spMsg").textContent = (lang === "en" ? "Error: " : "Erro: ") + (sp.error === "premium" ? (lang === "en" ? "Spotify Premium is required to control playback." : "É preciso Spotify Premium para controlar a reprodução.") : sp.error);
+  $("spLogin").disabled = !sp.configured;
+  $("spLogout").hidden = !sp.connected;
+  if (sp.connected) $("spPaste").hidden = true;
+  if (document.activeElement !== $("spClient")) $("spClient").value = sp.clientId || "";
+  if (document.activeElement !== $("manifest")) $("manifest").value = u.manifest || "";
+}
+
+async function refresh() {
+  if (busy) return;
+  try { render(await api("/api/status")); showApp(); } catch (e) { /* pairing screen already shown */ }
+}
+
+async function act(path, body, msgId, okText) {
+  try { render(await api(path, body)); if (msgId) $(msgId).textContent = okText || ""; }
+  catch (e) { if (msgId && e.message !== "pair") $(msgId).textContent = (lang === "en" ? "Error: " : "Erro: ") + e.message; }
+}
+
+$("pairBtn").onclick = async () => {
+  try { await api("/api/pair", { code: $("code").value.trim() }); $("code").value = ""; $("pairMsg").textContent = ""; refresh(); }
+  catch (e) { $("pairMsg").textContent = e.message === "wait" ? (lang === "en" ? "Too many attempts — wait a minute." : "Muitas tentativas — espere 1 minuto.")
+                                                             : (lang === "en" ? "Wrong code." : "Código incorreto."); }
+};
+$("code").addEventListener("keydown", e => { if (e.key === "Enter") $("pairBtn").click(); });
+$("logout").onclick = () => act("/api/logout", {}).then(showPair);
+$("psnLogin").onclick = () => {
+  const npsso = $("npsso").value.trim(); $("npsso").value = "";
+  act("/api/psn/login", { npsso, remember: $("remember").checked }, "psnMsg", lang === "en" ? "Sent to the device." : "Enviado ao aparelho.");
+};
+$("psnDisconnect").onclick = () => act("/api/psn/disconnect", {});
+$("psnForget").onclick = () => act("/api/psn/forget", {}, "psnMsg", lang === "en" ? "Saved login removed." : "Login salvo removido.");
+$("updCheck").onclick = () => act("/api/update/check", {});
+$("updDownload").onclick = () => act("/api/update/download", {});
+$("updInstall").onclick = () => act("/api/update/install", {});
+$("saveManifest").onclick = () => act("/api/settings", { updateUrl: $("manifest").value.trim() }, "updMsg", lang === "en" ? "Saved." : "Salvo.");
+$("spSave").onclick = () => act("/api/spotify/client", { clientId: $("spClient").value.trim() }, "spMsg", lang === "en" ? "Saved." : "Salvo.");
+$("spLogin").onclick = async () => {
+  try {
+    const data = await api("/api/spotify/login", {});
+    $("spPaste").hidden = false;
+    window.open(data.authUrl, "_blank", "noopener");
+  } catch (e) { $("spMsg").textContent = (lang === "en" ? "Error: " : "Erro: ") + e.message; }
+};
+$("spFinish").onclick = () => {
+  const url = $("spRedirected").value.trim(); $("spRedirected").value = "";
+  act("/api/spotify/callback", { url }, "spMsg", lang === "en" ? "Connected." : "Conectado.");
+};
+$("spLogout").onclick = () => act("/api/spotify/logout", {}, "spMsg", "");
+$("upload").onclick = async () => {
+  const file = $("pkg").files[0], version = $("pkgVersion").value.trim();
+  if (!file || !/^[0-9]+(\.[0-9]+)*$/.test(version)) { $("updMsg").textContent = lang === "en" ? "Pick a .tar.gz and type its version." : "Escolha o .tar.gz e digite a versão."; return; }
+  busy = true; $("updMsg").textContent = lang === "en" ? "Sending…" : "Enviando…";
+  try { render(await api("/api/update/upload", file, { headers: { "X-Version": version, "Content-Type": "application/gzip" } })); $("updMsg").textContent = lang === "en" ? "Package ready to install." : "Pacote pronto para instalar."; }
+  catch (e) { $("updMsg").textContent = (lang === "en" ? "Error: " : "Erro: ") + e.message; }
+  busy = false;
+};
+[["black", "#000"], ["blue", "#003791"], ["white", "#dfe5ee"]].forEach(([name, color]) => {
+  const b = document.createElement("button"); b.id = "theme-" + name;
+  const dot = document.createElement("span"); dot.className = "swatch"; dot.style.background = color;
+  b.append(dot, document.createTextNode(name)); b.onclick = () => act("/api/settings", { theme: name }); $("themes").append(b);
+});
+[["pt", "Português (BR)"], ["en", "English"]].forEach(([code, label]) => {
+  const b = document.createElement("button"); b.id = "lang-" + code; b.textContent = label;
+  b.onclick = () => act("/api/settings", { lang: code }); $("langs").append(b);
+});
+applyLang();
+refresh();
+setInterval(refresh, 3000);
+</script>
+</body>
+</html>

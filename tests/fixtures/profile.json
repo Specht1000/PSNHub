@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "source": "psn",
+  "onlineId": "DemoPlayer",
+  "level": 342,
+  "counts": {"platinum": 48, "gold": 215, "silver": 480, "bronze": 1820},
+  "games": [
+    {"title": "Ghost of Tsushima", "progress": 78},
+    {"title": "ASTRO BOT", "progress": 100},
+    {"title": "Returnal", "progress": 42}
+  ]
+}
