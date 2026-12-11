@@ -43,7 +43,7 @@ Prefer the official supply: Geekworm tests the X1200 with it. Subtotal ≈ **€
 | [Geekworm X1200 UPS for Pi 5](https://www.amazon.fr/s?k=Geekworm+X1200) (2 × 18650, 5.1 V / 5 A) – the bare "X1200 5V UPS Hat", not the X1200-C1 metal case or the 4-cell X1202 | 1 | €55.89 | The case is designed for this board |
 | [ESP32-S3-DevKitC-1 **N16R8**](https://www.amazon.fr/s?k=ESP32-S3-DevKitC-1+N16R8) | 1 | €10.99 | Must be the S3 with 16 MB flash / 8 MB PSRAM, PCB antenna, 2 × 22 pins, two USB-C |
 | [Gebildet KY-023 XY dual-axis joystick module pack](https://www.amazon.fr/s?k=Gebildet+XY+Dual+Axis+Joystick+Module) | 1 pack (2 used) | €9.99 | Measure the M3 holes on arrival |
-| [Tactile switches 6×6×5 mm, through-hole](https://www.amazon.fr/s?k=bouton+poussoir+6x6x5+traversant) (kit) | 1 kit (11 used) | €7 | 5 left grip, 6 right grip |
+| [100PCS tactile push button 4-pin 6×6×5 mm, through-hole](https://www.amazon.fr/s?k=100PCS+Touch+Push+Button+4Pin+6x6x5mm) | 1 pack (11 used) | €6.89 | 5 left grip, 6 right grip. Must be 5 mm tall: the printed caps are sized for it |
 | [Lever microswitches](https://www.amazon.fr/s?k=micro+switch+levier+mini) for L1/L2/R1/R2 | 4 | €1.50 | Pack of 10 is about €6 |
 | [WS2812B LED modules](https://www.amazon.fr/s?k=WS2812B+module+LED) | 3 | €7 / pack | Status light |
 | [Speaker 4 Ω, 3 W, 40 mm](https://www.amazon.fr/s?k=mini+haut-parleur+4+ohm+3W+40mm) | 1 | €6 / pack of 2 | Behind the back grille |
