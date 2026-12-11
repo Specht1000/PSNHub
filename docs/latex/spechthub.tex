@@ -303,10 +303,8 @@ core board every cable connector is on the bottom edge. Fabrication files
 \subsection{Open items before ordering}
 
 \begin{enumerate}
-  \item The outlines and mounting holes are provisional: replace
-        them with the case shapes, then re-place and re-route.
-  \item Buy the thumbsticks; replace the 5-pin headers if the sticks are to be
-        soldered on the board.
+  \item Measure the KY-023 thumbstick module (hole size and pattern) and
+        check its fit through the grip cut-outs.
   \item Confirm the DevKitC-1 revision (v1.0/v1.1) and the MAX98357A breakout
         pinout, and check the UPS/display GPIO use.
   \item Prototype the full pin map on a breadboard with the firmware.
@@ -314,6 +312,95 @@ core board every cable connector is on the bottom edge. Fabrication files
 \end{enumerate}
 
 % ---------------------------------------------------------------------------
+\section{Case}
+
+The case is an original two-shell design written in OpenSCAD
+(\texttt{hardware/case/spechthub-case.scad}); ready STL files are in
+\texttt{hardware/case/stl}. The screen sits in the middle and a grip on each
+side, symmetric above and below the screen. Overall size is about
+414\,$\times$\,116\,$\times$\,42\,mm.
+
+\subsection{Sources of the dimensions}
+
+\begin{itemize}
+  \item Screen: Waveshare 8.8inch DSI LCD drawing (2024-10-25): glass
+        240.50\,$\times$\,68.00\,mm, visible area 219.88\,$\times$\,55.72\,mm,
+        driver board 109\,$\times$\,64\,mm with four M2.5 holes, Raspberry Pi~5
+        on M2.5 standoffs 8\,mm behind the driver board.
+  \item Boards: positions, outlines and mounting holes come straight from the
+        KiCad files, so the case and the PCBs share one coordinate map.
+\end{itemize}
+
+\subsection{Parts}
+
+\begin{center}\small
+\begin{tabular}{@{}lp{0.62\linewidth}@{}}
+\toprule
+Part & Content \\
+\midrule
+Front shell & 2\,mm bezel over the glass, screen window, D-pad cross, face
+  buttons, Start/Select/Home, stick openings, LED window, shoulder slots,
+  inserts for the shell screws. \\
+Back shell & Bosses for the core board, grip boards, screen driver board and
+  thumbstick modules; Pi vents, speaker grille, USB-C opening, kickstand hinge. \\
+Button caps & Face buttons, small buttons and the D-pad cross, each with a
+  retaining flange. \\
+Kickstand & Right triangle (72\,mm legs) on a 2\,mm steel pin. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Internal stack}
+
+Measured from the outside of the back (z\,=\,0): 2.4\,mm back wall, core board
+at 5\,mm, KY-023 module PCBs at 18\,mm, Raspberry Pi~5 hanging behind the
+screen driver board, grip PCBs 12\,mm behind the front wall (6\,mm tactile
+switches plus printed caps), glass in a pocket under the bezel. The 42\,mm
+depth leaves room for the Pi's USB and Ethernet ports. The two shells split
+at 28\,mm and close with six M2.5 screws into heat-set inserts.
+
+\subsection{Thumbsticks}
+
+Each KY-023 module (34\,$\times$\,26\,mm, M3 holes 27\,$\times$\,20\,mm) sits on
+back-shell bosses; the stick passes through a cut-out in the grip PCB
+(28\,$\times$\,25\,mm left, 28\,$\times$\,22\,mm right) and a 26\,mm opening in
+the front. The module is wired to J3 with jumpers (its +5V pin to 3V3). The
+left module uses three screws because its fourth hole lies over the core board.
+
+\subsection{Kickstand}
+
+A right-triangle stand is hinged along a vertical axis on the back, beside the
+Pi vents. Folded, it lies flat on the back; swung out by 90\textdegree, its
+bottom leg rests on the table and the handheld leans back about 25\textdegree{}
+on the grip bottoms.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\linewidth]{case-front.png}
+  \caption{Front of the case.}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\linewidth]{case-layout.png}
+  \caption{Board placement seen from the front: grip PCBs (green), core board
+  (blue), Raspberry Pi~5 (orange), screen glass (black outline).}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\linewidth]{case-back.png}
+  \caption{Back with the kickstand open.}
+\end{figure}
+
+\subsection{To check before printing}
+
+\begin{itemize}
+  \item KY-023 hole size (sellers list M3, M3.5 and M4).
+  \item USB-C position, which depends on the UPS board (not chosen yet).
+  \item Speaker diameter and its mount behind the grille.
+\end{itemize}
+
 \section{Controller firmware}
 
 The firmware lives in \texttt{firmware/} (PlatformIO, Arduino core). The native
