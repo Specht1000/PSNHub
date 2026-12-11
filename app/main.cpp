@@ -2,6 +2,7 @@
 #include "DeviceSystem.h"
 #include "ConfigServer.h"
 #include "ControllerLink.h"
+#include "InputModeFilter.h"
 #include "SpotifyClient.h"
 #include <QCommandLineParser>
 #include <QDir>
@@ -56,6 +57,7 @@ int main(int argc, char *argv[]) {
     parser.addOption({"no-auto-connect", "Do not connect with the saved PSN login at startup"});
     parser.addOption({"smoke-test", "Load QML offscreen and exit"});
     parser.addOption({"screenshot", "Save an offscreen screenshot", "path"});
+    parser.addOption({"pad", "Send controller inputs after start, e.g. down,right (for screenshots)", "names"});
     parser.addOption({"tab", "Open a page at startup (0-6; 6 = Spotify)", "index"});
     parser.addOption({"theme", "Colour theme: black, blue or white (saved)", "name"});
     parser.addOption({"lang", "Interface language: pt or en (saved)", "code"});
@@ -96,11 +98,14 @@ int main(int argc, char *argv[]) {
     if (QStringList{"pt", "en"}.contains(parser.value("lang"))) window->setProperty("lang", parser.value("lang"));
     if (parser.isSet("tab")) window->setProperty("selectedTab", qBound(0, parser.value("tab").toInt(), 6));
     if (parser.isSet("fullscreen")) window->showFullScreen();
+    // Any touch or click switches the UI to touch mode (hides the focus aura).
+    InputModeFilter inputModeFilter(window);
+    app.installEventFilter(&inputModeFilter);
     const bool offline = parser.isSet("smoke-test") || parser.isSet("screenshot") || parser.isSet("demo");
     // Live trophies and stats only, never demo data. Home returns to the first page.
     if (!offline) {
         QObject::connect(&controllerLink, &ControllerLink::buttonPressed, window,
-            [window](const QString &name) { if (name == "home") window->setProperty("selectedTab", 0); });
+            [window](const QString &name) { QMetaObject::invokeMethod(window, "padInput", Q_ARG(QVariant, name)); });
         QObject::connect(&controller, &DashboardController::trophyEarned, &controllerLink, &ControllerLink::sendTrophy);
         QObject::connect(&controller, &DashboardController::libraryChanged, &controllerLink,
             [&] { controllerLink.sendStats(controller.devicePayload()); });
@@ -116,12 +121,20 @@ int main(int argc, char *argv[]) {
         QTimer::singleShot(400, window, [window] { window->setProperty("selectedTab", 4); });
         QTimer::singleShot(500, window, [window] { window->setProperty("selectedTab", 5); });
         QTimer::singleShot(550, window, [window] { window->setProperty("celebration", true); });
+        // Controller navigation (no "confirm": it could open links).
+        QTimer::singleShot(600, window, [window] {
+            for (const char *name : {"down", "right", "down", "left", "up", "next", "prev", "back"})
+                QMetaObject::invokeMethod(window, "padInput", Q_ARG(QVariant, QString::fromLatin1(name)));
+        });
         QTimer::singleShot(700, &app, &QCoreApplication::quit);
     }
     setup.setWindow(window);
     const int setupPort = parser.value("config-port").toInt();
     if (!parser.isSet("smoke-test") && !parser.isSet("screenshot") && setupPort > 0 && setupPort < 65536) setup.start(static_cast<quint16>(setupPort));
     if (parser.isSet("guide")) device.openGuide(parser.value("guide"));
+    if (parser.isSet("pad")) QTimer::singleShot(300, window, [window, names = parser.value("pad").split(',')] {
+        for (const auto &name : names) QMetaObject::invokeMethod(window, "padInput", Q_ARG(QVariant, name.trimmed()));
+    });
     if (parser.isSet("screenshot")) QTimer::singleShot(parser.isSet("guide") ? 6000 : 800, &app, [&] {
         const auto path = parser.value("screenshot");
         const auto directory = QFileInfo(path).absolutePath();

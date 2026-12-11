@@ -48,7 +48,8 @@ QString ControllerLink::buttonEvent(const QByteArray &line) {
     const auto json = QJsonDocument::fromJson(line).object();
     if (json.value("v").toInt() != 1 || json.value("type").toString() != "button") return {};
     const auto name = json.value("name").toString();
-    return name == "home" ? name : QString();
+    static const QStringList known{"home", "up", "down", "left", "right", "confirm", "back", "prev", "next"};
+    return known.contains(name) ? name : QString();
 }
 
 QByteArray ControllerLink::statsMessage(const QByteArray &payload) {

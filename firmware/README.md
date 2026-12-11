@@ -26,8 +26,10 @@ Firmware for the ESP32-S3-DevKitC-1 (N16R8) on the core board. Pin map:
 The Pi app sends these through `app/ControllerLink.cpp`: every live trophy and
 the stats after each library update (never demo data).
 
-Controller -> Pi: `{"v":1,"type":"button","name":"home"}` when Home is pressed
-(the app goes back to its first page).
+Controller -> Pi: `{"v":1,"type":"button","name":"..."}` for menu navigation:
+`up`/`down`/`left`/`right` from the d-pad or the left stick (past 80 of 127,
+repeating after 400 ms every 120 ms while held), `confirm` (South), `back`
+(East), `prev`/`next` (L1/R1) and `home` (the app goes back to its first page).
 
 Replies: `{"v":1,"type":"ack","seq":N}` or
 `{"v":1,"type":"error","seq":N,"code":"bad_message"|"too_long"}`.

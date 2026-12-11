@@ -140,6 +140,35 @@ void test_format_ack_and_error() {
   TEST_ASSERT_EQUAL_STRING("{\"v\":1,\"type\":\"error\",\"seq\":-1,\"code\":\"too_long\"}\n", buf);
 }
 
+void test_nav_direction() {
+  using core::NavDir;
+  TEST_ASSERT(core::navDirection(false, false, false, false, 0, 0) == NavDir::None);
+  TEST_ASSERT(core::navDirection(true, false, false, false, 0, 0) == NavDir::Up);
+  TEST_ASSERT(core::navDirection(false, false, false, true, 0, 0) == NavDir::Right);
+  // D-pad wins over the stick.
+  TEST_ASSERT(core::navDirection(false, true, false, false, -127, 0) == NavDir::Down);
+  // Stick: below threshold is nothing, dominant axis wins, Y negative = up.
+  TEST_ASSERT(core::navDirection(false, false, false, false, 70, -60) == NavDir::None);
+  TEST_ASSERT(core::navDirection(false, false, false, false, 30, -100) == NavDir::Up);
+  TEST_ASSERT(core::navDirection(false, false, false, false, -120, 90) == NavDir::Left);
+  TEST_ASSERT_EQUAL_STRING("left", core::navName(NavDir::Left));
+  TEST_ASSERT_NULL(core::navName(NavDir::None));
+}
+
+void test_nav_repeater() {
+  using core::NavDir;
+  core::NavRepeater r;
+  TEST_ASSERT_FALSE(r.update(NavDir::None, 0));
+  TEST_ASSERT_TRUE(r.update(NavDir::Down, 1000));      // first press fires
+  TEST_ASSERT_FALSE(r.update(NavDir::Down, 1399));     // held, before first repeat
+  TEST_ASSERT_TRUE(r.update(NavDir::Down, 1400));      // first repeat
+  TEST_ASSERT_FALSE(r.update(NavDir::Down, 1519));
+  TEST_ASSERT_TRUE(r.update(NavDir::Down, 1520));      // then every 120 ms
+  TEST_ASSERT_TRUE(r.update(NavDir::Left, 1530));      // new direction fires at once
+  TEST_ASSERT_FALSE(r.update(NavDir::None, 1540));
+  TEST_ASSERT_TRUE(r.update(NavDir::Left, 1550));      // release and press again
+}
+
 int main() {
   UNITY_BEGIN();
   RUN_TEST(test_debouncer_needs_threshold_samples);
@@ -159,5 +188,7 @@ int main() {
   RUN_TEST(test_parse_rejects_bad_version_and_type);
   RUN_TEST(test_parse_rejects_too_long);
   RUN_TEST(test_format_ack_and_error);
+  RUN_TEST(test_nav_direction);
+  RUN_TEST(test_nav_repeater);
   return UNITY_END();
 }

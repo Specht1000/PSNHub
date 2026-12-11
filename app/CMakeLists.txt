@@ -1,7 +1,7 @@
 # Keep QML import scanning scoped to application sources, outside local SDKs.
 qt_add_executable(SpechtHub main.cpp DashboardController.cpp DashboardController.h Profile.cpp Profile.h Stats.cpp Stats.h
     DeviceSystem.cpp DeviceSystem.h GuideParser.cpp GuideParser.h ConfigServer.cpp ConfigServer.h SpotifyClient.cpp SpotifyClient.h
-    ControllerLink.cpp ControllerLink.h)
+    ControllerLink.cpp ControllerLink.h InputModeFilter.h)
 qt_add_resources(SpechtHub "interface" PREFIX "/" BASE "${PROJECT_SOURCE_DIR}"
     FILES "${PROJECT_SOURCE_DIR}/spechthub/qml/Main.qml" "${PROJECT_SOURCE_DIR}/spechthub/web/index.html")
 target_link_libraries(SpechtHub PRIVATE Qt6::Quick Qt6::QuickControls2 Qt6::Network Qt6::SerialPort)

@@ -21,7 +21,8 @@ public:
     static QByteArray trophyMessage(const QString &type, int seq);
     static QByteArray statsMessage(const QByteArray &payload);
     // Parses one line from the firmware; returns the button name for
-    // {"v":1,"type":"button","name":"home"}, otherwise an empty string.
+    // {"v":1,"type":"button","name":"home"} (also up/down/left/right,
+    // confirm, back, prev, next), otherwise an empty string.
     static QString buttonEvent(const QByteArray &line);
     // True for the controller's USB serial port. The firmware reports
     // manufacturer "SpechtHub" and product "PSNHub Controller"; Espressif's

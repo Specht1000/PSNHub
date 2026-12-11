@@ -190,6 +190,31 @@ struct Report {
   }
 };
 
+// Menu events for the app (the HID report alone does not reach Qt).
+struct AppButton {
+  int8_t hidButton;
+  const char* name;
+};
+const AppButton kAppButtons[] = {
+    {BUTTON_A, "confirm"}, {BUTTON_B, "back"}, {BUTTON_TL, "prev"},
+    {BUTTON_TR, "next"},   {BUTTON_MODE, "home"},
+};
+core::NavRepeater navRepeater;
+
+void sendAppEvents(const Report& r, const bool dpad[4]) {
+  static uint32_t lastButtons = 0;
+  char out[64];
+  for (const AppButton& b : kAppButtons) {
+    uint32_t mask = 1UL << b.hidButton;
+    if ((r.buttons & mask) && !(lastButtons & mask))
+      reply(out, core::formatButton(out, sizeof(out), b.name));
+  }
+  lastButtons = r.buttons;
+  core::NavDir dir = core::navDirection(dpad[0], dpad[1], dpad[2], dpad[3], r.lx, r.ly);
+  if (navRepeater.update(dir, millis()))
+    reply(out, core::formatButton(out, sizeof(out), core::navName(dir)));
+}
+
 Report readReport() {
   Report r{};
   bool dpad[4] = {false, false, false, false};  // up, down, left, right
@@ -202,19 +227,12 @@ Report readReport() {
       r.buttons |= 1UL << kButtons[i].hidButton;
     }
   }
-  // Home also tells the app to go back to its first page.
-  static bool homeWasPressed = false;
-  bool homePressed = r.buttons & (1UL << BUTTON_MODE);
-  if (homePressed && !homeWasPressed) {
-    char out[64];
-    reply(out, core::formatButton(out, sizeof(out), "home"));
-  }
-  homeWasPressed = homePressed;
   r.hat = core::hatFromDpad(dpad[0], dpad[1], dpad[2], dpad[3]);
   r.lx = readAxis(axes[0]);
   r.ly = readAxis(axes[1]);
   r.rx = readAxis(axes[2]);
   r.ry = readAxis(axes[3]);
+  sendAppEvents(r, dpad);
   return r;
 }
 

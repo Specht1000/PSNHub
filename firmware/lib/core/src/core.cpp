@@ -165,6 +165,43 @@ size_t formatAck(char* buf, size_t size, int32_t seq) {
   return n > 0 ? static_cast<size_t>(n) : 0;
 }
 
+NavDir navDirection(bool up, bool down, bool left, bool right, int8_t x, int8_t y) {
+  if (up != down) return up ? NavDir::Up : NavDir::Down;
+  if (left != right) return left ? NavDir::Left : NavDir::Right;
+  int ax = x < 0 ? -x : x;
+  int ay = y < 0 ? -y : y;
+  if (ax < kNavThreshold && ay < kNavThreshold) return NavDir::None;
+  if (ay >= ax) return y < 0 ? NavDir::Up : NavDir::Down;
+  return x < 0 ? NavDir::Left : NavDir::Right;
+}
+
+const char* navName(NavDir d) {
+  switch (d) {
+    case NavDir::Up: return "up";
+    case NavDir::Down: return "down";
+    case NavDir::Left: return "left";
+    case NavDir::Right: return "right";
+    default: return nullptr;
+  }
+}
+
+bool NavRepeater::update(NavDir d, uint32_t nowMs) {
+  if (d == NavDir::None) {
+    last_ = NavDir::None;
+    return false;
+  }
+  if (d != last_) {
+    last_ = d;
+    next_ = nowMs + kNavFirstRepeatMs;
+    return true;
+  }
+  if (static_cast<int32_t>(nowMs - next_) >= 0) {
+    next_ = nowMs + kNavRepeatMs;
+    return true;
+  }
+  return false;
+}
+
 size_t formatButton(char* buf, size_t size, const char* name) {
   int n = snprintf(buf, size, "{\"v\":1,\"type\":\"button\",\"name\":\"%s\"}\n", name);
   return n > 0 ? static_cast<size_t>(n) : 0;

@@ -54,6 +54,147 @@ ApplicationWindow {
         readonly property color lines: light ? "#0070d1" : "#53b1ff"
     }
     property int selectedTab: 0
+
+    // ------------------------------------------------------------ controller navigation
+    // "pad": the focused item shows an aura and moves with the d-pad/stick.
+    // "touch": set from C++ on any touch or click; the aura disappears until
+    // the next controller input.
+    property string inputMode: "touch"
+    property Item navItem: null
+
+    function navIsButton(o) { return o && ("autoExclusive" in o) && typeof o.clicked === "function" }
+    function navTypeIs(o, name) { return o && String(o).indexOf(name) === 0 }
+    // Item that reacts to a tap: a button, an item with a TapHandler, or the
+    // parent of a MouseArea. Returns the function that activates it, or null.
+    function navAction(it) {
+        if (!it.visible || !it.enabled || it.width < 8 || it.height < 8) return null
+        if (navIsButton(it)) return function() { it.clicked() }
+        if (navTypeIs(it, "QQuickMouseArea")) return null
+        for (let i = 0; i < it.data.length; i++) {
+            const d = it.data[i]
+            if (navTypeIs(d, "QQuickTapHandler") && d.enabled) return function() { d.tapped(null, Qt.LeftButton) }
+            if (navTypeIs(d, "QQuickMouseArea") && d.enabled && d.visible && d.width >= it.width - 2 && d.height >= it.height - 2)
+                return function() { d.clicked(null) }
+        }
+        return null
+    }
+    // Visible on screen: inside the window and inside every clipping ancestor.
+    function navOnScreen(it) {
+        const c = it.mapToItem(null, it.width / 2, it.height / 2)
+        if (c.x < 0 || c.y < 0 || c.x > root.width || c.y > root.height) return false
+        for (let p = it.parent; p; p = p.parent) {
+            if (!p.clip) continue
+            const q = p.mapFromItem(null, c.x, c.y)
+            if (q.x < 0 || q.y < 0 || q.x > p.width || q.y > p.height) return false
+        }
+        return true
+    }
+    function navCollect(it, out) {
+        if (!it || !it.visible || it === navAura) return
+        if (navAction(it) && navOnScreen(it)) out.push(it)
+        for (let i = 0; i < it.children.length; i++) navCollect(it.children[i], out)
+    }
+    function navCandidates() {
+        const out = []
+        // An open dialog takes the navigation.
+        if (loginDialog.opened) navCollect(loginDialog.contentItem, out)
+        if (out.length === 0) navCollect(scene, out)
+        return out
+    }
+    function navCenter(it) { return it.mapToItem(null, it.width / 2, it.height / 2) }
+    function navScroll(dir) {
+        for (let p = navItem ? navItem.parent : null; p; p = p.parent) {
+            if (!("contentY" in p) || !("contentHeight" in p)) continue
+            const step = 160
+            if ((dir === "down" || dir === "up") && p.contentHeight > p.height) {
+                p.contentY = Math.max(p.originY, Math.min(p.originY + p.contentHeight - p.height, p.contentY + (dir === "down" ? step : -step)))
+                return true
+            }
+            if ((dir === "left" || dir === "right") && p.contentWidth > p.width) {
+                p.contentX = Math.max(p.originX, Math.min(p.originX + p.contentWidth - p.width, p.contentX + (dir === "right" ? step : -step)))
+                return true
+            }
+        }
+        return false
+    }
+    function navMove(dir, retry) {
+        const items = navCandidates()
+        if (items.length === 0) return
+        if (!navItem || items.indexOf(navItem) < 0) {
+            // Start at the top-left item of what is on screen.
+            items.sort(function(a, b) { const ca = navCenter(a), cb = navCenter(b); return (ca.y - cb.y) * 4 + (ca.x - cb.x) })
+            navItem = items[0]; return
+        }
+        const from = navCenter(navItem)
+        let best = null, bestScore = 1e9
+        for (const it of items) {
+            if (it === navItem) continue
+            const c = navCenter(it), dx = c.x - from.x, dy = c.y - from.y
+            const main = dir === "left" ? -dx : dir === "right" ? dx : dir === "up" ? -dy : dy
+            const side = (dir === "left" || dir === "right") ? Math.abs(dy) : Math.abs(dx)
+            if (main < 4) continue
+            const score = main + side * 2
+            if (score < bestScore) { bestScore = score; best = it }
+        }
+        if (best) navItem = best
+        else if (!retry && navScroll(dir)) Qt.callLater(function() { root.navMove(dir, true) })
+    }
+    // Controller input, from the ESP32-S3 serial link or the keyboard.
+    function padInput(name) {
+        if (inputMode !== "pad") {
+            inputMode = "pad"
+            if (navItem && navCandidates().indexOf(navItem) >= 0) return   // first input only shows the aura
+            navItem = null
+            if (name !== "home") { navMove("down"); return }
+        }
+        switch (name) {
+        case "up": case "down": case "left": case "right": navMove(name); break
+        case "confirm": { const a = navItem ? navAction(navItem) : null; if (a) a(); break }
+        case "back":
+            if (loginDialog.opened) loginDialog.close()
+            else selectedTab = 0
+            break
+        case "prev": selectedTab = (selectedTab + 5) % 6; navItem = null; break
+        case "next": selectedTab = (selectedTab + 1) % 6; navItem = null; break
+        case "home": selectedTab = 0; navItem = null; break
+        }
+    }
+    onSelectedTabChanged: if (inputMode === "pad") Qt.callLater(function() { if (!root.navItem || root.navCandidates().indexOf(root.navItem) < 0) { root.navItem = null; root.navMove("down") } })
+
+    // The aura around the focused item (controller mode only).
+    Rectangle {
+        id: navAura
+        parent: Overlay.overlay
+        z: 1000
+        visible: root.inputMode === "pad" && !!root.navItem && root.navItem.visible
+        property rect r: Qt.rect(0, 0, 0, 0)
+        x: r.x - 6; y: r.y - 6; width: r.width + 12; height: r.height + 12
+        radius: 16; color: "transparent"
+        border.width: 3; border.color: ps.focus
+        Behavior on x { NumberAnimation { duration: 90; easing.type: Easing.OutCubic } }
+        Behavior on y { NumberAnimation { duration: 90; easing.type: Easing.OutCubic } }
+        Behavior on width { NumberAnimation { duration: 90 } }
+        Behavior on height { NumberAnimation { duration: 90 } }
+        Rectangle {   // soft outer glow, pulsing
+            anchors.fill: parent; anchors.margins: -5; radius: 21
+            color: "transparent"; border.width: 5; border.color: ps.glow
+            SequentialAnimation on opacity {
+                running: navAura.visible; loops: Animation.Infinite
+                NumberAnimation { from: 0.15; to: 0.55; duration: 900; easing.type: Easing.InOutSine }
+                NumberAnimation { from: 0.55; to: 0.15; duration: 900; easing.type: Easing.InOutSine }
+            }
+        }
+        // Follows the item while lists scroll or the window resizes.
+        Timer {
+            interval: 33; repeat: true; running: navAura.visible || root.inputMode === "pad"
+            onTriggered: {
+                const it = root.navItem
+                if (!it) return
+                const p = it.mapToItem(navAura.parent, 0, 0), q = it.mapToItem(navAura.parent, it.width, it.height)
+                navAura.r = Qt.rect(p.x, p.y, q.x - p.x, q.y - p.y)
+            }
+        }
+    }
     Binding { target: spotify; property: "active"; value: root.selectedTab === 6 }
     property double nowMs: Date.now()
     Timer { interval: 500; repeat: true; running: root.selectedTab === 6 && !!spotify.player.playing; onTriggered: root.nowMs = Date.now() }
@@ -208,6 +349,16 @@ ApplicationWindow {
     Item {
         id: scene
         width: 1920; height: 480
+        focus: true
+        // Keyboard stands in for the controller on a desktop.
+        Keys.onPressed: (event) => {
+            const map = { [Qt.Key_Up]: "up", [Qt.Key_Down]: "down", [Qt.Key_Left]: "left", [Qt.Key_Right]: "right",
+                          [Qt.Key_Return]: "confirm", [Qt.Key_Enter]: "confirm", [Qt.Key_Space]: "confirm",
+                          [Qt.Key_Escape]: "back", [Qt.Key_Backspace]: "back",
+                          [Qt.Key_PageUp]: "prev", [Qt.Key_PageDown]: "next", [Qt.Key_Home]: "home" }
+            const name = map[event.key]
+            if (name) { root.padInput(name); event.accepted = true }
+        }
         scale: Math.min(root.width / width, root.height / height)
         anchors.centerIn: parent
         Rectangle {
