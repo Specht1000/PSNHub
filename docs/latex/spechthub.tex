@@ -265,14 +265,61 @@ Pin & Signal & Pin & Signal & Pin & Signal \\
 \end{tabular}
 \end{center}
 
-\subsection{Open items before layout}
+\subsection{Layout (v1)}
+
+Both boards are two-layer, 1.6\,mm FR-4, routed with Freerouting 2.6 and
+checked with KiCad's DRC (0 violations). Rules: 0.2\,mm clearance, 0.3\,mm
+signal tracks, 0.8/0.4\,mm vias. The two 5\,V nets (\texttt{PI\_5V} for the
+amplifier, \texttt{ESP\_5V} for the LEDs) belong to a \texttt{POWER} net class
+with 0.6\,mm tracks, 0.25\,mm clearance and 1.0/0.5\,mm vias. A solid GND pour
+covers the back layer and connects GND pads directly (no thermal spokes).
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Board & Size (mm) & Track segments & Vias & DRC \\
+\midrule
+Main (right grip) & 130 $\times$ 80 & 272 & 30 & 0 \\
+Left grip & 90 $\times$ 80 & 65 & 3 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The DevKitC-1 sits with its USB ports at the board's left edge, so the cable
+to the Pi clears the Start/Home buttons. Face buttons form a diamond on the
+right, the stick header is below them and every cable connector is on the
+bottom edge. Fabrication files (Gerber X2, Excellon PTH/NPTH, one zip per
+board) are in \texttt{hardware/<board>/gerbers}.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\linewidth]{main-board-front.png}
+  \caption{Main board, front copper and silkscreen.}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.75\linewidth]{main-board-back.png}
+  \caption{Main board, back copper (GND pour).}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.6\linewidth]{left-grip-front.png}
+  \caption{Left grip board, front copper and silkscreen.}
+\end{figure}
+
+\subsection{Open items before ordering}
 
 \begin{enumerate}
-  \item Confirm the DevKitC-1 revision (v1.0/v1.1) and USB connector.
-  \item Buy the thumbsticks and replace the 5-pin headers with real footprints.
-  \item Confirm the MAX98357A breakout pinout and the UPS/display GPIO use.
-  \item Take board outlines from the case design.
+  \item The outlines and mounting holes are provisional rectangles: replace
+        them with the case shapes, then re-place and re-route.
+  \item Buy the thumbsticks; replace the 5-pin headers if the sticks are to be
+        soldered on the board.
+  \item Confirm the DevKitC-1 revision (v1.0/v1.1) and the MAX98357A breakout
+        pinout, and check the UPS/display GPIO use.
   \item Prototype the full pin map on a breadboard with the firmware.
+  \item Check the boards in KiCad's 3D viewer (sockets, connector heights).
 \end{enumerate}
 
 % ---------------------------------------------------------------------------
@@ -335,7 +382,8 @@ and are never shown as live account data.
   \item[\checkmark] Main and left-grip schematics.
   \item[$\square$] Deploy and calibrate on the Pi 5 touchscreen; raspotify output.
   \item[\checkmark] ESP32-S3 firmware v0.1: HID gamepad, LEDs, serial link (untested on hardware).
-  \item[$\square$] PCB layout and order; enclosure design and print.
+  \item[\checkmark] PCB layout v1: routed, DRC clean, Gerbers exported (provisional outlines).
+  \item[$\square$] Enclosure design; final outlines; PCB order.
 \end{itemize}
 
 \bigskip
