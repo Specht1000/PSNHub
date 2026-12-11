@@ -21,7 +21,7 @@ and trust in the exact part.
 | Item | Qty | Price (each) | Note |
 |------|-----|--------------|------|
 | [8.8inch DSI LCD](https://www.waveshare.com/8.8inch-DSI-LCD.htm) (SKU 28982, 1920×480, touch, optical bonding, toughened glass) | 1 | $79.99 (≈ €75) | The case is drawn from this screen. Shipped from China: add shipping and 20 % import VAT (≈ €95–110 total). Check that a Pi 5 DSI cable is included |
-| [Official Raspberry Pi 5 display cable, 22-pin to 15-pin ("Standard–Mini"), 200 mm](https://www.kubii.com/fr/recherche?controller=search&s=nappe+raspberry+pi+5+ecran) – buy at Kubii, the Waveshare one is discontinued | 1 | ≈ €2 | Only if the screen comes without one |
+| [Official Raspberry Pi camera/display cable **Standard–Mini** (15-pin to 22-pin), 200 mm](https://www.kubii.com/fr/recherche?controller=search&s=nappe+camera+standard+mini) – the Kubii "Nappe DSI / MIPI écran pour Pi 5" is 22-to-22 pin and does **not** fit this screen | 1 | ≈ €2 | Only if the screen comes without one |
 
 Cheaper alternative: [8.8-DSI-TOUCH-A](https://www.waveshare.com/8.8-DSI-TOUCH-A.htm)
 (SKU 33641, plain glass, 22-pin cable included), about €72 on AliExpress. The case
