@@ -45,7 +45,7 @@ Prefer the official supply: Geekworm tests the X1200 with it. Subtotal ≈ **€
 | [Gebildet KY-023 XY dual-axis joystick module pack](https://www.amazon.fr/s?k=Gebildet+XY+Dual+Axis+Joystick+Module) | 1 pack (2 used) | €9.99 | Measure the M3 holes on arrival |
 | [100PCS tactile push button 4-pin 6×6×5 mm, through-hole](https://www.amazon.fr/s?k=100PCS+Touch+Push+Button+4Pin+6x6x5mm) | 1 pack (11 used) | €6.89 | 5 left grip, 6 right grip. Must be 5 mm tall: the printed caps are sized for it |
 | [10 PCS micro switch SPDT 5 A with roller lever](https://www.amazon.fr/s?k=10+PCS+Micro+Switch+Limit+Switch+SPDT+5A+roller+lever) (≈ 20 × 10 mm body) for L1/L2/R1/R2 | 1 pack (4 used) | €6.49 | Wire COM to GND and NO to the grip input; the roller lever can be bent flat. Fits the 30 mm shoulder slots |
-| [WS2812B LED modules](https://www.amazon.fr/s?k=WS2812B+module+LED) | 3 | €7 / pack | Status light |
+| [BTF-LIGHTING WS2812B strip, 144 LED/m, 5 V, 1 m](https://www.amazon.fr/s?k=BTF-LIGHTING+WS2812B+144LED+1M) | 1 (cut 3 LEDs, ≈ 21 mm) | €14.99 | Status light behind the 28 mm window under the screen; cut on the copper pads, solder 5 V / DIN / GND |
 | [Speaker 4 Ω, 3 W, 40 mm](https://www.amazon.fr/s?k=mini+haut-parleur+4+ohm+3W+40mm) | 1 | €6 / pack of 2 | Behind the back grille |
 | [Female pin headers 2.54 mm, 1×40](https://www.amazon.fr/s?k=barrette+femelle+2.54+1x40) (cut to 2 × 22 + 1 × 7) | 3 strips | €6 / pack | DevKitC-1 socket and amp socket |
 | [Dupont jumper wires F-F, 20 cm](https://www.amazon.fr/s?k=cable+dupont+femelle+femelle) | 1 pack | €5 | KY-023 modules to J3 |
@@ -54,7 +54,7 @@ Prefer the official supply: Geekworm tests the X1200 with it. Subtotal ≈ **€
 | [GERUI MAX98357A I2S 3W amplifier module, 2-pack + 20 Dupont cables](https://www.amazon.fr/s?k=GERUI+MAX98357A+I2S) | 1 pack | €7.85 | Pin order LRC, BCLK, DIN, GAIN, SD, GND, Vin, same as Adafruit 3006 and socket A1 on the core board |
 | [USB-C data cable](https://www.amazon.fr/s?k=cable+USB-C+donnees) | 1 | €6 | Flashing the ESP32 from the PC |
 
-Subtotal ≈ **€147**.
+Subtotal ≈ **€155**.
 
 ## NKON – [nkon.nl](https://www.nkon.nl) (genuine cells, ships to France)
 
@@ -95,7 +95,7 @@ LCSC in the same checkout as the boards).
 |------|----------|----------|
 | Waveshare (screen) | ≈ €75 | + shipping and import VAT |
 | Kubii | €19 | €3.90 |
-| Amazon.fr | €147 | usually free |
+| Amazon.fr | €155 | usually free |
 | NKON | €10 | ≈ €8 |
 | JLCPCB + LCSC | €30 | included |
-| **Total** | **≈ €300** plus screen shipping/VAT (+ €20 filament if printing) | |
+| **Total** | **≈ €308** plus screen shipping/VAT (+ €20 filament if printing) | |
