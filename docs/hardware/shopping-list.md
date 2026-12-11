@@ -100,11 +100,11 @@ LCSC in the same checkout as the boards).
 | [Magnetic Phillips precision screwdriver set, 4 pieces](https://www.amazon.fr/s?k=Magnetic+Phillips+Screwdriver+Set+4+Pieces+Precision+PH0) | 1 | €12.99 | PH0 for M2/M2.5, PH1 for M3 |
 | [Ainiv small flush side cutters](https://www.amazon.fr/s?k=Ainiv+Small+Side+Cutters) | 1 | €5.99 | Component leads, cable ties; not for the steel rod |
 | [HASKYY set of 2 cutters 18 mm](https://www.amazon.fr/s?k=HASKYY+Set+of+2+Professional+Cutters+18mm) | 1 | €9.75 | Cutting the female headers, cleaning prints |
-| [Junior hacksaw (scie à métaux junior)](https://www.amazon.fr/s?k=scie+a+metaux+junior) | 1 | ≈ €7 | Cutting the 2 mm stainless rod to 90 mm (side cutters cannot cut it) |
+| [Junior mini hacksaw with 10 blades](https://www.amazon.fr/s?k=Junior+Mini+Hacksaw+Hand+Saw+with+10+Blade) | 1 | €8.59 | Cutting the 2 mm stainless rod to 90 mm (side cutters cannot cut it) |
 | [Swpeet 26-piece sanding and file set](https://www.amazon.fr/s?k=Swpeet+26+Pieces+Sanding+Paper+File) | 1 | €14.69 | Rod ends, header cuts, print cleanup |
 | Soldering iron, solder, flux, tweezers, wick, multimeter | – | – | Use the university lab |
 
-Subtotal ≈ **€61**.
+Subtotal ≈ **€63**.
 
 ## Total
 
@@ -115,5 +115,5 @@ Subtotal ≈ **€61**.
 | Amazon.fr | €194 | usually free |
 | NKON | €2.50 | ≈ €8 |
 | JLCPCB + LCSC | €30 | included |
-| Tools | €61 | usually free |
-| **Total** | **≈ €401** plus screen shipping/VAT (+ €20 filament if printing) | |
+| Tools | €63 | usually free |
+| **Total** | **≈ €403** plus screen shipping/VAT (+ €20 filament if printing) | |
