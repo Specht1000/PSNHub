@@ -1,4 +1,4 @@
-// Pin map: must match hardware/main-board and docs/hardware/pcb-spec.md.
+// Pin map: must match hardware/core-board and docs/hardware/pcb-spec.md.
 #pragma once
 #include <stdint.h>
 

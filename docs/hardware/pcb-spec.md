@@ -18,8 +18,9 @@ hand before layout is frozen. No board should be ordered from this draft alone.
 Physical layout: screen in the middle (~30 cm wide unit), one grip on each side.
 That gives **three PCBs**:
 
-- **Main board (right grip):** DevKitC-1 socket, right-hand controls, LED driver, amp, connectors.
-- **Left grip board:** left stick, D-pad, L1/L2/L3, Select. Passive, cabled to the main board.
+- **Core board (behind the screen, 110 × 58 mm):** DevKitC-1 socket, optional pull-ups, LED driver, amp, all cables (Pi I2S, LEDs, both grips).
+- **Left grip board:** left stick, D-pad, L shoulder, Select. Passive, 12-pin cable to core J5.
+- **Right grip board:** right stick, South/East/West/North, R shoulder, Start, Home. Passive, 14-pin cable to core J9.
 - **Shoulder buttons:** microswitches wired by cable (or small daughter boards).
 
 ## 2. ESP32-S3-DevKitC-1 pin assignment
@@ -92,24 +93,22 @@ KiCad library names are suggestions (**VERIFY** each exists in the installed
 KiCad 9/10 libraries and matches the bought part). Prefer through-hole / large SMD
 for hand soldering.
 
-### Main board
+### Core board
 
 | Ref | Qty | Part | Value / note | Symbol | Footprint |
 |-----|-----|------|-------------|--------|-----------|
 | J1, J2 | 2 | Female header 1×22, 2.54 mm | DevKitC-1 socket; rows 22.86 mm apart (vendor footprint, drawn as one symbol U1) | Connector_Generic:Conn_01x22 | Connector_PinSocket_2.54mm:PinSocket_1x22_P2.54mm_Vertical |
-| SW1–SW4 | 4 | Tactile 6×6 mm | South/East/West/North | Switch:SW_Push | Button_Switch_THT:SW_PUSH_6mm |
-| SW5, SW6 | 2 | Tactile 6×6 mm | Start, Home | Switch:SW_Push | Button_Switch_THT:SW_PUSH_6mm |
 | U1 | 1 | Analog thumbstick with push (PS4-style 3D, 2 × 10 kΩ pots) | Right stick; footprint **VERIFY** from the bought part, or use a 5-pin header to a stick module | custom | custom / PinHeader_1x05 |
 | U2 | 1 | 74AHCT1G125 | 3.3 V → 5 V LED data buffer | 74xGxx:74AHCT1G125 | Package_TO_SOT_SMD:SOT-23-5 |
 | R1 | 1 | Resistor | 330–470 Ω, LED data series | Device:R | Resistor_SMD:R_0805 |
 | C1 | 1 | Electrolytic | 100–470 µF ≥ 6.3 V, LED 5 V bulk | Device:C_Polarized | Capacitor_THT:CP_Radial_D6.3mm_P2.50mm |
-| C2–C5 | 4 | Ceramic | 100 nF: U2 decoupling + stick ADC filters (RSTICK_X/Y) | Device:C | Capacitor_SMD:C_0805 |
+| C2 | 1 | Ceramic | 100 nF: U2 decoupling | Device:C | Capacitor_SMD:C_0805 |
 | R2–R12 | 11 | Resistor (DNP option) | 10 kΩ optional pull-ups | Device:R | Resistor_SMD:R_0805 |
 | A1 | 1 | MAX98357A breakout | Socket 1×7, Adafruit order; GAIN/SD open; speaker on the breakout terminal | Connector_Generic:Conn_01x07 | PinSocket_1x07_P2.54mm_Vertical |
 | TP1, TP2 | 2 | Test pad | GPIO42 spare, GND | Connector:TestPoint | TestPoint_THTPad_D1.5mm_Drill0.7mm |
 | J4 | 1 | Pi I2S cable | JST-PH 5-pin (5V, GND, BCLK, LRC, DIN) → Dupont on Pi header | Conn_01x05 | JST_PH_B5B-PH-K_1x05 |
 | J5 | 1 | Left grip cable | JST-PH 12-pin, through-hole (hand soldering) | Conn_01x12 | JST_PH_B12B-PH-K_1x12_P2.00mm_Vertical |
-| J6 | 1 | Right shoulder cable | JST-PH 3-pin (R1, R2, GND) | Conn_01x03 | JST_PH_B3B-PH-K |
+| J9 | 1 | Right grip cable | JST-PH 14-pin, through-hole | Conn_01x14 | JST_PH_B14B-PH-K_1x14_P2.00mm_Vertical |
 | J7 | 1 | LED cable | JST-PH 3-pin (5V, DATA, GND) | Conn_01x03 | JST_PH_B3B-PH-K |
 | H1–H4 | 4 | Mounting hole | M2.5 | Mechanical:MountingHole | MountingHole_2.7mm_M2.5 |
 
@@ -121,12 +120,27 @@ for hand soldering.
 | SW5 | 1 | Tactile 6×6 mm | Select | Button_Switch_THT:SW_PUSH_6mm |
 | U1 | 1 | Analog thumbstick with push | Left stick (**VERIFY**) | custom |
 | C1, C2 | 2 | 100 nF | LSTICK_X/Y ADC filter (place near the ESP side is also fine) | C_0805 |
-| J1 | 1 | 12-pin cable to main board | mates with main J5 | JST_PH_B12B-PH-K |
+| J1 | 1 | 12-pin cable to core board | mates with core J5 | JST_PH_B12B-PH-K |
 | J2 | 1 | Left shoulder cable | JST-PH 3-pin (L1, L2, GND) | JST_PH_B3B-PH-K |
 | H1–H2 | 2 | Mounting hole M2.5 | | MountingHole_2.7mm_M2.5 |
 
 Left cable J5/J1 pinout (12): 3V3, GND, LSTICK_X, LSTICK_Y, DPAD_UP, DPAD_DOWN,
 DPAD_LEFT, DPAD_RIGHT, BTN_L1, BTN_L2, BTN_L3, BTN_SELECT.
+
+### Right grip board
+
+| Ref | Qty | Part | Note | Footprint |
+|-----|-----|------|------|-----------|
+| SW1–SW4 | 4 | Tactile 6×6 mm | South/East/West/North | Button_Switch_THT:SW_PUSH_6mm |
+| SW5, SW6 | 2 | Tactile 6×6 mm | Start, Home | Button_Switch_THT:SW_PUSH_6mm |
+| J3 | 1 | 5-pin header to right stick | 3V3, GND, X, Y, click | PinHeader_1x05 |
+| C1, C2 | 2 | 100 nF | RSTICK_X/Y ADC filter | C_0805 |
+| J1 | 1 | 14-pin cable to core board | mates with core J9 | JST_PH_B14B-PH-K |
+| J2 | 1 | Right shoulder cable | JST-PH 3-pin (R1, R2, GND) | JST_PH_B3B-PH-K |
+| H1–H2 | 2 | Mounting hole M2.5 | | MountingHole_2.7mm_M2.5 |
+
+Right cable J9/J1 pinout (14): 3V3, GND, RSTICK_X, RSTICK_Y, BTN_SOUTH, BTN_EAST,
+BTN_WEST, BTN_NORTH, BTN_R1, BTN_R2, BTN_R3, BTN_START, BTN_HOME, GND.
 
 ### Off-board
 

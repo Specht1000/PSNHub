@@ -1,7 +1,7 @@
 # PSNHub controller firmware
 
-Firmware for the ESP32-S3-DevKitC-1 (N16R8) on the main board. Pin map:
-[include/pins.h](include/pins.h), matching `hardware/main-board` and
+Firmware for the ESP32-S3-DevKitC-1 (N16R8) on the core board. Pin map:
+[include/pins.h](include/pins.h), matching `hardware/core-board` and
 `docs/hardware/pcb-spec.md`.
 
 ## What it does

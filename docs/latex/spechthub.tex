@@ -224,95 +224,86 @@ The amp is enabled with the \texttt{max98357a} device-tree overlay.
 % ---------------------------------------------------------------------------
 \section{PCB design}
 
-The schematics are KiCad~10 projects in \texttt{hardware/main-board} and
-\texttt{hardware/left-grip}. Both pass ERC with no errors; the remaining main-board
-warnings are pins left unconnected on purpose (reserved GPIOs, amp GAIN/SD,
-speaker pass-through).
+The handheld uses three boards: the screen sits in the middle with one grip
+on each side. The schematics are KiCad~10 projects in
+\texttt{hardware/core-board}, \texttt{hardware/left-grip} and
+\texttt{hardware/right-grip}. All pass ERC with no errors.
 
-\subsection{Main board (right grip)}
+\subsection{Core board (behind the screen)}
 
 \begin{itemize}
   \item U1: ESP32-S3-DevKitC-1 as one symbol (vendor library, header order
         confirmed); footprint: two 1$\times$22 rows, 2.54\,mm pitch, 22.86\,mm apart.
-        Unused GPIOs carry no-connect flags.
-  \item SW1--SW6: South, East, West, North, Start, Home (6\,mm tactile).
+        Unused GPIOs carry no-connect flags. The USB ports face the right edge.
   \item R2--R10: optional 10\,k$\Omega$ pull-ups, not fitted by default.
-  \item J8: 5-pin right-stick header (3V3, GND, X, Y, click) with 100\,nF filters C4/C5.
   \item U2: 74AHCT1G125 3.3\,V$\to$5\,V LED buffer (OE tied low), R1 390\,$\Omega$,
         C1 220\,\textmu F bulk, C2 100\,nF decoupling, J7 LED cable.
   \item J4: I\textsuperscript{2}S cable from the Pi; A1: MAX98357A breakout socket
-        (Adafruit pin order; GAIN/SD open = 9\,dB, always on). The speaker
-        connects to the breakout's own screw terminal.
-  \item J5: 12-pin JST-PH link to the left grip; J6: right shoulder (R1, R2, GND).
+        (Adafruit pin order; GAIN/SD open = 9\,dB, always on).
+  \item J5: 12-pin JST-PH link to the left grip; J9: 14-pin JST-PH link to the right grip.
   \item TP1/TP2: test pads for the spare GPIO42 and GND.
 \end{itemize}
 
-\subsection{Left grip board}
+\subsection{Grip boards}
 
-Passive board: D-pad (SW1--SW4), Select (SW5), left-stick header J3 with filters
-C1/C2, left shoulder J2 and the 12-pin link J1.
+Both grips are passive. Left: D-pad (SW1--SW4), Select (SW5), stick header J3
+with filters C1/C2, shoulder J2 (L1, L2) and link J1. Right: South/East/West/North
+(SW1--SW4), Start (SW5), Home (SW6), stick header J3 with filters C1/C2,
+shoulder J2 (R1, R2) and link J1.
 
-\begin{center}
-\begin{tabular}{@{}cl|cl|cl@{}}
+\begin{center}\small
+\begin{tabular}{@{}cll@{}}
 \toprule
-Pin & Signal & Pin & Signal & Pin & Signal \\
+Pin & Left cable (J5, 12) & Right cable (J9, 14) \\
 \midrule
-1 & 3V3 & 5 & DPAD\_UP & 9 & BTN\_L1 \\
-2 & GND & 6 & DPAD\_DOWN & 10 & BTN\_L2 \\
-3 & LSTICK\_X & 7 & DPAD\_LEFT & 11 & BTN\_L3 \\
-4 & LSTICK\_Y & 8 & DPAD\_RIGHT & 12 & BTN\_SELECT \\
+1 & 3V3 & 3V3 \\
+2 & GND & GND \\
+3 & LSTICK\_X & RSTICK\_X \\
+4 & LSTICK\_Y & RSTICK\_Y \\
+5 & DPAD\_UP & BTN\_SOUTH \\
+6 & DPAD\_DOWN & BTN\_EAST \\
+7 & DPAD\_LEFT & BTN\_WEST \\
+8 & DPAD\_RIGHT & BTN\_NORTH \\
+9 & BTN\_L1 & BTN\_R1 \\
+10 & BTN\_L2 & BTN\_R2 \\
+11 & BTN\_L3 & BTN\_R3 \\
+12 & BTN\_SELECT & BTN\_START \\
+13 & -- & BTN\_HOME \\
+14 & -- & GND \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \subsection{Layout (v1)}
 
-Both boards are two-layer, 1.6\,mm FR-4, routed with Freerouting 2.6 and
-checked with KiCad's DRC (0 violations). Rules: 0.2\,mm clearance, 0.3\,mm
-signal tracks, 0.8/0.4\,mm vias. The two 5\,V nets (\texttt{PI\_5V} for the
-amplifier, \texttt{ESP\_5V} for the LEDs) belong to a \texttt{POWER} net class
-with 0.6\,mm tracks, 0.25\,mm clearance and 1.0/0.5\,mm vias. A solid GND pour
-covers the back layer and connects GND pads directly (no thermal spokes).
+All boards are two-layer, 1.6\,mm FR-4, routed with Freerouting 2.6 and
+checked with KiCad's DRC. Rules: 0.2\,mm clearance, 0.3\,mm signal tracks,
+0.8/0.4\,mm vias. On the core board the two 5\,V nets (\texttt{PI\_5V},
+\texttt{ESP\_5V}) belong to a \texttt{POWER} net class with 0.6\,mm tracks.
+A solid GND pour covers the back layer of every board.
 
 \begin{center}\small
-\begin{tabular}{@{}lrrrr@{}}
+\begin{tabular}{@{}lrrrl@{}}
 \toprule
-Board & Size (mm) & Track segments & Vias & DRC \\
+Board & Size (mm) & Tracks & Vias & DRC \\
 \midrule
-Main (right grip) & 130 $\times$ 80 & 272 & 30 & 0 \\
-Left grip & 90 $\times$ 80 & 65 & 3 & 0 \\
+Core & 110 $\times$ 58 & 323 & 26 & 0 \\
+Left grip & 75 $\times$ 100 & 58 & 2 & 0 (1 silkscreen warning) \\
+Right grip & 75 $\times$ 100 & 64 & 2 & 0 \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-The DevKitC-1 sits with its USB ports at the board's left edge, so the cable
-to the Pi clears the Start/Home buttons. Face buttons form a diamond on the
-right, the stick header is below them and every cable connector is on the
-bottom edge. Fabrication files (Gerber X2, Excellon PTH/NPTH, one zip per
-board) are in \texttt{hardware/<board>/gerbers}.
-
-\begin{figure}[h]
-  \centering
-  \includegraphics[width=\linewidth]{main-board-front.png}
-  \caption{Main board, front copper and silkscreen.}
-\end{figure}
-
-\begin{figure}[h]
-  \centering
-  \includegraphics[width=0.75\linewidth]{main-board-back.png}
-  \caption{Main board, back copper (GND pour).}
-\end{figure}
-
-\begin{figure}[h]
-  \centering
-  \includegraphics[width=0.6\linewidth]{left-grip-front.png}
-  \caption{Left grip board, front copper and silkscreen.}
-\end{figure}
+The grips have a rounded grip outline: buttons at the top, the stick header
+lower and towards the screen, the link connector at the inner edge. On the
+core board every cable connector is on the bottom edge. Fabrication files
+(Gerber X2, Excellon PTH/NPTH, one zip per board) are in
+\texttt{hardware/<board>/gerbers}.
 
 \subsection{Open items before ordering}
 
 \begin{enumerate}
-  \item The outlines and mounting holes are provisional rectangles: replace
+  \item The outlines and mounting holes are provisional: replace
         them with the case shapes, then re-place and re-route.
   \item Buy the thumbsticks; replace the 5-pin headers if the sticks are to be
         soldered on the board.
@@ -399,7 +390,8 @@ or endorsed by Sony Interactive Entertainment, PlayStation, Spotify or PowerPyx.
 % ---------------------------------------------------------------------------
 \appendix
 \section{Schematics}
-\includepdf[pages=-,landscape=false,pagecommand={}]{figures/main-board.pdf}
+\includepdf[pages=-,landscape=false,pagecommand={}]{figures/core-board.pdf}
 \includepdf[pages=-,landscape=false,pagecommand={}]{figures/left-grip.pdf}
+\includepdf[pages=-,landscape=false,pagecommand={}]{figures/right-grip.pdf}
 
 \end{document}
