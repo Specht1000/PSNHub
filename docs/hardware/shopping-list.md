@@ -49,12 +49,14 @@ Prefer the official supply: Geekworm tests the X1200 with it. Subtotal ≈ **€
 | [Mini speaker 4 Ω, 3 W, enclosed, JST-PH2.0 lead](https://www.amazon.fr/s?k=Mini+Speaker+Arduino+JST+PH2.0+3+Watt+4+Ohm) | 1 pack (1 used) | €8.39 | Behind the back grille. Cut the JST plug and screw the wires into the amp terminal. Measure the box and mounting ears on arrival |
 | [128-piece assortment 2.54 mm single-row female headers](https://www.amazon.fr/s?k=128+Pieces+Assortment+2.54+mm+Female+Connector) (includes 1 × 40 strips; cut to 2 × 22 + 1 × 7) | 1 box (3 strips used) | €13.99 | DevKitC-1 socket and amp socket |
 | [120pcs Dupont breadboard cables 20 cm (40 M-F, 40 M-M, 40 F-F)](https://www.amazon.fr/s?k=120pcs+Dupont+Breadboard+Cables+40pin+Male-Female+Male-Male+Female-Female) | 1 pack | €8.99 | KY-023 modules to J3 (F-F). Skip if the amplifier pack’s 20 cables are F-F |
-| [M2.5 heat-set inserts + M2.5 / M3 screw kit](https://www.amazon.fr/s?k=inserts+laiton+M2.5+kit+vis) | 1 kit | €14 | Case shells, boards, stick modules |
+| [HANGLIFE M2.5 heat-set inserts, M2.5 × 3.5 × 4](https://www.amazon.fr/s?k=HANGLIFE+M2.5+threaded+insert) | 1 bag (≈ 10 used) | €8.99 | Case 3.6 mm holes: shell bosses and core board. Press in with a soldering iron |
+| [M2.5 countersunk screws, 30 mm](https://www.amazon.fr/s?k=vis+M2.5+x+30+tete+fraisee) | 6 | ≈ €5 / pack | Back shell into the front-shell inserts |
+| [M2.5 / M3 screw assortment (6–10 mm)](https://www.amazon.fr/s?k=kit+vis+M2.5+M3+inox) | 1 kit | ≈ €9 | M2.5 × 6 for the boards, M3 × 8 self-tapping for the KY-023 modules |
 | [Steel rod 2 mm](https://www.amazon.fr/s?k=tige+acier+2mm) | 1 (cut to 90 mm) | €6 / pack | Kickstand hinge pin |
 | [GERUI MAX98357A I2S 3W amplifier module, 2-pack + 20 Dupont cables](https://www.amazon.fr/s?k=GERUI+MAX98357A+I2S) | 1 pack | €7.85 | Pin order LRC, BCLK, DIN, GAIN, SD, GND, Vin, same as Adafruit 3006 and socket A1 on the core board |
 | [USB-C data cable](https://www.amazon.fr/s?k=cable+USB-C+donnees) | 1 | €6 | Flashing the ESP32 from the PC |
 
-Subtotal ≈ **€169**.
+Subtotal ≈ **€178**.
 
 ## NKON – [nkon.nl](https://www.nkon.nl) (genuine cells, ships to France)
 
@@ -95,7 +97,7 @@ LCSC in the same checkout as the boards).
 |------|----------|----------|
 | Waveshare (screen) | ≈ €75 | + shipping and import VAT |
 | Kubii | €19 | €3.90 |
-| Amazon.fr | €169 | usually free |
+| Amazon.fr | €178 | usually free |
 | NKON | €10 | ≈ €8 |
 | JLCPCB + LCSC | €30 | included |
-| **Total** | **≈ €322** plus screen shipping/VAT (+ €20 filament if printing) | |
+| **Total** | **≈ €331** plus screen shipping/VAT (+ €20 filament if printing) | |
