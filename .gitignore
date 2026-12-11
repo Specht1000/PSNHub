@@ -37,3 +37,6 @@ docs/latex/spechthub.pdf
 .mcp-backups/
 *_drc_violations.json
 .history/
+
+# Vendor 3D models (licence does not allow redistribution); kept locally
+hardware/lib/3d/
