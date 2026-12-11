@@ -232,7 +232,9 @@ speaker pass-through).
 \subsection{Main board (right grip)}
 
 \begin{itemize}
-  \item J1/J2: 1$\times$22 sockets for the DevKitC-1 (Espressif v1.x header order, \verify).
+  \item U1: ESP32-S3-DevKitC-1 as one symbol (vendor library, header order
+        confirmed); footprint: two 1$\times$22 rows, 2.54\,mm pitch, 22.86\,mm apart.
+        Unused GPIOs carry no-connect flags.
   \item SW1--SW6: South, East, West, North, Start, Home (6\,mm tactile).
   \item R2--R10: optional 10\,k$\Omega$ pull-ups, not fitted by default.
   \item J8: 5-pin right-stick header (3V3, GND, X, Y, click) with 100\,nF filters C4/C5.
@@ -264,7 +266,7 @@ Pin & Signal & Pin & Signal & Pin & Signal \\
 \subsection{Open items before layout}
 
 \begin{enumerate}
-  \item Confirm the DevKitC-1 revision, header spacing and USB connector.
+  \item Confirm the DevKitC-1 revision (v1.0/v1.1) and USB connector.
   \item Buy the thumbsticks and replace the 5-pin headers with real footprints.
   \item Confirm the MAX98357A breakout pinout and the UPS/display GPIO use.
   \item Take board outlines from the case design.

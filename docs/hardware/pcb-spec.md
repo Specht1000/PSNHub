@@ -96,7 +96,7 @@ for hand soldering.
 
 | Ref | Qty | Part | Value / note | Symbol | Footprint |
 |-----|-----|------|-------------|--------|-----------|
-| J1, J2 | 2 | Female header 1×22, 2.54 mm | DevKitC-1 socket; row spacing **VERIFY** from Espressif drawing | Connector_Generic:Conn_01x22 | Connector_PinSocket_2.54mm:PinSocket_1x22_P2.54mm_Vertical |
+| J1, J2 | 2 | Female header 1×22, 2.54 mm | DevKitC-1 socket; rows 22.86 mm apart (vendor footprint, drawn as one symbol U1) | Connector_Generic:Conn_01x22 | Connector_PinSocket_2.54mm:PinSocket_1x22_P2.54mm_Vertical |
 | SW1–SW4 | 4 | Tactile 6×6 mm | South/East/West/North | Switch:SW_Push | Button_Switch_THT:SW_PUSH_6mm |
 | SW5, SW6 | 2 | Tactile 6×6 mm | Start, Home | Switch:SW_Push | Button_Switch_THT:SW_PUSH_6mm |
 | U1 | 1 | Analog thumbstick with push (PS4-style 3D, 2 × 10 kΩ pots) | Right stick; footprint **VERIFY** from the bought part, or use a 5-pin header to a stick module | custom | custom / PinHeader_1x05 |
@@ -144,7 +144,7 @@ wiper to GND. Never feed 5 V into an ADC pin. Stick click → GPIO with pull-up.
 
 ## 7. Open items before layout
 
-1. **VERIFY** DevKitC-1 board revision (v1.0 / v1.1), header spacing and USB connector type.
+1. **VERIFY** DevKitC-1 board revision (v1.0 / v1.1) and USB connector type.
 2. Buy the thumbsticks and measure/obtain the footprint.
 3. Confirm the MAX98357A breakout pinout and the UPS/display GPIO usage.
 4. Board outlines come from the case design (grip shape, screen bezel, screw bosses).

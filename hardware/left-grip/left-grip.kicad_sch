@@ -2470,7 +2470,7 @@
 			)
 		)
 	)
-	(label "+3V3"
+	(label "3V3"
 		(at 31.75 67.31 180)
 		(effects
 			(font
@@ -2760,7 +2760,7 @@
 		)
 		(uuid "93b4aff7-8e37-4209-a779-abaf2d159857")
 	)
-	(label "+3V3"
+	(label "3V3"
 		(at 39.37 162.56 270)
 		(effects
 			(font
@@ -3178,7 +3178,7 @@
 			)
 		)
 	)
-	(label "+3V3"
+	(label "3V3"
 		(at 182.88 44.45 180)
 		(effects
 			(font
