@@ -44,7 +44,7 @@ Prefer the official supply: Geekworm tests the X1200 with it. Subtotal ≈ **€
 | [ESP32-S3-DevKitC-1 **N16R8**](https://www.amazon.fr/s?k=ESP32-S3-DevKitC-1+N16R8) | 1 | €10.99 | Must be the S3 with 16 MB flash / 8 MB PSRAM, PCB antenna, 2 × 22 pins, two USB-C |
 | [Gebildet KY-023 XY dual-axis joystick module pack](https://www.amazon.fr/s?k=Gebildet+XY+Dual+Axis+Joystick+Module) | 1 pack (2 used) | €9.99 | Measure the M3 holes on arrival |
 | [100PCS tactile push button 4-pin 6×6×5 mm, through-hole](https://www.amazon.fr/s?k=100PCS+Touch+Push+Button+4Pin+6x6x5mm) | 1 pack (11 used) | €6.89 | 5 left grip, 6 right grip. Must be 5 mm tall: the printed caps are sized for it |
-| [Lever microswitches](https://www.amazon.fr/s?k=micro+switch+levier+mini) for L1/L2/R1/R2 | 4 | €1.50 | Pack of 10 is about €6 |
+| [10 PCS micro switch SPDT 5 A with roller lever](https://www.amazon.fr/s?k=10+PCS+Micro+Switch+Limit+Switch+SPDT+5A+roller+lever) (≈ 20 × 10 mm body) for L1/L2/R1/R2 | 1 pack (4 used) | €6.49 | Wire COM to GND and NO to the grip input; the roller lever can be bent flat. Fits the 30 mm shoulder slots |
 | [WS2812B LED modules](https://www.amazon.fr/s?k=WS2812B+module+LED) | 3 | €7 / pack | Status light |
 | [Speaker 4 Ω, 3 W, 40 mm](https://www.amazon.fr/s?k=mini+haut-parleur+4+ohm+3W+40mm) | 1 | €6 / pack of 2 | Behind the back grille |
 | [Female pin headers 2.54 mm, 1×40](https://www.amazon.fr/s?k=barrette+femelle+2.54+1x40) (cut to 2 × 22 + 1 × 7) | 3 strips | €6 / pack | DevKitC-1 socket and amp socket |
