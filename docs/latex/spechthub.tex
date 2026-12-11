@@ -147,7 +147,7 @@ Block & Part & Connection \\
 \midrule
 Computer & Raspberry Pi 5, 8\,GB & -- \\
 Display & Waveshare 8.8-DSI-TOUCH-A, 1920$\times$480 & DSI ribbon \\
-Power & Pi 5 UPS board, 2--4$\times$18650, 5\,V/5\,A & Under the Pi \\
+Power & Geekworm X1200 UPS, 2$\times$18650, 5.1\,V/5\,A & Under the Pi \\
 Input & ESP32-S3-DevKitC-1 (N16R8) & Native USB $\to$ Pi, HID gamepad \\
 Audio & MAX98357A I\textsuperscript{2}S amp, 4\,$\Omega$ 2--3\,W speaker & Pi I\textsuperscript{2}S \\
 Light & 1--3 $\times$ WS2812B & ESP32-S3 GPIO47 via buffer \\
@@ -316,17 +316,19 @@ core board every cable connector is on the bottom edge. Fabrication files
 
 The case is an original two-shell design written in OpenSCAD
 (\texttt{hardware/case/spechthub-case.scad}); ready STL files are in
-\texttt{hardware/case/stl}. The screen sits in the middle and a grip on each
-side, symmetric above and below the screen. Overall size is about
-414\,$\times$\,116\,$\times$\,42\,mm.
+\texttt{hardware/case/stl}. The body is a rounded rectangle meant to stand on
+a table: the screen sits in the middle and a rectangular grip on each side.
+Overall size is 416\,$\times$\,110\,$\times$\,54\,mm.
 
 \subsection{Sources of the dimensions}
 
 \begin{itemize}
   \item Screen: Waveshare 8.8inch DSI LCD drawing (2024-10-25): glass
         240.50\,$\times$\,68.00\,mm, visible area 219.88\,$\times$\,55.72\,mm,
-        driver board 109\,$\times$\,64\,mm with four M2.5 holes, Raspberry Pi~5
-        on M2.5 standoffs 8\,mm behind the driver board.
+        driver board 109\,$\times$\,64\,mm with four M2.5 holes.
+  \item UPS: Geekworm X1200 (2$\times$18650, 5.1\,V/5\,A, 85\,$\times$\,56\,mm,
+        Pi~5 on top through pogo pins). Its height is estimated and must be
+        measured.
   \item Boards: positions, outlines and mounting holes come straight from the
         KiCad files, so the case and the PCBs share one coordinate map.
 \end{itemize}
@@ -342,37 +344,40 @@ Front shell & 2\,mm bezel over the glass, screen window, D-pad cross, face
   buttons, Start/Select/Home, stick openings, LED window, shoulder slots,
   inserts for the shell screws. \\
 Back shell & Bosses for the core board, grip boards, screen driver board and
-  thumbstick modules; Pi vents, speaker grille, USB-C opening, kickstand hinge. \\
+  thumbstick modules and the X1200; vents, speaker grille, UPS USB-C opening,
+  kickstand hinge. \\
 Button caps & Face buttons, small buttons and the D-pad cross, each with a
   retaining flange. \\
-Kickstand & Right triangle (72\,mm legs) on a 2\,mm steel pin. \\
+Kickstand & Right triangle (86\,mm legs) on a 2\,mm steel pin. \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \subsection{Internal stack}
 
-Measured from the outside of the back (z\,=\,0): 2.4\,mm back wall, core board
-at 5\,mm, KY-023 module PCBs at 18\,mm, Raspberry Pi~5 hanging behind the
-screen driver board, grip PCBs 12\,mm behind the front wall (6\,mm tactile
-switches plus printed caps), glass in a pocket under the bezel. The 42\,mm
-depth leaves room for the Pi's USB and Ethernet ports. The two shells split
-at 28\,mm and close with six M2.5 screws into heat-set inserts.
+Measured from the outside of the back (z\,=\,0): 2.4\,mm back wall; the X1200
+with its cells against the back and the Pi~5 on top of it (Pi PCB at about
+26\,mm, ports up to about 44\,mm), behind the free left part of the glass and
+turned by 90\textdegree; the core board at 5\,mm behind the right part of the
+glass, above the right stick module; KY-023 PCBs at 30\,mm; grip PCBs 12\,mm
+behind the front wall; glass in a pocket under the 2\,mm bezel. The Pi reaches
+the display through the DSI ribbon. The two shells split at 30\,mm and close
+with six M2.5 screws into heat-set inserts. The Pi vents through slots in the
+top and bottom walls, the cells through slots in the back.
 
 \subsection{Thumbsticks}
 
 Each KY-023 module (34\,$\times$\,26\,mm, M3 holes 27\,$\times$\,20\,mm) sits on
 back-shell bosses; the stick passes through a cut-out in the grip PCB
 (28\,$\times$\,25\,mm left, 28\,$\times$\,22\,mm right) and a 26\,mm opening in
-the front. The module is wired to J3 with jumpers (its +5V pin to 3V3). The
-left module uses three screws because its fourth hole lies over the core board.
+the front. The module is wired to J3 with jumpers (its +5V pin to 3V3).
 
 \subsection{Kickstand}
 
-A right-triangle stand is hinged along a vertical axis on the back, beside the
-Pi vents. Folded, it lies flat on the back; swung out by 90\textdegree, its
-bottom leg rests on the table and the handheld leans back about 25\textdegree{}
-on the grip bottoms.
+A right-triangle stand (86\,mm legs) is hinged along a vertical axis in the
+middle of the back. Folded, it lies flat on the back; swung out by
+90\textdegree, its bottom leg rests on the table and the case leans back about
+25\textdegree{} on its flat bottom edge.
 
 \begin{figure}[h]
   \centering
@@ -384,7 +389,7 @@ on the grip bottoms.
   \centering
   \includegraphics[width=\linewidth]{case-layout.png}
   \caption{Board placement seen from the front: grip PCBs (green), core board
-  (blue), Raspberry Pi~5 (orange), screen glass (black outline).}
+  (blue), Raspberry Pi~5 on the X1200 (orange), screen glass (black outline).}
 \end{figure}
 
 \begin{figure}[h]
@@ -397,7 +402,7 @@ on the grip bottoms.
 
 \begin{itemize}
   \item KY-023 hole size (sellers list M3, M3.5 and M4).
-  \item USB-C position, which depends on the UPS board (not chosen yet).
+  \item X1200 height with cells, its standoffs and the side of its USB-C input.
   \item Speaker diameter and its mount behind the grille.
 \end{itemize}
 

@@ -11662,31 +11662,53 @@
 	)
 	(embedded_fonts no)
 	(gr_rect
-		(start 129.75 94)
-		(end 370.25 162)
+		(start -165 92)
+		(end 251 202)
 		(stroke
 			(width 0.5)
 			(type solid)
 		)
 		(fill no)
 		(layer "Dwgs.User")
-		(uuid "62c28443-678c-49a5-bcc9-3424dbeb2db0")
+		(uuid "d1a3a3a3-e097-4e5e-a4ba-ef53ad45148e")
+	)
+	(gr_text "CASE 416 x 110 x 54"
+		(at 43 95 0)
+		(layer "Dwgs.User")
+		(uuid "a78f800f-3f1e-41f7-a154-98e9c5355c76")
+		(effects
+			(font
+				(size 2.5 2.5)
+				(thickness 0.38)
+			)
+		)
 	)
 	(gr_rect
-		(start 140.06 100.14)
-		(end 359.94 155.86)
+		(start -77.25 113)
+		(end 163.25 181)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill no)
+		(layer "Dwgs.User")
+		(uuid "f4470376-4d13-4771-a6f8-aeb93d8209c3")
+	)
+	(gr_rect
+		(start -66.94 119.14)
+		(end 152.94 174.86)
 		(stroke
 			(width 0.25)
 			(type solid)
 		)
 		(fill no)
 		(layer "Dwgs.User")
-		(uuid "a07309cd-6210-4807-98fa-e74b57226eec")
+		(uuid "93064834-2f92-4fe2-8049-a5dabc0cfab0")
 	)
-	(gr_text "SCREEN 8.8in (glass 240.5 x 68, front)"
-		(at 250 97 0)
+	(gr_text "SCREEN 8.8in (front)"
+		(at 43 178 0)
 		(layer "Dwgs.User")
-		(uuid "c2be7f6e-4c78-42a2-84ac-5736f885ab57")
+		(uuid "eb455a2c-aa20-4ce3-9ef7-7f2431eecb73")
 		(effects
 			(font
 				(size 2.5 2.5)
@@ -11695,41 +11717,42 @@
 		)
 	)
 	(gr_rect
-		(start 210.2 104)
-		(end 295.2 160)
+		(start -65 104.5)
+		(end -9 189.5)
 		(stroke
 			(width 0.4)
 			(type solid)
 		)
 		(fill no)
 		(layer "Dwgs.User")
-		(uuid "0379f308-f92d-4b96-a628-c9987e707fa0")
+		(uuid "68bc0229-41e7-45df-8dcf-31acd76a1e4a")
 	)
-	(gr_text "RASPBERRY PI 5 (behind the screen)"
-		(at 252.7 132 0)
+	(gr_text "PI 5 + X1200 UPS"
+		(at -37 147 0)
 		(layer "Dwgs.User")
-		(uuid "7a11b658-98b4-44f5-965e-6dac7c5a82e8")
+		(uuid "38f13ecd-df50-44ce-a1e3-9bbdb974b1de")
 		(effects
 			(font
-				(size 2.5 2.5)
-				(thickness 0.38)
+				(size 2.2 2.2)
+				(thickness 0.33)
 			)
 		)
 	)
-	(gr_poly
-		(pts (xy 121.75 78.00) (xy 71.75 78.00) (xy 61.75 80.00) (xy 53.75 86.00) (xy 48.75 95.00) (xy 46.75 108.00) (xy 48.75 128.00) (xy 54.75 150.00) (xy 63.75 168.00) (xy 73.75 177.00) (xy 83.75 178.00) (xy 92.75 173.00) (xy 101.75 160.00) (xy 111.75 146.00) (xy 119.75 140.00) (xy 121.75 136.00))
+	(gr_rect
+		(start -160.25 97)
+		(end -85.25 197)
 		(stroke
 			(width 0.4)
 			(type solid)
 		)
 		(fill no)
 		(layer "Dwgs.User")
-		(uuid "b327a87f-5619-4c44-a741-10c67f9554ce")
+		(uuid "eee90fe3-8ce1-427c-9803-378f7e8ff011")
 	)
 	(gr_text "LEFT GRIP (J5)"
-		(at 84 100 0)
+		(at -122.75 147 0)
 		(layer "Dwgs.User")
-		(uuid "4b04ef2e-156f-48a9-94aa-665aa73c5664")
+		(uuid "dea63b72-c877-4077-9be1-ff5e4204353b")
 		(effects
 			(font
 				(size 3 3)
@@ -11737,20 +11760,21 @@
 			)
 		)
 	)
-	(gr_poly
-		(pts (xy 378.25 78.00) (xy 428.25 78.00) (xy 438.25 80.00) (xy 446.25 86.00) (xy 451.25 95.00) (xy 453.25 108.00) (xy 451.25 128.00) (xy 445.25 150.00) (xy 436.25 168.00) (xy 426.25 177.00) (xy 416.25 178.00) (xy 407.25 173.00) (xy 398.25 160.00) (xy 388.25 146.00) (xy 380.25 140.00) (xy 378.25 136.00))
+	(gr_rect
+		(start 171.25 97)
+		(end 246.25 197)
 		(stroke
 			(width 0.4)
 			(type solid)
 		)
 		(fill no)
 		(layer "Dwgs.User")
-		(uuid "bce3c5a4-f637-40b4-a09f-2f058e925637")
+		(uuid "26103af1-3223-437f-8af9-a1f561d0b8df")
 	)
 	(gr_text "RIGHT GRIP (J9)"
-		(at 416 100 0)
+		(at 208.75 147 0)
 		(layer "Dwgs.User")
-		(uuid "706932e1-3218-43d5-9b5a-e7c2cbd04de0")
+		(uuid "55b2c173-45cf-49ce-86c2-6939f163deed")
 		(effects
 			(font
 				(size 3 3)
@@ -11759,9 +11783,9 @@
 		)
 	)
 	(gr_text "SYSTEM VIEW - User.Drawings only, not fabricated. Positions from hardware/case."
-		(at 250 186 0)
+		(at 43 207 0)
 		(layer "Dwgs.User")
-		(uuid "f655189e-679b-4705-af6b-77b0631cef23")
+		(uuid "6feb7bfe-c711-4ae7-aa4c-75cf65a8c01a")
 		(effects
 			(font
 				(size 3 3)

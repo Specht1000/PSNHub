@@ -1,4 +1,6 @@
-// SpechtHub handheld case, v1 (original design).
+// SpechtHub handheld case, v2 (original design): rectangular body, screen in
+// the middle, rectangular grips, Pi 5 + Geekworm X1200 UPS behind the left part
+// of the screen, core board behind the right part.
 //
 // Two printed shells split behind the screen glass:
 //   part = "front" : bezel, screen window, button/stick openings
@@ -11,8 +13,9 @@
 // +Y up, +Z towards the user. z = 0 is the outside of the back shell.
 //
 // Screen data: Waveshare 8.8inch DSI LCD drawing 2024-10-25
-// (glass 240.50 x 68.00, VA 219.88 x 55.72, driver board 109 x 64,
-// Pi 5 on M2.5 H8 standoffs). Grip and core-board positions come from
+// (glass 240.50 x 68.00, VA 219.88 x 55.72, driver board 109 x 64).
+// The Pi is not on the display's standoffs: it sits on the X1200 UPS and
+// connects to the display with the DSI ribbon. Grip and core-board positions come from
 // the KiCad files in hardware/*/ (KiCad page coordinates, Y down).
 
 part = "assembly";
@@ -21,9 +24,11 @@ $fn = 48;
 
 // ---------------------------------------------------------------- general
 wall      = 2.4;     // shell wall
-depth     = 42;      // total thickness (Pi 5 ports need ~16 mm behind it)
-split_z   = 28;      // front/back shell split height
-r_edge    = 6;       // plan-view corner radius
+depth     = 54;      // total thickness: X1200 with 18650 cells + Pi 5 + glass
+split_z   = 30;      // front/back shell split height
+r_edge    = 8;       // plan-view corner radius
+case_w    = 416;     // outside, rectangular body
+case_h    = 110;
 tol       = 0.3;     // print clearance
 
 // ---------------------------------------------------------------- screen
@@ -37,7 +42,15 @@ glass_y0  =  glass_h / 2;             // glass top edge (Y up)
 // Driver-board holes, measured from the glass top-left corner (drawing).
 drv_holes = [[72.45, 5.5], [173.45, 5.5], [72.45, 62.5], [173.45, 62.5]];
 drv_back  = glass_top - 8.5;          // back of the driver PCB
-pi_holes  = [[83.95, 13.5], [141.95, 13.5], [83.95, 62.5], [141.95, 62.5]];
+
+// ---------------------------------------------------------------- Pi 5 + UPS
+// Geekworm X1200 (2 x 18650, 5.1 V 5 A, 85 x 56 mm, same holes as the Pi);
+// the Pi sits on top of it on pogo pins. Rotated 90 degrees, behind the free
+// left part of the glass. Heights are estimates: VERIFY with the parts.
+pi_c       = [-80, 0];                // centre of the Pi / X1200 footprint
+ups_pcb_z  = 22;                      // X1200 PCB bottom (cells hang below it)
+pi_pcb_z   = 26.4;                    // Pi PCB bottom; ports reach ~ +17.6
+pi_holes   = [[-24.5, -29], [24.5, -29], [-24.5, 29], [24.5, 29]];  // 49 x 58
 
 function glass_pt(p) = [glass_x0 + p[0], glass_y0 - p[1]];
 
@@ -50,12 +63,9 @@ function rg(p) = [p[0] + rg_off[0], rg_off[1] - p[1]];
 
 grip_pcb_z = depth - lip - 12;        // back of the grip PCBs (6x6x5 switches + caps)
 
-left_outline = [[175,100],[125,100],[115,102],[107,108],[102,117],[100,130],
-                [102,150],[108,172],[117,190],[127,199],[137,200],[146,195],
-                [155,182],[165,168],[173,162],[175,158]];
-right_outline = [[100,100],[150,100],[160,102],[168,108],[173,117],[175,130],
-                 [173,150],[167,172],[158,190],[148,199],[138,200],[129,195],
-                 [120,182],[110,168],[102,162],[100,158]];
+// Grip PCBs are 75 x 100 mm rectangles (KiCad 100..175 x 100..200).
+left_outline  = [[100,100],[175,100],[175,200],[100,200]];
+right_outline = left_outline;
 
 // Controls (KiCad coordinates of the switch centres).
 dpad_c   = [121.75, 122.75];
@@ -71,15 +81,15 @@ rstick_c = [124, 176];
 // through the grip PCB cut-out. Module PCB at stick_pcb_z puts the stick top
 // about 8 mm above the front face (module height 32 mm).
 ky_holes    = [[-13.5, -10], [13.5, -10], [-13.5, 10], [13.5, 10]];
-stick_pcb_z = 18;
+stick_pcb_z = depth - 24;
 lg_holes = [[115,108],[135,190]];
 rg_holes = [[160,108],[140,190]];
 
 // ---------------------------------------------------------------- core board
-// 110 x 58 board, KiCad origin (100,100); placed behind the left part of
-// the screen, next to the Pi, USB end towards the Pi.
+// 110 x 58 board, KiCad origin (100,100); behind the right part of the
+// screen (under the display FPC), above the right stick module.
 core_z = 5;                           // back of the core PCB
-function cb(p) = [p[0] - 100 - 150, 28 - (p[1] - 100)];
+function cb(p) = [p[0] - 43, 147 - p[1]];
 core_holes = [[104,104],[134,104],[206,144],[196,152]];
 
 // ---------------------------------------------------------------- sizes
@@ -92,25 +102,8 @@ standoff_d = 6;   // M2.5 boss
 insert_d   = 3.6; // M2.5 heat-set insert hole
 
 // ================================================================ outline
-module grip_shape(pts, off_fn) {
-    offset(r = 4) polygon([for (p = pts) off_fn == 0 ? lg(p) : rg(p)]);
-}
-
 module body_2d(grow = 0) {
-    offset(r = grow) union() {
-        // Centre band around the screen.
-        offset(r = r_edge) offset(delta = -r_edge)
-            square([glass_w + 2 * grip_gap + 20, glass_h + 22], center = true);
-        // Grips, joined to the band with a hull for a smooth shoulder.
-        hull() {
-            grip_shape(left_outline, 0);
-            translate([-glass_w / 2 - 4, 0]) square([8, glass_h + 22], center = true);
-        }
-        hull() {
-            grip_shape(right_outline, 1);
-            translate([glass_w / 2 + 4, 0]) square([8, glass_h + 22], center = true);
-        }
-    }
+    offset(r = r_edge + grow) square([case_w - 2 * r_edge, case_h - 2 * r_edge], center = true);
 }
 
 module shell_solid() {
@@ -163,16 +156,19 @@ module shoulder_slots() {
 }
 
 module back_openings() {
-    // Pi 5 vents (behind the Pi cooler).
-    pc = (glass_pt(pi_holes[0]) + glass_pt(pi_holes[3])) / 2;
-    for (i = [-4 : 4]) translate([pc[0] + i * 6, pc[1], -1])
-        linear_extrude(wall + 2) offset(r = 1) square([1, 34], center = true);
-    // Speaker grille (28-40 mm speaker), behind the right part of the screen.
+    // Pi 5 vents: slots in the top and bottom walls beside the Pi.
+    for (sy = [-1, 1], i = [-4 : 4])
+        translate([pi_c[0] + i * 6, sy * case_h / 2, pi_pcb_z + 9])
+            cube([2.5, 10, 12], center = true);
+    // Back vents behind the X1200 cells.
+    for (i = [-3 : 3]) translate([pi_c[0] + i * 7, pi_c[1], -1])
+        linear_extrude(wall + 2) offset(r = 1) square([1.5, 50], center = true);
+    // Speaker grille (28-40 mm speaker), below the core board.
     for (x = [-3 : 3], y = [-3 : 3])
         if (x * x + y * y <= 10)
-            translate([75 + x * 4.5, y * 4.5, -1]) cylinder(d = 2.5, h = wall + 2);
-    // USB-C for power/charging, bottom edge below the Pi (VERIFY with the UPS).
-    translate([pc[0], -glass_h / 2 - 11, 10]) rotate([90, 0, 0])
+            translate([92 + x * 4.5, -32 + y * 4.5, -1]) cylinder(d = 2.5, h = wall + 2);
+    // X1200 USB-C charging input, bottom wall (VERIFY the side on the board).
+    translate([pi_c[0], -case_h / 2, ups_pcb_z - 3]) rotate([90, 0, 0])
         linear_extrude(20, center = true) offset(r = 1.5) square([9, 3.5], center = true);
 }
 
@@ -190,30 +186,25 @@ module back_bosses() {
     // Grip PCBs: tall bosses up to the grip PCB.
     for (h = lg_holes) boss(lg(h), wall - 0.1, grip_pcb_z - wall + 0.1);
     for (h = rg_holes) boss(rg(h), wall - 0.1, grip_pcb_z - wall + 0.1);
-    // Thumbstick modules (M3 self-tapping, 2.5 mm pilot). The inner-top
-    // hole of the left module would land on the core board, so it is skipped.
-    for (h = ky_holes) {
-        if (!(h[0] > 0 && h[1] > 0))
-            translate(concat(lg(lstick_c) + h, wall - 0.1)) difference() {
-                cylinder(d = 6, h = stick_pcb_z - wall + 0.1);
-                translate([0, 0, 2]) cylinder(d = 2.5, h = stick_pcb_z);
-            }
-        translate(concat(rg(rstick_c) + h, wall - 0.1)) difference() {
+    // Thumbstick modules (M3 self-tapping, 2.5 mm pilot).
+    for (c = [lg(lstick_c), rg(rstick_c)], h = ky_holes)
+        translate(concat(c + h, wall - 0.1)) difference() {
             cylinder(d = 6, h = stick_pcb_z - wall + 0.1);
             translate([0, 0, 2]) cylinder(d = 2.5, h = stick_pcb_z);
         }
-    }
-    // Screen driver board: bosses up to its back (Pi hangs between them).
+    // X1200 UPS (the Pi is screwed on top of it with its own standoffs).
+    for (h = pi_holes) boss(pi_c + h, wall - 0.1, ups_pcb_z - wall + 0.1);
+    // Screen driver board: bosses up to its back.
     for (h = drv_holes) boss(glass_pt(h), wall - 0.1, drv_back - 1.6 - wall + 0.1);
     // Shell screw tubes (M2.5 x 30 from the back into front-shell inserts).
     for (p = shell_screws()) translate(concat(p, wall - 0.1))
         cylinder(d = 7, h = split_z - wall + 0.1);
 }
 
+// Between the glass and the grips, and above/below the glass; clear of the
+// core board (top right) and the grip PCBs.
 function shell_screws() = [
-    [-glass_w / 2 - 2, glass_h / 2 + 6], [glass_w / 2 + 2, glass_h / 2 + 6],
-    [-glass_w / 2 - 2, -glass_h / 2 - 6], [glass_w / 2 + 2, -glass_h / 2 - 6],
-    lg([140, 194]), rg([135, 194])];
+    [-124.5, 44], [-124.5, -44], [124.5, -44], [0, 46], [0, -46], [40, 46]];
 
 module front_bosses() {
     // Shell screw bosses with M2.5 heat-set inserts.
@@ -224,18 +215,18 @@ module front_bosses() {
 }
 
 // ================================================================ kickstand
-// Right-triangle stand hinged along a vertical axis on the back, left of the
-// Pi vents. Closed it lies flat on the back; swung out 90 degrees, its bottom
-// leg rests on the table and the handheld leans back about 25 degrees on the
-// grip bottoms. Pin: 2 mm steel rod, 75 mm.
-st_leg   = 72;            // both legs of the triangle
+// Right-triangle stand hinged along a vertical axis in the middle of the
+// back. Closed it lies flat on the back; swung out 90 degrees, its bottom leg
+// rests on the table and the case leans back about 25 degrees on its flat
+// bottom edge (leg = depth + 15 mm / tan 25). Pin: 2 mm steel rod, 90 mm.
+st_leg   = 86;            // both legs of the triangle
 st_t     = 3;             // plate thickness
-st_x     = -38;           // hinge axis X
-st_y0    = -40;           // bottom of the hinge (right-angle corner)
+st_x     = 43;            // hinge axis X (plate spans X -43..43 when closed)
+st_y0    = -case_h / 2 + 15;  // bottom of the hinge (right-angle corner)
 st_zc    = -3;            // hinge axis Z (outside the back)
 knuckle_d = 6;  pin_d = 2.2;
-back_knuckles  = [[0, 12], [30, 42], [60, 72]];
-stand_knuckles = [[12.6, 29.4], [42.6, 59.4]];
+back_knuckles  = [[0, 14], [36, 50], [72, 86]];
+stand_knuckles = [[14.6, 35.4], [50.6, 71.4]];
 
 module knuckles(spans) {
     for (k = spans) translate([0, k[0], 0]) rotate([-90, 0, 0])
@@ -350,8 +341,10 @@ module boards() {
             polygon([for (p = right_outline) rg(p)]);
         }
     }
-    color("orange", 0.6)  // Pi 5 hanging on 8 mm standoffs behind the driver board
-        translate(concat(glass_pt([80.45, 66]), drv_back - 8 - 1.6)) cube([85, 56, 1.6]);
+    color("orange", 0.6) {  // X1200 with cells, Pi 5 on top
+        translate(concat(pi_c - [28, 42.5], wall)) cube([56, 85, ups_pcb_z + 1.6 - wall]);
+        translate(concat(pi_c - [28, 42.5], pi_pcb_z)) cube([56, 85, 1.6]);
+    }
 }
 
 if (part == "front") front_shell();
@@ -362,12 +355,12 @@ else if (part == "layout") {
     // Top view of where every board sits: back shell, boards, screen outline.
     color("gray") back_shell();
     color("dodgerblue", 0.9) translate(concat(cb([100, 158]), core_z)) cube([110, 58, 1.6]);
-    color("orange") translate(concat(glass_pt([80.45, 66]), 30)) cube([85, 56, 1.6]);
+    color("orange") translate(concat(pi_c - [28, 42.5], pi_pcb_z)) cube([56, 85, 1.6]);
     color("green") translate([0, 0, grip_pcb_z]) linear_extrude(1.6) {
         polygon([for (p = left_outline) lg(p)]);
         polygon([for (p = right_outline) rg(p)]);
     }
-    color("black") translate([0, 0, 40]) linear_extrude(0.5) difference() {
+    color("black") translate([0, 0, depth - 2]) linear_extrude(0.5) difference() {
         square([glass_w, glass_h], center = true);
         square([glass_w - 3, glass_h - 3], center = true);
     }

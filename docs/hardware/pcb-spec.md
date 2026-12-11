@@ -10,7 +10,7 @@ hand before layout is frozen. No board should be ordered from this draft alone.
 |------|------|-----------|
 | Main computer | Raspberry Pi 5, 8 GB | — |
 | Display | Waveshare 8.8-DSI-TOUCH-A (1920×480, landscape) | Pi DSI ribbon (not on our PCB) |
-| Power | Pi 5 UPS board, 2–4 × 18650, 5 V / 5 A (Geekworm X120x class) | Under the Pi (not on our PCB) |
+| Power | Geekworm X1200 UPS, 2 × 18650, 5.1 V / 5 A, I2C battery gauge | Under the Pi (not on our PCB) |
 | Input controller | **ESP32-S3-DevKitC-1 (N16R8)** plugged into our PCB | Native USB (GPIO19/20) → Pi USB-A, enumerates as USB HID gamepad |
 | Audio | MAX98357A I2S amp + 4 Ω 2–3 W speaker | Pi 5 I2S pins via cable |
 | Status light | 1–3 × WS2812B | ESP32-S3 GPIO |
