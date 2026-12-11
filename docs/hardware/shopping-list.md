@@ -21,7 +21,7 @@ and trust in the exact part.
 | Item | Qty | Price (each) | Note |
 |------|-----|--------------|------|
 | [8.8inch DSI LCD](https://www.waveshare.com/8.8inch-DSI-LCD.htm) (SKU 28982, 1920×480, touch, optical bonding, toughened glass) | 1 | $79.99 (≈ €75) | The case is drawn from this screen. Shipped from China: add shipping and 20 % import VAT (≈ €95–110 total). Check that a Pi 5 DSI cable is included |
-| [Pi 5 DSI cable, 22-pin to 15-pin](https://www.waveshare.com/search.php?keywords=Pi5+DSI+cable) | 1 | ≈ $3 | Only if the screen comes without one |
+| [Pi 5 DSI cable, 22-pin to 15-pin](https://www.waveshare.com/catalogsearch/result/?q=Pi5+DSI+cable) | 1 | ≈ $3 | Only if the screen comes without one |
 
 Cheaper alternative: [8.8-DSI-TOUCH-A](https://www.waveshare.com/8.8-DSI-TOUCH-A.htm)
 (SKU 33641, plain glass, 22-pin cable included), about €72 on AliExpress. The case
