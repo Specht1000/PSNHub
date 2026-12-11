@@ -89,13 +89,14 @@ References: https://www.sony.com/en/SonyInfo/design/stories/sst-font/interview02
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements-psn.txt aqtinstall ninja
 .venv\Scripts\python -m aqt install-qt windows desktop 6.8.3 win64_mingw -O .tools/Qt --archives qtbase qtdeclarative qtsvg qtshadertools qttools
+.venv\Scripts\python -m aqt install-qt windows desktop 6.8.3 win64_mingw -O .tools/Qt --modules qtserialport
 .venv\Scripts\python -m aqt install-tool windows desktop tools_mingw1310 qt.tools.win64_mingw1310 -O .tools/Qt
 .\scripts\build.ps1
 ```
 
 CMake 3.21+ must be on PATH. The build script accepts `-QtRoot` and `-CompilerBin` for another compatible installation. The run script sets PATH only for its child process environment; it does not change Windows settings.
 
-On Linux, use a Qt 6.8+ development kit with Quick and QuickControls2, configure with `cmake -S . -B build`, then `cmake --build build`. Create `.venv` and install `requirements-psn.txt`. Deployment and touchscreen validation on the actual Pi remain pending. The initial executable locates its helper relative to the source directory recorded at build time; a standalone distribution package is future work.
+On Linux, use a Qt 6.8+ development kit with Quick, QuickControls2 and SerialPort (`qt6-serialport-dev` on Raspberry Pi OS; add the user to the `dialout` group for `/dev/ttyACM*`), configure with `cmake -S . -B build`, then `cmake --build build`. Create `.venv` and install `requirements-psn.txt`. Deployment and touchscreen validation on the actual Pi remain pending. The initial executable locates its helper relative to the source directory recorded at build time; a standalone distribution package is future work.
 
 ## Learn the code
 

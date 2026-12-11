@@ -42,11 +42,14 @@ int main(int argc, char **argv) {
     malformed.connectPsn(QString(64, 'z'));
     require(waitFor(malformed) && !malformed.live(), "malformed helper output is rejected");
     DashboardController streaming(false, QString::fromLocal8Bit(argv[1]));
+    QStringList earnedTypes;
+    QObject::connect(&streaming, &DashboardController::trophyEarned, [&](const QString &type) { earnedTypes << type; });
     streaming.connectPsn(QString(64, 'w'));
     require(waitFor(streaming) && streaming.live(), "streamed snapshot accepted");
     require(!streaming.lastUpdated().isEmpty(), "successful refresh updates timestamp");
     require(streaming.notificationVisible() && streaming.notification()["platform"] == "PS3", "real trophy notification delivered");
     require(!streaming.lastTrophyTime().isEmpty(), "new trophy updates trophy time");
+    require(earnedTypes == QStringList{"gold"}, "live trophy forwarded to the handheld controller");
     require(streaming.deepStats()["currentStreak"].toInt() == 4, "deep statistics received");
     require(streaming.devicePayload().contains("\"ur\":2"), "payload includes rarity");
     require(streaming.library().size() == 1 && streaming.libraryTotal() == 2, "library keeps only valid titles");

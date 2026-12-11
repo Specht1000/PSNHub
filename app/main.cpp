@@ -1,6 +1,7 @@
 #include "DashboardController.h"
 #include "DeviceSystem.h"
 #include "ConfigServer.h"
+#include "ControllerLink.h"
 #include "SpotifyClient.h"
 #include <QCommandLineParser>
 #include <QDir>
@@ -93,6 +94,14 @@ int main(int argc, char *argv[]) {
     if (parser.isSet("tab")) window->setProperty("selectedTab", qBound(0, parser.value("tab").toInt(), 6));
     if (parser.isSet("fullscreen")) window->showFullScreen();
     const bool offline = parser.isSet("smoke-test") || parser.isSet("screenshot") || parser.isSet("demo");
+    // Handheld controller (ESP32-S3): live trophies and stats only, never demo data.
+    ControllerLink controllerLink;
+    if (!offline) {
+        QObject::connect(&controller, &DashboardController::trophyEarned, &controllerLink, &ControllerLink::sendTrophy);
+        QObject::connect(&controller, &DashboardController::libraryChanged, &controllerLink,
+            [&] { controllerLink.sendStats(controller.devicePayload()); });
+        controllerLink.start();
+    }
     if (!offline && !parser.isSet("connect") && !parser.isSet("no-auto-connect"))
         QTimer::singleShot(0, &controller, &DashboardController::autoConnect);
     if (parser.isSet("smoke-test")) {

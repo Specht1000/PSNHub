@@ -65,6 +65,8 @@ signals:
     void libraryChanged();
     void trophiesChanged();
     void planChanged();
+    // A live (never demo) trophy was earned; type is platinum/gold/silver/bronze.
+    void trophyEarned(const QString &type);
 private:
     void finish(int exitCode, QProcess::ExitStatus exitStatus);
     void fail(const QString &message);

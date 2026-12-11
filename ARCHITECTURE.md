@@ -16,7 +16,7 @@ The application owns a live clock, successful-update time, cached/error status a
 
 ESP32-S3 will own peripheral timing: addressable lighting, encoder input, ambient light readings and optional haptic feedback. It does not receive PSN credentials.
 
-Planned transport: USB serial, newline-delimited versioned JSON with bounded messages, sequence IDs, acknowledgement and reconnect handling. Device commands will be idempotent and brightness capped. This transport is not implemented yet.
+Transport: USB CDC serial on the controller's native USB port (the same port is also a HID gamepad), newline-delimited versioned JSON, at most 512 bytes per line. `ControllerLink` (app/ControllerLink.cpp) finds the port by the firmware's USB strings (manufacturer "SpechtHub", product "PSNHub Controller") or Espressif's vendor id, rescans every 3 s, and is non-blocking on the event loop. `SPECHTHUB_CONTROLLER_PORT` forces a port. Live trophies become `{"v":1,"type":"trophy","seq":N,"grade":"P|G|S|B"}`; the stats payload is sent on every library change and again on reconnect. Trophies are not queued while the controller is absent. Demo, smoke-test and screenshot runs never open the port. Firmware replies (ack/error) are read and discarded for now.
 
 ## Future synchronization
 

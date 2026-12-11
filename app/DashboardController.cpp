@@ -197,6 +197,7 @@ void DashboardController::handle(const QJsonObject &message) {
         m_status = "New " + trophy.value("platform").toString() + " trophy - updated " + m_lastUpdated;
         m_notifications.enqueue(trophy);
         emit stateChanged();
+        emit trophyEarned(trophy.value("type").toString());
         if (!m_noticeTimer.isActive()) showNextNotification();
     } else if (kind == "library") {
         if (message.value("reset").toBool()) m_library.clear();

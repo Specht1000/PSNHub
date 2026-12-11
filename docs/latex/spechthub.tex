@@ -304,7 +304,9 @@ Pi $\to$ controller & Effect \\
 \end{tabular}
 \end{center}
 
-Replies are \texttt{ack} or \texttt{error} (\texttt{bad\_message},
+On the Pi, \texttt{ControllerLink} finds the controller by its USB name,
+sends each live trophy and the stats payload, and reconnects by itself; demo
+data is never sent. Replies are \texttt{ack} or \texttt{error} (\texttt{bad\_message},
 \texttt{too\_long}). LED brightness is capped at 64/255. The hardware-free logic
 (debounce, axis mapping, protocol) has unit tests that run on the PC.
 
