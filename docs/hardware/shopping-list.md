@@ -63,9 +63,9 @@ Subtotal ≈ **€194**.
 
 | Item | Qty | Price (each) | Note |
 |------|-----|--------------|------|
-| [18650 Li-ion cell **without** protection circuit](https://www.nkon.nl/fr/rechargeable/li-ion/18650-size.html), flat top, ≤ 65.3 mm (e.g. Samsung 35E or Molicel P28A) | 2 | €5 | Geekworm: protected cells do not work; buy both from the same batch |
+| [Lishen INR18650-30E 3000 mAh, 6 A (TerraE label)](https://www.nkon.nl/fr/rechargeable/li-ion/18650-size.html) – unprotected, flat top, ≤ 65.3 mm | 2 | €1.25 | Geekworm: protected cells do not work; buy both from the same batch |
 
-Subtotal ≈ **€10** + shipping about €8.
+Subtotal ≈ **€2.50** + shipping about €8.
 
 ## JLCPCB + LCSC – [jlcpcb.com](https://jlcpcb.com) / [lcsc.com](https://www.lcsc.com)
 
@@ -99,6 +99,6 @@ LCSC in the same checkout as the boards).
 | Waveshare (screen) | ≈ €75 | + shipping and import VAT |
 | Kubii | €19 | €3.90 |
 | Amazon.fr | €194 | usually free |
-| NKON | €10 | ≈ €8 |
+| NKON | €2.50 | ≈ €8 |
 | JLCPCB + LCSC | €30 | included |
-| **Total** | **≈ €347** plus screen shipping/VAT (+ €20 filament if printing) | |
+| **Total** | **≈ €340** plus screen shipping/VAT (+ €20 filament if printing) | |
