@@ -92,6 +92,20 @@ LCSC in the same checkout as the boards).
 | [PETG filament 1 kg](https://www.amazon.fr/s?k=filament+PETG+1kg) | 1 | €20 | Amazon.fr | Only with your own printer; otherwise use a print service with the STL files |
 | [Breadboard + jumper kit](https://www.amazon.fr/s?k=breadboard+kit+cables) | 1 | €10 | Amazon.fr | Only to try the controls before the PCBs arrive |
 
+## Tools (Amazon.fr, only what is not already owned)
+
+| Item | Qty | Price | Note |
+|------|-----|-------|------|
+| [S&R 13-piece Allen key set (1.27–10 mm)](https://www.amazon.fr/s?k=S%26R+13+Allen+Key+Set) | 1 | €11.00 | 1.5 mm key for the M2.5 × 30 shell screws |
+| [Magnetic Phillips precision screwdriver set, 4 pieces](https://www.amazon.fr/s?k=Magnetic+Phillips+Screwdriver+Set+4+Pieces+Precision+PH0) | 1 | €12.99 | PH0 for M2/M2.5, PH1 for M3 |
+| [Ainiv small flush side cutters](https://www.amazon.fr/s?k=Ainiv+Small+Side+Cutters) | 1 | €5.99 | Component leads, cable ties; not for the steel rod |
+| [HASKYY set of 2 cutters 18 mm](https://www.amazon.fr/s?k=HASKYY+Set+of+2+Professional+Cutters+18mm) | 1 | €9.75 | Cutting the female headers, cleaning prints |
+| [Junior hacksaw (scie à métaux junior)](https://www.amazon.fr/s?k=scie+a+metaux+junior) | 1 | ≈ €7 | Cutting the 2 mm stainless rod |
+| [Swpeet 26-piece sanding and file set](https://www.amazon.fr/s?k=Swpeet+26+Pieces+Sanding+Paper+File) | 1 | €14.69 | Rod ends, header cuts, print cleanup |
+| Soldering iron with temperature control, fine tip; 0.5–0.8 mm flux-core solder; flux pen; fine tweezers; desoldering wick; multimeter | – | – | If not already owned: choose with the owner |
+
+Subtotal ≈ **€61**.
+
 ## Total
 
 | Shop | Subtotal | Shipping |
@@ -101,4 +115,5 @@ LCSC in the same checkout as the boards).
 | Amazon.fr | €194 | usually free |
 | NKON | €2.50 | ≈ €8 |
 | JLCPCB + LCSC | €30 | included |
-| **Total** | **≈ €340** plus screen shipping/VAT (+ €20 filament if printing) | |
+| Tools | €61 | usually free |
+| **Total** | **≈ €401** plus screen shipping/VAT (+ €20 filament if printing) | |
