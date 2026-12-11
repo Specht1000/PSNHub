@@ -33,9 +33,8 @@ must be adjusted to its drawing before printing.
 |------|-----|--------------|------|
 | ["Ventilateur dissipateur pour Raspberry Pi 5" by Waveshare](https://www.kubii.com/fr/recherche?controller=search&s=ventilateur+dissipateur+raspberry+pi+5) (PWM fan, spring pins, 4-pin plug, thermal pads) | 1 | €6.00 | Top side only; the X1200 needs the Pi's underside free |
 | [Official Raspberry Pi 27 W USB-C power supply](https://www.kubii.com/fr/recherche?controller=search&s=raspberry+pi+27W+alimentation+officielle) (5.1 V / 5 A, EU plug) | 1 | €13 | Charges the X1200 |
-| [Adafruit I2S 3W Class D Amplifier Breakout – MAX98357A (Adafruit product 3006)](https://www.kubii.com/fr/recherche?controller=search&s=MAX98357A) | 1 | €8 | Adafruit pin order matches socket A1 on the core board |
 
-Prefer the official supply: Geekworm tests the X1200 with it. Subtotal ≈ **€27** + shipping from €3.90 (pickup point). Order these together.
+Prefer the official supply: Geekworm tests the X1200 with it. Subtotal ≈ **€19** + shipping from €3.90 (pickup point). Order these together.
 
 ## Amazon.fr – [amazon.fr](https://www.amazon.fr)
 
@@ -52,6 +51,7 @@ Prefer the official supply: Geekworm tests the X1200 with it. Subtotal ≈ **€
 | [Dupont jumper wires F-F, 20 cm](https://www.amazon.fr/s?k=cable+dupont+femelle+femelle) | 1 pack | €5 | KY-023 modules to J3 |
 | [M2.5 heat-set inserts + M2.5 / M3 screw kit](https://www.amazon.fr/s?k=inserts+laiton+M2.5+kit+vis) | 1 kit | €14 | Case shells, boards, stick modules |
 | [Steel rod 2 mm](https://www.amazon.fr/s?k=tige+acier+2mm) | 1 (cut to 90 mm) | €6 / pack | Kickstand hinge pin |
+| [GERUI MAX98357A I2S 3W amplifier module, 2-pack + 20 Dupont cables](https://www.amazon.fr/s?k=GERUI+MAX98357A+I2S) | 1 pack | €7.85 | Pin order LRC, BCLK, DIN, GAIN, SD, GND, Vin, same as Adafruit 3006 and socket A1 on the core board |
 | [USB-C data cable](https://www.amazon.fr/s?k=cable+USB-C+donnees) | 1 | €6 | Flashing the ESP32 from the PC |
 
 Subtotal ≈ **€130**.
@@ -94,7 +94,7 @@ LCSC in the same checkout as the boards).
 | Shop | Subtotal | Shipping |
 |------|----------|----------|
 | Waveshare (screen) | ≈ €75 | + shipping and import VAT |
-| Kubii | €27 | €3.90 |
+| Kubii | €19 | €3.90 |
 | Amazon.fr | €130 | usually free |
 | NKON | €10 | ≈ €8 |
 | JLCPCB + LCSC | €30 | included |
