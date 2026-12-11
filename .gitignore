@@ -13,3 +13,7 @@ aqtinstall.log
 artifacts/live-*
 /data/
 artifacts/
+
+# Local KiCad MCP server checkout (third-party)
+/KiCAD-MCP-Server/
+/.mcp.json
