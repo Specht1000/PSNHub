@@ -299,7 +299,10 @@ Pi $\to$ controller & Effect \\
 \texttt{\{"v":1,"type":"ping","seq":1\}} & acknowledge \\
 \texttt{\{"v":1,"type":"led","rgb":[0,0,40]\}} & base LED colour \\
 \texttt{\{"v":1,"type":"trophy","grade":"P"\}} & 3\,s blink in P/G/S/B colour \\
-\texttt{\{"v":1,"type":"stats",...\}} & stats payload, acknowledged \\
+\texttt{\{"v":1,"type":"stats",...\}} & stats; near platinum ($\geq$90\,\%) = gold breathing \\
+\midrule
+Controller $\to$ Pi & \\
+\texttt{\{"v":1,"type":"button","name":"home"\}} & app returns to its first page \\
 \bottomrule
 \end{tabular}
 \end{center}

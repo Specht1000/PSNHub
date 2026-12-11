@@ -88,6 +88,7 @@ int8_t readAxis(Axis& a) {
 uint8_t baseColor[3] = {0, 0, 24};  // dim blue until the Pi talks to us
 uint8_t flashColor[3] = {0, 0, 0};
 uint32_t flashUntilMs = 0;
+int8_t nearPct = -1;  // closest platinum progress, from the stats message
 
 void showColor(const uint8_t rgb[3]) {
   for (uint8_t i = 0; i < pins::LED_COUNT; ++i) {
@@ -104,6 +105,16 @@ void updateLeds(uint32_t nowMs) {
     bool on = ((flashUntilMs - nowMs) / 250) % 2 == 0;  // blink at 2 Hz
     static const uint8_t off[3] = {0, 0, 0};
     showColor(on ? flashColor : off);
+  } else if (nearPct >= core::kNearPlatinumPct) {
+    // Close to a platinum: slow 4 s breathing between the base colour and gold.
+    static const uint8_t gold[3] = {255, 170, 0};
+    uint32_t phase = nowMs % 4000;
+    uint32_t level = phase < 2000 ? phase : 4000 - phase;  // 0..2000..0
+    uint8_t mixed[3];
+    for (int i = 0; i < 3; ++i) {
+      mixed[i] = static_cast<uint8_t>((baseColor[i] * (2000 - level) + gold[i] * level) / 2000);
+    }
+    showColor(mixed);
   } else {
     showColor(baseColor);
   }
@@ -136,8 +147,10 @@ void handleLine() {
       core::gradeColor(msg.grade, flashColor);
       flashUntilMs = millis() + 3000;
       break;
+    case core::MsgType::Stats:
+      nearPct = msg.nearPct;
+      break;
     case core::MsgType::Ping:
-    case core::MsgType::Stats:  // accepted; shown by future LED effects
     case core::MsgType::Invalid:
       break;
   }
@@ -189,6 +202,14 @@ Report readReport() {
       r.buttons |= 1UL << kButtons[i].hidButton;
     }
   }
+  // Home also tells the app to go back to its first page.
+  static bool homeWasPressed = false;
+  bool homePressed = r.buttons & (1UL << BUTTON_MODE);
+  if (homePressed && !homeWasPressed) {
+    char out[64];
+    reply(out, core::formatButton(out, sizeof(out), "home"));
+  }
+  homeWasPressed = homePressed;
   r.hat = core::hatFromDpad(dpad[0], dpad[1], dpad[2], dpad[3]);
   r.lx = readAxis(axes[0]);
   r.ly = readAxis(axes[1]);

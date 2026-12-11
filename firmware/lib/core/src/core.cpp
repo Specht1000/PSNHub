@@ -117,6 +117,16 @@ bool parseMessage(const char* line, size_t len, Message& out) {
     out.type = MsgType::Ping;
   } else if (strcmp(type, "stats") == 0) {
     out.type = MsgType::Stats;
+    // "near":["Title",95]: skip the (possibly escaped) title, read the percent.
+    const char* p = findKey(line, len, "near");
+    if (p && p < end && *p == '[' && p + 1 < end && p[1] == '"') {
+      p += 2;
+      while (p < end && *p != '"') p += (*p == '\\' && p + 1 < end) ? 2 : 1;
+      if (p + 1 < end && p[1] == ',') {
+        long pct = 0;
+        if (readInt(p + 2, end, pct) && pct >= 0 && pct <= 100) out.nearPct = static_cast<int8_t>(pct);
+      }
+    }
   } else if (strcmp(type, "led") == 0) {
     const char* p = findKey(line, len, "rgb");
     if (!p || p >= end || *p != '[') return false;
@@ -152,6 +162,11 @@ bool parseMessage(const char* line, size_t len, Message& out) {
 size_t formatAck(char* buf, size_t size, int32_t seq) {
   int n = snprintf(buf, size, "{\"v\":1,\"type\":\"ack\",\"seq\":%ld}\n",
                    static_cast<long>(seq));
+  return n > 0 ? static_cast<size_t>(n) : 0;
+}
+
+size_t formatButton(char* buf, size_t size, const char* name) {
+  int n = snprintf(buf, size, "{\"v\":1,\"type\":\"button\",\"name\":\"%s\"}\n", name);
   return n > 0 ? static_cast<size_t>(n) : 0;
 }
 

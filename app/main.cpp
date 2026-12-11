@@ -84,6 +84,9 @@ int main(int argc, char *argv[]) {
     ConfigServer setup(&controller, &device);
     setup.setSpotify(&spotify);
     engine.rootContext()->setContextProperty("setup", &setup);
+    // Handheld controller (ESP32-S3) link; started below only for live runs.
+    ControllerLink controllerLink;
+    engine.rootContext()->setContextProperty("handheld", &controllerLink);
     engine.setInitialProperties({{"connectOnLaunch", parser.isSet("connect")}});
     engine.load(QUrl("qrc:/spechthub/qml/Main.qml"));
     if (engine.rootObjects().isEmpty()) return 1;
@@ -94,9 +97,10 @@ int main(int argc, char *argv[]) {
     if (parser.isSet("tab")) window->setProperty("selectedTab", qBound(0, parser.value("tab").toInt(), 6));
     if (parser.isSet("fullscreen")) window->showFullScreen();
     const bool offline = parser.isSet("smoke-test") || parser.isSet("screenshot") || parser.isSet("demo");
-    // Handheld controller (ESP32-S3): live trophies and stats only, never demo data.
-    ControllerLink controllerLink;
+    // Live trophies and stats only, never demo data. Home returns to the first page.
     if (!offline) {
+        QObject::connect(&controllerLink, &ControllerLink::buttonPressed, window,
+            [window](const QString &name) { if (name == "home") window->setProperty("selectedTab", 0); });
         QObject::connect(&controller, &DashboardController::trophyEarned, &controllerLink, &ControllerLink::sendTrophy);
         QObject::connect(&controller, &DashboardController::libraryChanged, &controllerLink,
             [&] { controllerLink.sendStats(controller.devicePayload()); });

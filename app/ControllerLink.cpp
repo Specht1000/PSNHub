@@ -1,6 +1,8 @@
 #include "ControllerLink.h"
 
 #include <QHash>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QSerialPortInfo>
 
 namespace {
@@ -39,6 +41,14 @@ QByteArray ControllerLink::trophyMessage(const QString &type, int seq) {
     if (!grade) return {};
     return QByteArray("{\"v\":1,\"type\":\"trophy\",\"seq\":") + QByteArray::number(seq) +
            ",\"grade\":\"" + grade + "\"}\n";
+}
+
+QString ControllerLink::buttonEvent(const QByteArray &line) {
+    if (line.size() > kMaxLine) return {};
+    const auto json = QJsonDocument::fromJson(line).object();
+    if (json.value("v").toInt() != 1 || json.value("type").toString() != "button") return {};
+    const auto name = json.value("name").toString();
+    return name == "home" ? name : QString();
 }
 
 QByteArray ControllerLink::statsMessage(const QByteArray &payload) {
@@ -97,9 +107,13 @@ void ControllerLink::write(const QByteArray &line) {
 }
 
 void ControllerLink::drainInput() {
-    // Replies (ack/error) are not acted on yet; read them so buffers never fill.
+    // Button events are forwarded; ack/error replies are read and dropped.
     m_input += m_port.readAll();
-    const int end = m_input.lastIndexOf('\n');
-    if (end >= 0) m_input.remove(0, end + 1);
+    int end;
+    while ((end = m_input.indexOf('\n')) >= 0) {
+        const auto name = buttonEvent(m_input.left(end));
+        m_input.remove(0, end + 1);
+        if (!name.isEmpty()) emit buttonPressed(name);
+    }
     if (m_input.size() > kMaxInput) m_input.clear();
 }

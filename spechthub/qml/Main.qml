@@ -982,7 +982,7 @@ ApplicationWindow {
                                 [root.t("Temperature", "Temperatura"), device.info.temperature],
                                 [root.t("Uptime", "Ligado há"), device.info.uptime],
                                 ["Qt  ·  " + root.t("build", "compilação"), device.info.qt + "  ·  " + device.info.build],
-                                ["ESP32-S3", root.t("not connected", "não conectado") + (dashboard.devicePayload ? "  ·  " + root.t("payload ", "dados ") + dashboard.devicePayload.length + " bytes" : "")]
+                                ["ESP32-S3", (handheld.connected ? root.t("controller connected", "controle conectado") : root.t("not connected", "não conectado")) + (dashboard.devicePayload ? "  ·  " + root.t("payload ", "dados ") + dashboard.devicePayload.length + " bytes" : "")]
                             ]
                             HubText {
                                 required property var modelData

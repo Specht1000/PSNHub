@@ -58,6 +58,7 @@ struct Message {
   int32_t seq = -1;
   uint8_t rgb[3] = {0, 0, 0};
   char grade = 0;  // 'P', 'G', 'S' or 'B' for trophy messages
+  int8_t nearPct = -1;  // stats: progress of the closest platinum, -1 = unknown
 };
 
 // Parses one line. Returns false (and type Invalid) on unsupported input.
@@ -65,7 +66,12 @@ bool parseMessage(const char* line, size_t len, Message& out);
 
 // Writes {"v":1,"type":"ack","seq":N} or an error reply into buf.
 size_t formatAck(char* buf, size_t size, int32_t seq);
+// Event sent to the Pi when a button that drives the app is pressed.
+size_t formatButton(char* buf, size_t size, const char* name);
 size_t formatError(char* buf, size_t size, int32_t seq, const char* code);
+
+// Closest platinum at or above this progress makes the idle LEDs pulse gold.
+constexpr int8_t kNearPlatinumPct = 90;
 
 // Trophy grade to an RGB colour (unknown grade = white).
 void gradeColor(char grade, uint8_t rgb[3]);

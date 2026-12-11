@@ -23,5 +23,9 @@ int main() {
     require(ControllerLink::isControllerPort("", "PSNHub Controller", false, 0), "matched by product");
     require(ControllerLink::isControllerPort("Microsoft", "USB Serial Device", true, 0x303A), "matched by Espressif vendor id");
     require(!ControllerLink::isControllerPort("FTDI", "USB Serial", true, 0x0403), "other serial ports ignored");
+    require(ControllerLink::buttonEvent("{\"v\":1,\"type\":\"button\",\"name\":\"home\"}") == "home", "home button event");
+    require(ControllerLink::buttonEvent("{\"v\":1,\"type\":\"button\",\"name\":\"reboot\"}").isEmpty(), "unknown button ignored");
+    require(ControllerLink::buttonEvent("{\"v\":1,\"type\":\"ack\",\"seq\":1}").isEmpty(), "ack is not a button");
+    require(ControllerLink::buttonEvent("garbage").isEmpty(), "malformed line ignored");
     return 0;
 }

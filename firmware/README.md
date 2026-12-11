@@ -21,10 +21,13 @@ Firmware for the ESP32-S3-DevKitC-1 (N16R8) on the main board. Pin map:
 | `{"v":1,"type":"ping","seq":1}` | ack only |
 | `{"v":1,"type":"led","seq":2,"rgb":[0,0,40]}` | sets the base colour |
 | `{"v":1,"type":"trophy","seq":3,"grade":"P"}` | blinks P/G/S/B colour for 3 s |
-| `{"v":1,"type":"stats",...}` | the app's stats payload; accepted and acked |
+| `{"v":1,"type":"stats",...,"near":["Title",95]}` | stats payload; closest platinum at 90 % or more makes the idle LEDs breathe gold |
 
 The Pi app sends these through `app/ControllerLink.cpp`: every live trophy and
 the stats after each library update (never demo data).
+
+Controller -> Pi: `{"v":1,"type":"button","name":"home"}` when Home is pressed
+(the app goes back to its first page).
 
 Replies: `{"v":1,"type":"ack","seq":N}` or
 `{"v":1,"type":"error","seq":N,"code":"bad_message"|"too_long"}`.

@@ -101,6 +101,21 @@ void test_parse_stats_from_app_payload() {
       "\"near\":[\"Title\",95],\"last\":\"Title\"}";
   TEST_ASSERT_TRUE(parse(s, m));
   TEST_ASSERT_EQUAL(static_cast<int>(MsgType::Stats), static_cast<int>(m.type));
+  TEST_ASSERT_EQUAL_INT8(95, m.nearPct);
+}
+
+void test_parse_stats_near_with_escaped_title() {
+  Message m;
+  TEST_ASSERT_TRUE(parse("{\"v\":1,\"type\":\"stats\",\"near\":[\"A \\\"B\\\" C\",42]}", m));
+  TEST_ASSERT_EQUAL_INT8(42, m.nearPct);
+  TEST_ASSERT_TRUE(parse("{\"v\":1,\"type\":\"stats\"}", m));
+  TEST_ASSERT_EQUAL_INT8(-1, m.nearPct);
+}
+
+void test_format_button() {
+  char buf[64];
+  formatButton(buf, sizeof(buf), "home");
+  TEST_ASSERT_EQUAL_STRING("{\"v\":1,\"type\":\"button\",\"name\":\"home\"}\n", buf);
 }
 
 void test_parse_rejects_bad_version_and_type() {
@@ -139,6 +154,8 @@ int main() {
   RUN_TEST(test_parse_led_rejects_out_of_range);
   RUN_TEST(test_parse_trophy);
   RUN_TEST(test_parse_stats_from_app_payload);
+  RUN_TEST(test_parse_stats_near_with_escaped_title);
+  RUN_TEST(test_format_button);
   RUN_TEST(test_parse_rejects_bad_version_and_type);
   RUN_TEST(test_parse_rejects_too_long);
   RUN_TEST(test_format_ack_and_error);

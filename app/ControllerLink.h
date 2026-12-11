@@ -20,6 +20,9 @@ public:
     // Message builders (public for tests). Empty result = nothing to send.
     static QByteArray trophyMessage(const QString &type, int seq);
     static QByteArray statsMessage(const QByteArray &payload);
+    // Parses one line from the firmware; returns the button name for
+    // {"v":1,"type":"button","name":"home"}, otherwise an empty string.
+    static QString buttonEvent(const QByteArray &line);
     // True for the controller's USB serial port. The firmware reports
     // manufacturer "SpechtHub" and product "PSNHub Controller"; Espressif's
     // USB vendor id is the fallback where the OS hides those strings.
@@ -32,6 +35,7 @@ public slots:
 
 signals:
     void connectedChanged();
+    void buttonPressed(const QString &name);
 
 private:
     void scan();
