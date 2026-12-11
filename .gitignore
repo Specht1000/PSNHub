@@ -36,3 +36,4 @@ docs/latex/spechthub.pdf
 # KiCad MCP temporary files
 .mcp-backups/
 *_drc_violations.json
+.history/
