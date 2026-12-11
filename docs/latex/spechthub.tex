@@ -1,0 +1,308 @@
+% SpechtHub / PSNHub - general project documentation
+% Build: latexmk -pdf spechthub.tex   (or upload docs/latex + docs/screenshots to Overleaf)
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{pdfpages}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{psblue}{HTML}{003791}
+\definecolor{codebg}{HTML}{F4F6F9}
+\hypersetup{colorlinks=true,linkcolor=psblue,urlcolor=psblue}
+\graphicspath{{../screenshots/}{figures/}}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{codebg},
+  frame=single, rulecolor=\color{codebg},
+  breaklines=true, columns=fullflexible
+}
+
+\newcommand{\verify}{\textbf{\textcolor{red!70!black}{VERIFY}}}
+
+\title{\textbf{PSNHub}\\[4pt]\large Handheld PlayStation trophy companion\\
+       \normalsize General project documentation}
+\author{SpechtHub project}
+\date{Draft -- \today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+PSNHub is a personal, non-commercial device built around a Raspberry Pi~5 and an
+8.8-inch 1920$\times$480 touchscreen. It shows live PlayStation trophy alerts, the
+full trophy library, collection statistics, platinum suggestions and Spotify
+controls. This document collects the software architecture, the security model,
+the handheld hardware (power, input controller, audio, light) and the PCB
+design in one place. Values marked \verify{} must be checked against the real
+part before a board is ordered.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% ---------------------------------------------------------------------------
+\section{Overview}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\linewidth]{overview.png}
+  \caption{Overview screen (demo mode: all values are simulated).}
+\end{figure}
+
+\begin{description}[leftmargin=0pt]
+  \item[Live trophy alerts] PS3, PS4 and PS5 trophies appear about one minute after PSN syncs them.
+  \item[Trophy library] Every game and trophy, DLC included, with filters, rarity and earned time.
+  \item[Statistics] Points, completion, rarity, trophies per month and year, streaks, rarest trophies.
+  \item[Platinum suggestions] PowerPyx roadmaps ranked by the owner's history; guides open in-app.
+  \item[Spotify] Now playing, playback, volume, playlists and Connect devices.
+  \item[Setup page] Local web page protected by a pairing code, for sign-in, appearance and updates.
+  \item[OTA updates] SHA-256 checked, one folder per version, atomic switch, rollback kept.
+\end{description}
+
+% ---------------------------------------------------------------------------
+\section{Software architecture}
+
+\subsection{Components}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Component & Technology & Responsibility \\
+\midrule
+Interface & Qt 6 Quick / QML & Drawing, touch, themes, languages \\
+Core & C++17, Qt 6, CMake & State, validation, timers, all network calls (async) \\
+PSN worker & Python, PSNAWP 3.1.0 & Only code that talks to PSN; separate process \\
+Setup server & C++ (\texttt{ConfigServer}) & Port 8080, pairing code, lockout \\
+Spotify & C++ (\texttt{SpotifyClient}) & Web API, PKCE sign-in \\
+Device / OTA & C++ (\texttt{DeviceSystem}) & System info, updates, rollback \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Data flow}
+
+The core starts the Python worker with \texttt{QProcess} and exchanges
+newline-delimited JSON over stdin/stdout. Only fixed error identifiers are
+accepted from the worker; raw stderr is discarded. The UI thread never waits on
+the network.
+
+\begin{enumerate}
+  \item The first snapshot shows the profile immediately.
+  \item A complete earned-ID baseline (PS3/PS4/PS5, all DLC groups) suppresses
+        historical notifications.
+  \item Every 60 seconds changed title summaries are compared to the baseline;
+        new trophies become events in a FIFO, each shown for eight seconds.
+  \item Failures use exponential backoff; batches are committed atomically so no
+        event is lost on a partial error.
+\end{enumerate}
+
+\subsection{Statistics payload for the ESP32-S3}
+
+\texttt{Stats::devicePayload} builds a single-line JSON message under 512 bytes
+with no credentials, for example:
+
+\begin{lstlisting}
+{"v":1,"type":"stats","lvl":439,"t":[P,G,S,B],"games":276,"done":40,
+ "avg":61,"pts":123456,"pf":{"PS3":[g,t],"PS4":[g,t],"PS5":[g,t]},
+ "near":["Title",95],"last":"Title"}
+\end{lstlisting}
+
+% ---------------------------------------------------------------------------
+\section{Security and privacy}
+
+\begin{itemize}
+  \item Sign-ins (NPSSO, Spotify refresh token) live only in the OS vault
+        (Windows Credential Manager or Linux Secret Service), never in project
+        files, logs or command lines.
+  \item The setup page requires the on-screen 6-digit code; five wrong codes lock
+        it for one minute, and every change needs a custom request header.
+  \item The setup page is plain HTTP: use it only on a trusted network.
+  \item Updates must come over HTTPS and match the manifest SHA-256.
+  \item The ESP32-S3 never receives credentials.
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+\section{Handheld hardware}
+
+\subsection{System}
+
+The unit is about 30\,cm wide: the screen sits in the middle with one grip on
+each side.
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Block & Part & Connection \\
+\midrule
+Computer & Raspberry Pi 5, 8\,GB & -- \\
+Display & Waveshare 8.8-DSI-TOUCH-A, 1920$\times$480 & DSI ribbon \\
+Power & Pi 5 UPS board, 2--4$\times$18650, 5\,V/5\,A & Under the Pi \\
+Input & ESP32-S3-DevKitC-1 (N16R8) & Native USB $\to$ Pi, HID gamepad \\
+Audio & MAX98357A I\textsuperscript{2}S amp, 4\,$\Omega$ 2--3\,W speaker & Pi I\textsuperscript{2}S \\
+Light & 1--3 $\times$ WS2812B & ESP32-S3 GPIO47 via buffer \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Spotify plays on the Pi itself through raspotify, so no other device is needed;
+the same amplifier carries trophy sounds and music.
+
+\subsection{ESP32-S3 pin assignment}
+
+Rules: GPIO19/20 are native USB; GPIO35--37 belong to the octal PSRAM; strapping
+pins (0, 3, 45, 46), UART0 (43/44) and the on-board RGB LED (38 or 48) are left
+free; analog inputs use ADC1 only, because ADC2 conflicts with Wi-Fi. Buttons
+are active-low with internal pull-ups and optional (DNP) 10\,k$\Omega$ external
+pull-ups.
+
+{\small
+\begin{longtable}{@{}rlll@{}}
+\toprule
+GPIO & Signal & Board & Type \\
+\midrule
+\endhead
+4 & LSTICK\_X & Left & ADC1\_CH3 \\
+5 & LSTICK\_Y & Left & ADC1\_CH4 \\
+6 & RSTICK\_X & Main & ADC1\_CH5 \\
+7 & RSTICK\_Y & Main & ADC1\_CH6 \\
+8--11 & DPAD\_UP/DOWN/LEFT/RIGHT & Left & input, pull-up \\
+12, 13 & BTN\_L1, BTN\_L2 & Left shoulder & input, pull-up \\
+14 & BTN\_L3 & Left & input, pull-up \\
+15 & BTN\_SELECT & Left & input, pull-up \\
+16, 17, 18, 21 & BTN\_SOUTH/EAST/WEST/NORTH & Main & input, pull-up \\
+39, 40 & BTN\_R1, BTN\_R2 & Right shoulder & input, pull-up \\
+41 & BTN\_R3 & Main & input, pull-up \\
+1, 2 & BTN\_START, BTN\_HOME & Main & input, pull-up \\
+47 & LED\_DATA (3.3\,V) & Main & output $\to$ 74AHCT1G125 \\
+42 & spare & -- & test pad \\
+\bottomrule
+\end{longtable}}
+
+\subsection{Raspberry Pi 5 connections}
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Function & Header pin & BCM & Destination \\
+\midrule
+5\,V & 2 & -- & PI\_5V (amp only) \\
+GND & 6 & -- & GND \\
+I\textsuperscript{2}S BCLK & 12 & GPIO18 & MAX98357A BCLK \\
+I\textsuperscript{2}S LRCLK & 35 & GPIO19 & MAX98357A LRC \\
+I\textsuperscript{2}S DATA & 40 & GPIO21 & MAX98357A DIN \\
+USB-A & any & -- & DevKitC native USB port \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The amp is enabled with the \texttt{max98357a} device-tree overlay.
+\verify{} that the UPS board and the display do not use GPIO18/19/21.
+
+\subsection{Power rules}
+
+\begin{itemize}
+  \item The ESP32-S3 and the LEDs are powered from the Pi through the USB cable
+        (net \texttt{ESP\_5V}); three WS2812B draw at most about 180\,mA and
+        firmware caps brightness.
+  \item The amplifier uses the separate net \texttt{PI\_5V}. It is never joined
+        to \texttt{ESP\_5V}, to avoid backfeeding; grounds are common.
+  \item LEDs are never powered from the 3.3\,V regulator or a GPIO.
+  \item Never feed 5\,V into an ADC pin: stick pots run between 3V3 and GND.
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+\section{PCB design}
+
+The schematics are KiCad~10 projects in \texttt{hardware/main-board} and
+\texttt{hardware/left-grip}. Both pass ERC with no errors; the remaining main-board
+warnings are pins left unconnected on purpose (reserved GPIOs, amp GAIN/SD,
+speaker pass-through).
+
+\subsection{Main board (right grip)}
+
+\begin{itemize}
+  \item J1/J2: 1$\times$22 sockets for the DevKitC-1 (Espressif v1.x header order, \verify).
+  \item SW1--SW6: South, East, West, North, Start, Home (6\,mm tactile).
+  \item R2--R10: optional 10\,k$\Omega$ pull-ups, not fitted by default.
+  \item J8: 5-pin right-stick header (3V3, GND, X, Y, click) with 100\,nF filters C4/C5.
+  \item U2: 74AHCT1G125 3.3\,V$\to$5\,V LED buffer (OE tied low), R1 390\,$\Omega$,
+        C1 220\,\textmu F bulk, C2 100\,nF decoupling, J7 LED cable.
+  \item J4: I\textsuperscript{2}S cable from the Pi; A1: MAX98357A breakout socket
+        (Adafruit pin order, \verify); J3: speaker.
+  \item J5: 12-pin link to the left grip; J6: right shoulder (R1, R2, GND).
+\end{itemize}
+
+\subsection{Left grip board}
+
+Passive board: D-pad (SW1--SW4), Select (SW5), left-stick header J3 with filters
+C1/C2, left shoulder J2 and the 12-pin link J1.
+
+\begin{center}
+\begin{tabular}{@{}cl|cl|cl@{}}
+\toprule
+Pin & Signal & Pin & Signal & Pin & Signal \\
+\midrule
+1 & 3V3 & 5 & DPAD\_UP & 9 & BTN\_L1 \\
+2 & GND & 6 & DPAD\_DOWN & 10 & BTN\_L2 \\
+3 & LSTICK\_X & 7 & DPAD\_LEFT & 11 & BTN\_L3 \\
+4 & LSTICK\_Y & 8 & DPAD\_RIGHT & 12 & BTN\_SELECT \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Open items before layout}
+
+\begin{enumerate}
+  \item Confirm the DevKitC-1 revision, header spacing and USB connector.
+  \item Buy the thumbsticks and replace the 5-pin headers with real footprints.
+  \item Confirm the MAX98357A breakout pinout and the UPS/display GPIO use.
+  \item Take board outlines from the case design.
+  \item Prototype the full pin map on a breadboard with the firmware.
+\end{enumerate}
+
+% ---------------------------------------------------------------------------
+\section{Build and test}
+
+\begin{lstlisting}
+.\scripts\build.ps1                                  # native build + CTest
+.venv\Scripts\python -m unittest discover -s tests   # Python worker tests
+.\scripts\run.ps1 -Demo                              # simulated data
+\end{lstlisting}
+
+Tests use fixtures and never contact PSN. Demo mode values are always simulated
+and are never shown as live account data.
+
+% ---------------------------------------------------------------------------
+\section{Roadmap}
+
+\begin{itemize}
+  \item[\checkmark] Trophy alerts, library, statistics, suggestions, setup page,
+        OTA, themes, Spotify control.
+  \item[\checkmark] Main and left-grip schematics.
+  \item[$\square$] Deploy and calibrate on the Pi 5 touchscreen; raspotify output.
+  \item[$\square$] ESP32-S3 firmware: HID gamepad, LEDs, serial stats link.
+  \item[$\square$] PCB layout and order; enclosure design and print.
+\end{itemize}
+
+\bigskip
+\noindent\small PSNHub is a personal, non-commercial project, not affiliated with
+or endorsed by Sony Interactive Entertainment, PlayStation, Spotify or PowerPyx.
+
+% ---------------------------------------------------------------------------
+\appendix
+\section{Schematics}
+\includepdf[pages=-,landscape=false,pagecommand={}]{figures/main-board.pdf}
+\includepdf[pages=-,landscape=false,pagecommand={}]{figures/left-grip.pdf}
+
+\end{document}

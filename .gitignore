@@ -23,3 +23,12 @@ artifacts/
 *-backups/
 fp-info-cache
 *.lck
+
+# LaTeX build output
+docs/latex/*.aux
+docs/latex/*.log
+docs/latex/*.out
+docs/latex/*.toc
+docs/latex/*.fls
+docs/latex/*.fdb_latexmk
+docs/latex/spechthub.pdf
