@@ -42,7 +42,7 @@ Prefer the official supply: Geekworm tests the X1200 with it. Subtotal ≈ **€
 |------|-----|--------------|------|
 | [Geekworm X1200 UPS for Pi 5](https://www.amazon.fr/s?k=Geekworm+X1200) (2 × 18650, 5.1 V / 5 A) – the bare "X1200 5V UPS Hat", not the X1200-C1 metal case or the 4-cell X1202 | 1 | €55.89 | The case is designed for this board |
 | [ESP32-S3-DevKitC-1 **N16R8**](https://www.amazon.fr/s?k=ESP32-S3-DevKitC-1+N16R8) | 1 | €10.99 | Must be the S3 with 16 MB flash / 8 MB PSRAM, PCB antenna, 2 × 22 pins, two USB-C |
-| [KY-023 joystick module](https://www.amazon.fr/s?k=KY-023+joystick+module) (pack of 3–5) | 1 pack (2 used) | €7 | Measure the M3 holes on arrival |
+| [Gebildet KY-023 XY dual-axis joystick module pack](https://www.amazon.fr/s?k=Gebildet+XY+Dual+Axis+Joystick+Module) | 1 pack (2 used) | €9.99 | Measure the M3 holes on arrival |
 | [Tactile switches 6×6×5 mm, through-hole](https://www.amazon.fr/s?k=bouton+poussoir+6x6x5+traversant) (kit) | 1 kit (11 used) | €7 | 5 left grip, 6 right grip |
 | [Lever microswitches](https://www.amazon.fr/s?k=micro+switch+levier+mini) for L1/L2/R1/R2 | 4 | €1.50 | Pack of 10 is about €6 |
 | [WS2812B LED modules](https://www.amazon.fr/s?k=WS2812B+module+LED) | 3 | €7 / pack | Status light |
@@ -54,7 +54,7 @@ Prefer the official supply: Geekworm tests the X1200 with it. Subtotal ≈ **€
 | [GERUI MAX98357A I2S 3W amplifier module, 2-pack + 20 Dupont cables](https://www.amazon.fr/s?k=GERUI+MAX98357A+I2S) | 1 pack | €7.85 | Pin order LRC, BCLK, DIN, GAIN, SD, GND, Vin, same as Adafruit 3006 and socket A1 on the core board |
 | [USB-C data cable](https://www.amazon.fr/s?k=cable+USB-C+donnees) | 1 | €6 | Flashing the ESP32 from the PC |
 
-Subtotal ≈ **€144**.
+Subtotal ≈ **€147**.
 
 ## NKON – [nkon.nl](https://www.nkon.nl) (genuine cells, ships to France)
 
@@ -95,7 +95,7 @@ LCSC in the same checkout as the boards).
 |------|----------|----------|
 | Waveshare (screen) | ≈ €75 | + shipping and import VAT |
 | Kubii | €19 | €3.90 |
-| Amazon.fr | €144 | usually free |
+| Amazon.fr | €147 | usually free |
 | NKON | €10 | ≈ €8 |
 | JLCPCB + LCSC | €30 | included |
-| **Total** | **≈ €297** plus screen shipping/VAT (+ €20 filament if printing) | |
+| **Total** | **≈ €300** plus screen shipping/VAT (+ €20 filament if printing) | |
