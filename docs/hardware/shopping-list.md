@@ -54,9 +54,10 @@ Prefer the official supply: Geekworm tests the X1200 with it. Subtotal ≈ **€
 | [500pcs M2 / M2.5 / M3 countersunk Phillips screw assortment](https://www.amazon.fr/s?k=500pcs+M2+M2.5+M3+Countersunk+Head+Screws) | 1 kit | €8.38 | M2.5 × 6 for the boards, M3 × 8 into the 2.5 mm pilot holes of the KY-023 bosses |
 | [12 × stainless steel rods 2 mm × 300 mm (304)](https://www.amazon.fr/s?k=12+x+Stainless+Steel+Rods+2+mm+x+300+mm) | 1 pack (1 rod cut to 90 mm) | €6.58 | Kickstand hinge pin |
 | [GERUI MAX98357A I2S 3W amplifier module, 2-pack + 20 Dupont cables](https://www.amazon.fr/s?k=GERUI+MAX98357A+I2S) | 1 pack | €7.85 | Pin order LRC, BCLK, DIN, GAIN, SD, GND, Vin, same as Adafruit 3006 and socket A1 on the core board |
-| [USB-C data cable](https://www.amazon.fr/s?k=cable+USB-C+donnees) | 1 | €6 | Flashing the ESP32 from the PC |
+| [SUCESO USB-A to USB-C cable, USB 3.1, 0.5 m](https://www.amazon.fr/s?k=SUCESO+USB+A+to+USB-C+0.5m) | 1 | €8.99 | Flashing the ESP32 from the PC |
+| [Short USB-A to USB-C data cable, 20 cm, right-angle](https://www.amazon.fr/s?k=cable+USB+A+USB+C+20cm+coude+donnees) | 1 | ≈ €7 | Inside the case: Pi 5 USB-A to the DevKitC native "USB" port (HID link and ESP32 power). Must carry data |
 
-Subtotal ≈ **€182**.
+Subtotal ≈ **€192**.
 
 ## NKON – [nkon.nl](https://www.nkon.nl) (genuine cells, ships to France)
 
@@ -97,7 +98,7 @@ LCSC in the same checkout as the boards).
 |------|----------|----------|
 | Waveshare (screen) | ≈ €75 | + shipping and import VAT |
 | Kubii | €19 | €3.90 |
-| Amazon.fr | €182 | usually free |
+| Amazon.fr | €192 | usually free |
 | NKON | €10 | ≈ €8 |
 | JLCPCB + LCSC | €30 | included |
-| **Total** | **≈ €335** plus screen shipping/VAT (+ €20 filament if printing) | |
+| **Total** | **≈ €345** plus screen shipping/VAT (+ €20 filament if printing) | |
