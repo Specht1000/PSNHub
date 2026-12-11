@@ -78,7 +78,7 @@ Subtotal ≈ **€2.50** + shipping about €8.
 | [UNI-ROYAL 0805W8F3300T5E, 330 Ω 0805 (LCSC C17630)](https://www.lcsc.com/search?q=C17630) – any 300–470 Ω works; 390 Ω is 0805W8F3900T5E | 100 (minimum) | $0.31 | R1 |
 | [UNI-ROYAL 0805W8F1002T5E, 10 kΩ 0805](https://www.lcsc.com/search?q=0805W8F1002T5E) – optional, skip unless wanted | 0 or 100 | ≈ $0.30 | R2–R10, optional pull-ups (not fitted by default) |
 | [Samsung CL21B104KBCNNNC, 100 nF 50 V X7R 0805 (LCSC C1711)](https://www.lcsc.com/search?q=C1711) | 20 (minimum) | $0.23 | C2 and the stick filters on both grips |
-| [Electrolytic 220 µF ≥ 10 V, radial 6.3 mm](https://www.lcsc.com/search?q=220uF+16V+6.3mm) | 1 | €0.20 | C1 |
+| [AISHI ERR1AM221E07OT, 220 µF 10 V, through hole D6.3 × L7 mm (LCSC C105293)](https://www.lcsc.com/search?q=C105293) | 20 (minimum) | $0.59 | C1 |
 | [JST-PH headers](https://www.lcsc.com/search?q=B12B-PH-K) B12B-PH-K, B14B-PH-K, B5B-PH-K, B3B-PH-K | 2 × 12, 2 × 14, 1 × 5, 3 × 3 | ≈ €0.30 | J5/J1 left, J9/J1 right, J4, J7 and both J2 |
 | [JST-PH housings](https://www.lcsc.com/search?q=PHR-12) PHR-12, PHR-14, PHR-5, PHR-3 + pre-crimped wires | to match | ≈ €6 | Cables between the boards; ask for pre-crimped leads |
 
