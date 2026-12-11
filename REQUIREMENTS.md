@@ -1,6 +1,6 @@
 # Requirements
 
-- Run autonomously on Raspberry Pi 5, 8 GB.
+- Run autonomously on Raspberry Pi 5, 4 GB.
 - Support a 1920 x 480 landscape capacitive touchscreen; desktop prototype uses the same 4:1 ratio.
 - Clearly distinguish simulated, cached, stale and live data.
 - Present trophy counts, games and completion progress.

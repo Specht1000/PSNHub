@@ -30,7 +30,7 @@ Prototype bill of materials for the portable (battery) version.
 
 | # | Item | Qty | EUR (each) | BRL (each) | Notes | Search (EU) |
 |---|------|-----|-----------|-----------|-------|-------------|
-| 10 | Raspberry Pi 5 **8 GB** | 1 | €90–110 | R$ 900–1 200 | Skip if already owned | [Kubii](https://www.kubii.com) · [Amazon.fr](https://www.amazon.fr/s?k=Raspberry+Pi+5+8GB) |
+| 10 | Raspberry Pi 5 **4 GB** | 1 | €60–75 | R$ 600–800 | Already owned | [Kubii](https://www.kubii.com) · [Amazon.fr](https://www.amazon.fr/s?k=Raspberry+Pi+5+4GB) |
 | 11 | **Waveshare 8.8-DSI-TOUCH-A** (8.8", 1920×480 DSI touch) | 1 | €55–75 | R$ 400–600 | Exact model from [BOM.md](../../hardware/BOM.md); the UI is designed for this 4:1 panel. Confirm the Pi 5 FFC cable is included | [Amazon.fr](https://www.amazon.fr/s?k=Waveshare+8.8+DSI+touch) · [Waveshare wiki](https://www.waveshare.com/wiki/8.8-DSI-TOUCH-A) |
 | 12 | Raspberry Pi 5 **Active Cooler** (official) | 1 | €5–7 | R$ 40–80 | Required inside a closed case | [Kubii](https://www.kubii.com) · [Amazon.fr](https://www.amazon.fr/s?k=Raspberry+Pi+5+Active+Cooler) |
 | 13 | UPS board for **Pi 5**, 18650-based, **5 V / 5 A** output (e.g. Geekworm X120x series) | 1 | €35–50 | R$ 200–350 | Confirm Pi 5 support and 5 A before buying | [Amazon.fr](https://www.amazon.fr/s?k=Geekworm+X1202+Raspberry+Pi+5) · [AliExpress](https://www.aliexpress.com/wholesale?SearchText=Geekworm+X1202+Pi+5+UPS) |

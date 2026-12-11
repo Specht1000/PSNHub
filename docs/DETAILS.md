@@ -4,7 +4,7 @@ The [README](../README.md) is the overview; this page keeps the detailed behavio
 
 > Formerly SpechtHub. Internal names (the `spechthub` Python package, executable, data folders and vault entries) keep the old name so saved logins and caches keep working.
 
-A native C++17 / Qt 6 Quick touchscreen dashboard for Raspberry Pi 5 (8 GB), with an ESP32-S3 peripheral controller planned. QML owns the visuals; C++ owns application state, validation and asynchronous process integration.
+A native C++17 / Qt 6 Quick touchscreen dashboard for Raspberry Pi 5 (4 GB), with an ESP32-S3 peripheral controller planned. QML owns the visuals; C++ owns application state, validation and asynchronous process integration.
 
 ## Run the native application on Windows
 

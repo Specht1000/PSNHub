@@ -8,7 +8,7 @@ hand before layout is frozen. No board should be ordered from this draft alone.
 
 | Block | Part | Connection |
 |------|------|-----------|
-| Main computer | Raspberry Pi 5, 8 GB | — |
+| Main computer | Raspberry Pi 5, 4 GB | — |
 | Display | Waveshare 8.8-DSI-TOUCH-A (1920×480, landscape) | Pi DSI ribbon (not on our PCB) |
 | Power | Geekworm X1200 UPS, 2 × 18650, 5.1 V / 5 A, I2C battery gauge | Under the Pi (not on our PCB) |
 | Input controller | **ESP32-S3-DevKitC-1 (N16R8)** plugged into our PCB | Native USB (GPIO19/20) → Pi USB-A, enumerates as USB HID gamepad |
