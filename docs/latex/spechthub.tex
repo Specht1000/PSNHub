@@ -294,11 +294,31 @@ Right grip & 75 $\times$ 100 & 64 & 2 & 0 \\
 \end{tabular}
 \end{center}
 
-The grips have a rounded grip outline: buttons at the top, the stick header
-lower and towards the screen, the link connector at the inner edge. On the
-core board every cable connector is on the bottom edge. Fabrication files
+The grips are 75\,$\times$\,100\,mm rectangles: buttons at the top, the
+stick cut-out lower and towards the screen, the link connector at the inner
+edge. On the core board every cable connector is on the bottom edge. Fabrication files
 (Gerber X2, Excellon PTH/NPTH, one zip per board) are in
 \texttt{hardware/<board>/gerbers}.
+
+\subsection{3D views}
+
+KiCad's 3D viewer (\emph{View $\to$ 3D Viewer}, Alt+3) shows every board
+with component models. The DevKitC-1 uses the vendor STEP model
+(\texttt{hardware/lib/3d}), lying flat 8.5\,mm above the board on its socket
+headers. The sockets themselves and the MAX98357A breakout have no model.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.8\linewidth]{core-board-3d.png}
+  \caption{Core board with the DevKitC-1.}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.45\linewidth]{left-grip-3d.png}\hfill
+  \includegraphics[width=0.45\linewidth]{right-grip-3d.png}
+  \caption{Left and right grip boards with the stick cut-outs.}
+\end{figure}
 
 \subsection{Open items before ordering}
 
@@ -398,6 +418,28 @@ middle of the back. Folded, it lies flat on the back; swung out by
   \caption{Back with the kickstand open.}
 \end{figure}
 
+\subsection{Fit checks}
+
+The OpenSCAD file checks the clearances between parts every time it runs and
+stops with an error if a change makes two of them collide. With the current
+values: Pi ports 1.55\,mm below the glass, 18650 cells 1.1\,mm above the
+back wall, DevKitC-1 20\,mm below the grip PCB, core-board JST plugs 7.4\,mm
+below the stick modules, switch tops 5.4\,mm below the front wall, sticks
+8\,mm above the front. Button caps are 9.9\,mm long and stand 2.5\,mm proud.
+These use data-sheet and seller dimensions; they are re-run after measuring
+the parts.
+
+\subsection{How to view the case}
+
+\begin{itemize}
+  \item OpenSCAD: open \texttt{hardware/case/spechthub-case.scad}, press F5
+        (preview) and rotate with the mouse. Set \texttt{part} to
+        \texttt{"assembly"}, \texttt{"layout"}, \texttt{"front"},
+        \texttt{"back"}, \texttt{"caps"} or \texttt{"stand"}.
+  \item The STL files in \texttt{hardware/case/stl} open in Windows 3D
+        Viewer, any slicer, or on GitHub's file page.
+\end{itemize}
+
 \subsection{To check before printing}
 
 \begin{itemize}
@@ -444,6 +486,41 @@ sends each live trophy and the stats payload, and reconnects by itself; demo
 data is never sent. Replies are \texttt{ack} or \texttt{error} (\texttt{bad\_message},
 \texttt{too\_long}). LED brightness is capped at 64/255. The hardware-free logic
 (debounce, axis mapping, protocol) has unit tests that run on the PC.
+
+% ---------------------------------------------------------------------------
+\section{Controller and touch modes}
+
+The app can be used with the controller or with the touch screen.
+\begin{itemize}
+  \item \textbf{Controller mode.} The d-pad or the left stick (past 80/127,
+        repeating after 400\,ms every 120\,ms) moves a focus aura to the
+        nearest tappable item in that direction. South confirms, East goes
+        back (or closes the login dialog), L1/R1 change tab, Home returns to
+        the first page. The first input after touch only shows the aura.
+  \item \textbf{Touch mode.} Any touch or click hides the aura
+        (\texttt{InputModeFilter}); the next controller input brings it back.
+  \item On a desktop the arrow keys, Enter, Esc, Page Up/Down and Home do the
+        same.
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+\section{Battery}
+
+The Geekworm X1200 UPS powers the Pi~5 from two 18650 cells.
+\texttt{BatteryMonitor} reads its fuel gauge (I\textsuperscript{2}C bus~1,
+address 0x36, MAX1704x registers SOC 0x04 and VCELL 0x02) and external power
+on GPIO6 (via \texttt{pinctrl}) every 10\,s on a worker thread.
+\begin{itemize}
+  \item The header shows the level; green with a bolt while charging, red when low.
+  \item The Device page shows level, voltage and charging state.
+  \item At 10\,\% or less on battery a banner asks for the charger.
+  \item At 3\,\% or less on battery for three reads in a row (30\,s) the app
+        runs \texttt{systemctl poweroff}.
+  \item Off the device, in demo mode or without the gauge, nothing is shown:
+        values are never simulated.
+\end{itemize}
+\texttt{scripts/setup-pi.sh} enables I\textsuperscript{2}C. \verify{} the gauge
+model and scaling, GPIO6 polarity and that the app user may power off.
 
 % ---------------------------------------------------------------------------
 \section{Build and test}

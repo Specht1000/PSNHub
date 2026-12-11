@@ -101,6 +101,39 @@ stick_d  = 26;    // stick opening (KY-023 throw)
 standoff_d = 6;   // M2.5 boss
 insert_d   = 3.6; // M2.5 heat-set insert hole
 
+// ---------------------------------------------------------------- button caps
+switch_h   = 5;     // 6 x 6 x 5 mm tactile switch, actuator top above the PCB
+cap_out    = 2.5;   // how far a cap stands above the front face
+cap_flange = 1.2;
+// Cap length from the switch actuator to the top of the cap.
+cap_len = depth - (grip_pcb_z + 1.6 + switch_h) + cap_out;
+
+// ================================================================ fit checks
+// Clearances between the parts, from the dimensions above. OpenSCAD stops
+// with an error if a change makes two parts collide. Part heights marked
+// VERIFY come from data sheets or sellers, not from measured parts.
+glass_back   = glass_top - glass_t;
+pi_ports_top = pi_pcb_z + 1.6 + 16;            // Pi 5 USB/Ethernet stack
+devkit_top   = core_z + 1.6 + 8.5 + 1.6 + 3.2;  // socket + DevKitC + module
+cell_d       = 18.5;                           // 18650 (VERIFY holder)
+ky_height    = 32;                             // KY-023 PCB bottom to stick top
+fit = [
+    ["Pi ports below the glass",          glass_back - pi_ports_top],
+    ["X1200 cells above the back wall",   ups_pcb_z - wall - cell_d],
+    ["DevKitC below the grip PCB",        grip_pcb_z - devkit_top],
+    ["Core JST plugs below the KY-023",   stick_pcb_z - (core_z + 1.6 + 16)],
+    ["Switch top below the front wall",   depth - lip - (grip_pcb_z + 1.6 + switch_h)],
+    ["KY-023 module above the back wall", stick_pcb_z - wall - 4],
+];
+for (f = fit) {
+    echo(str("FIT ", f[0], ": ", f[1], " mm"));
+    assert(f[1] >= 0.5, str("Collision: ", f[0], " (", f[1], " mm)"));
+}
+stick_out = stick_pcb_z + ky_height - depth;
+echo(str("FIT stick top above the front: ", stick_out, " mm"));
+assert(stick_out >= 5 && stick_out <= 11, "Stick height out of range");
+echo(str("FIT cap length: ", cap_len, " mm, stands ", cap_out, " mm proud"));
+
 // ================================================================ outline
 module body_2d(grow = 0) {
     offset(r = r_edge + grow) square([case_w - 2 * r_edge, case_h - 2 * r_edge], center = true);
@@ -307,23 +340,24 @@ module back_shell() {
 
 module caps() {
     // Face buttons: dome cap with a retaining flange.
+    // Length runs from the switch actuator to cap_out above the front face.
     for (i = [0 : 3]) translate([i * 16, 0, 0]) {
-        cylinder(d = face_d + 3, h = 1.2);
-        cylinder(d = face_d, h = 6);
-        translate([0, 0, 6]) scale([1, 1, 0.35]) sphere(d = face_d);
+        cylinder(d = face_d + 3, h = cap_flange);
+        cylinder(d = face_d, h = cap_len - 1.5);
+        translate([0, 0, cap_len - 1.5]) scale([1, 1, 0.27]) sphere(d = face_d);
     }
     // Small buttons.
     for (i = [0 : 2]) translate([i * 12, 20, 0]) {
-        cylinder(d = small_d + 3, h = 1.2);
-        cylinder(d = small_d, h = 6.5);
+        cylinder(d = small_d + 3, h = cap_flange);
+        cylinder(d = small_d, h = cap_len - 0.5);
     }
     // D-pad cross.
     translate([80, 10, 0]) {
-        linear_extrude(1.2) offset(r = 1.5) {
+        linear_extrude(cap_flange) offset(r = 1.5) {
             square([dpad_arm, dpad_len], center = true);
             square([dpad_len, dpad_arm], center = true);
         }
-        linear_extrude(6.5) {
+        linear_extrude(cap_len - 0.5) {
             square([dpad_arm, dpad_len], center = true);
             square([dpad_len, dpad_arm], center = true);
         }

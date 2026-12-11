@@ -26,6 +26,21 @@ Stack (z from the back): back wall 2.4 → X1200 cells → X1200 PCB at ~22 → 
 at ~26.4 (ports to ~44) → glass back at 45.6 → 2 mm bezel. Core board at 5,
 KY-023 PCBs at 30, grip PCBs at 40.
 
+## How to view
+
+- OpenSCAD (installed): open `spechthub-case.scad`, press F5 and rotate with the
+  mouse. Change `part` at the top to `assembly`, `layout`, `front`, `back`,
+  `caps` or `stand`.
+- STL files in [stl/](stl/) open in Windows 3D Viewer, any slicer, or on the
+  GitHub file page (interactive 3D preview).
+
+## Fit checks
+
+Every run prints `FIT ...` clearances (Pi ports vs glass, 18650 cells vs back
+wall, DevKitC vs grip PCB, core JST plugs vs stick modules, switch tops vs front
+wall, stick height) and stops with an error if two parts would collide. Button
+caps are sized from the stack: 9.9 mm long, 2.5 mm above the front face.
+
 ## VERIFY before printing
 
 - X1200 height with cells, its standoffs and the side of its USB-C input
