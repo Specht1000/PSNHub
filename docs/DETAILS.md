@@ -96,7 +96,9 @@ python -m venv .venv
 
 CMake 3.21+ must be on PATH. The build script accepts `-QtRoot` and `-CompilerBin` for another compatible installation. The run script sets PATH only for its child process environment; it does not change Windows settings.
 
-On Linux, use a Qt 6.8+ development kit with Quick, QuickControls2 and SerialPort (`qt6-serialport-dev` on Raspberry Pi OS; add the user to the `dialout` group for `/dev/ttyACM*`), configure with `cmake -S . -B build`, then `cmake --build build`. Create `.venv` and install `requirements-psn.txt`. Deployment and touchscreen validation on the actual Pi remain pending. The initial executable locates its helper relative to the source directory recorded at build time; a standalone distribution package is future work.
+On a Raspberry Pi 5 running Raspberry Pi OS Bookworm (desktop), `sh scripts/setup-pi.sh` does the whole first setup: packages, `dialout`/`input` groups, the `max98357a` overlay, build and tests, the Python venv, a `spechthub.service` systemd user unit that starts the app fullscreen at login (the OTA installer restarts it), and the raspotify device name. It is idempotent and has not yet been run on real hardware.
+
+On other Linux systems, use a Qt 6.8+ development kit with Quick, QuickControls2 and SerialPort (`qt6-serialport-dev` on Raspberry Pi OS; add the user to the `dialout` group for `/dev/ttyACM*`), configure with `cmake -S . -B build`, then `cmake --build build`. Create `.venv` and install `requirements-psn.txt`. Deployment and touchscreen validation on the actual Pi remain pending. The initial executable locates its helper relative to the source directory recorded at build time; a standalone distribution package is future work.
 
 ## Learn the code
 

@@ -370,6 +370,12 @@ cd firmware; pio test -e native; pio run -e devkitc   # firmware
 .\scripts\run.ps1 -Demo                              # simulated data
 \end{lstlisting}
 
+On the Raspberry Pi, \texttt{sh scripts/setup-pi.sh} installs the packages,
+adds the user to \texttt{dialout} and \texttt{input}, enables the
+\texttt{max98357a} overlay, builds and tests the app, creates the Python venv
+and installs a systemd user service that starts PSNHub fullscreen at login. It
+can be run again safely.
+
 Tests use fixtures and never contact PSN. Demo mode values are always simulated
 and are never shown as live account data.
 
