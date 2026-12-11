@@ -100,7 +100,7 @@ LCSC in the same checkout as the boards).
 | [Magnetic Phillips precision screwdriver set, 4 pieces](https://www.amazon.fr/s?k=Magnetic+Phillips+Screwdriver+Set+4+Pieces+Precision+PH0) | 1 | €12.99 | PH0 for M2/M2.5, PH1 for M3 |
 | [Ainiv small flush side cutters](https://www.amazon.fr/s?k=Ainiv+Small+Side+Cutters) | 1 | €5.99 | Component leads, cable ties; not for the steel rod |
 | [HASKYY set of 2 cutters 18 mm](https://www.amazon.fr/s?k=HASKYY+Set+of+2+Professional+Cutters+18mm) | 1 | €9.75 | Cutting the female headers, cleaning prints |
-| [Junior hacksaw (scie à métaux junior)](https://www.amazon.fr/s?k=scie+a+metaux+junior) | 0–1 | ≈ €7 | Cutting the 2 mm stainless rod; skip if the university lab can cut it |
+| [Junior hacksaw (scie à métaux junior)](https://www.amazon.fr/s?k=scie+a+metaux+junior) | 1 | ≈ €7 | Cutting the 2 mm stainless rod to 90 mm (side cutters cannot cut it) |
 | [Swpeet 26-piece sanding and file set](https://www.amazon.fr/s?k=Swpeet+26+Pieces+Sanding+Paper+File) | 1 | €14.69 | Rod ends, header cuts, print cleanup |
 | Soldering iron, solder, flux, tweezers, wick, multimeter | – | – | Use the university lab |
 
